@@ -32,3 +32,6 @@ next-env.d.ts
 
 # local unorganized reference photos (copied into public/images)
 WhatsApp Image *.jpeg
+
+.vercel
+.env*

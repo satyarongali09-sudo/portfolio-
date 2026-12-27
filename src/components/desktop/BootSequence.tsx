@@ -56,21 +56,15 @@ export function BootSequence({
 }) {
   const prefersReduced = useReducedMotion();
   const [stage, setStage] = useState<"boot" | "login">(prefersReduced ? "login" : "boot");
-  const [progress, setProgress] = useState(prefersReduced ? 100 : 18);
   const [rememberSkip, setRememberSkip] = useState(false);
 
   useEffect(() => {
     if (stage !== "boot") return;
-    const t1 = window.setTimeout(() => setProgress(52), 260);
-    const t2 = window.setTimeout(() => setProgress(86), 720);
-    const t3 = window.setTimeout(() => {
-      setProgress(100);
+    const t = window.setTimeout(() => {
       setStage("login");
-    }, 1250);
+    }, 2400);
     return () => {
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-      window.clearTimeout(t3);
+      window.clearTimeout(t);
     };
   }, [stage]);
 
@@ -88,11 +82,11 @@ export function BootSequence({
   if (stage === "boot") {
     return (
       <div
-        className="fixed inset-0 z-[9999] bg-black text-white flex flex-col items-center justify-center select-none"
+        className="fixed inset-0 z-[9999] bg-black text-white flex flex-col items-center justify-center select-none overflow-hidden"
         role="dialog"
-        aria-label="SATYA.OS Boot Screen"
+        aria-label="Starting SATYA.OS Boot Animation"
       >
-        <div className="fixed top-5 right-6 flex items-center gap-3">
+        <div className="fixed top-5 right-6 flex items-center gap-3 z-10">
           <button
             type="button"
             onClick={onRecruiterMode}
@@ -109,46 +103,25 @@ export function BootSequence({
           </button>
         </div>
 
-        <div className="flex flex-col items-center mb-12">
-          <XpFlagLogo size={96} />
-          <div className="mt-4 text-sm text-[#a6a6a6] tracking-wide">
-            Satya<sup className="text-[9px] ml-0.5">®</sup>
+        {/* Iconic Windows 7 Glowing 4-Orb Boot Animation */}
+        <div className="flex flex-col items-center">
+          <div className="win7-stage" aria-hidden="true">
+            <div className="win7-orb win7-orb-red" />
+            <div className="win7-orb win7-orb-green" />
+            <div className="win7-orb win7-orb-blue" />
+            <div className="win7-orb win7-orb-yellow" />
           </div>
-          <div className="flex items-baseline leading-none mt-1">
-            <span className="font-display text-6xl font-bold italic tracking-[-0.04em] text-white">
-              SATYA
-            </span>
-            <span className="font-display text-4xl font-bold italic text-[#ff6600] ml-1.5 -translate-y-3">
-              os
-            </span>
-          </div>
-          <p className="mt-2 text-xs text-white/60 tracking-wide">
+
+          <h1 className="mt-10 font-serif text-3xl sm:text-4xl font-normal tracking-wide text-white drop-shadow-[0_0_16px_rgba(255,255,255,0.22)]">
+            Starting SATYA.OS
+          </h1>
+          <p className="mt-2 font-mono text-[11px] text-white/50 tracking-widest uppercase">
             {PROFILE.tagline}
           </p>
         </div>
 
-        <div className="w-[210px] h-[22px] border border-[#5a5a5a] rounded-[3px] p-[3px] bg-black overflow-hidden relative shadow-[inset_0_1px_3px_rgba(255,255,255,0.12)]">
-          <div
-            className="flex gap-[3px] h-full transition-all duration-300"
-            style={{ width: `${progress}%`, overflow: "hidden" }}
-          >
-            {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => (
-              <div
-                key={i}
-                className="w-[12px] h-full shrink-0 rounded-[1px]"
-                style={{
-                  background: "linear-gradient(180deg, #6cb4ff 0%, #2b7de9 42%, #134eaa 100%)",
-                }}
-              />
-            ))}
-          </div>
-        </div>
-
-        <div className="fixed bottom-6 left-7 text-[11px] text-[#888]">
-          SATYA.OS — Personal Developer Workspace
-        </div>
-        <div className="fixed bottom-6 right-7 text-[13px] text-[#888] font-bold italic">
-          Portfolio<sup className="text-[8px]">®</sup>
+        <div className="fixed bottom-6 text-[11px] text-[#777] font-sans">
+          © Satya · Personal Developer Workspace
         </div>
       </div>
     );

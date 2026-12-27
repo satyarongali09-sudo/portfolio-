@@ -472,6 +472,168 @@ body {
   outline-offset: 2px;
 }
 
+/* Windows 7 Glowing 4-Orb Boot Animation */
+@keyframes win7OrbRed {
+  0% {
+    transform: translate(-56px, -42px) scale(0.32);
+    border-radius: 50%;
+    opacity: 0;
+    filter: blur(2px);
+  }
+  20% {
+    transform: translate(-28px, -44px) scale(0.55);
+    border-radius: 50%;
+    opacity: 1;
+    filter: blur(1px);
+  }
+  58% {
+    transform: translate(-20px, -20px) scale(1);
+    border-radius: 6px 3px 3px 3px;
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    transform: translate(-20px, -20px) scale(1);
+    border-radius: 6px 3px 3px 3px;
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+@keyframes win7OrbGreen {
+  0% {
+    transform: translate(56px, -42px) scale(0.32);
+    border-radius: 50%;
+    opacity: 0;
+    filter: blur(2px);
+  }
+  20% {
+    transform: translate(44px, -24px) scale(0.55);
+    border-radius: 50%;
+    opacity: 1;
+    filter: blur(1px);
+  }
+  58% {
+    transform: translate(20px, -20px) scale(1);
+    border-radius: 3px 6px 3px 3px;
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    transform: translate(20px, -20px) scale(1);
+    border-radius: 3px 6px 3px 3px;
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+@keyframes win7OrbBlue {
+  0% {
+    transform: translate(-56px, 46px) scale(0.32);
+    border-radius: 50%;
+    opacity: 0;
+    filter: blur(2px);
+  }
+  20% {
+    transform: translate(-44px, 24px) scale(0.55);
+    border-radius: 50%;
+    opacity: 1;
+    filter: blur(1px);
+  }
+  58% {
+    transform: translate(-20px, 20px) scale(1);
+    border-radius: 3px 3px 3px 6px;
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    transform: translate(-20px, 20px) scale(1);
+    border-radius: 3px 3px 3px 6px;
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+@keyframes win7OrbYellow {
+  0% {
+    transform: translate(56px, 46px) scale(0.32);
+    border-radius: 50%;
+    opacity: 0;
+    filter: blur(2px);
+  }
+  20% {
+    transform: translate(28px, 44px) scale(0.55);
+    border-radius: 50%;
+    opacity: 1;
+    filter: blur(1px);
+  }
+  58% {
+    transform: translate(20px, 20px) scale(1);
+    border-radius: 3px 3px 6px 3px;
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    transform: translate(20px, 20px) scale(1);
+    border-radius: 3px 3px 6px 3px;
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+@keyframes win7FlagPulse {
+  0%, 52% {
+    filter: brightness(0.95) drop-shadow(0 0 12px rgba(255, 255, 255, 0.15));
+  }
+  76% {
+    filter: brightness(1.22) drop-shadow(0 0 28px rgba(255, 255, 255, 0.35));
+  }
+  100% {
+    filter: brightness(1.04) drop-shadow(0 0 18px rgba(255, 255, 255, 0.22));
+  }
+}
+
+.win7-stage {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: perspective(220px) rotateY(-10deg) skewX(-7deg) rotate(-3deg);
+  animation: win7FlagPulse 2.4s ease-in-out infinite;
+}
+
+.win7-orb {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+}
+
+.win7-orb-red {
+  background: radial-gradient(circle at 35% 35%, #ff8a6b 0%, #ff2828 55%, #b81515 100%);
+  box-shadow: 0 0 22px 6px rgba(255, 40, 40, 0.65);
+  animation: win7OrbRed 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.win7-orb-green {
+  background: radial-gradient(circle at 35% 35%, #b7f55b 0%, #58c928 55%, #277812 100%);
+  box-shadow: 0 0 22px 6px rgba(50, 205, 50, 0.62);
+  animation: win7OrbGreen 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.win7-orb-blue {
+  background: radial-gradient(circle at 35% 35%, #8fd3ff 0%, #448aff 55%, #1649b8 100%);
+  box-shadow: 0 0 22px 6px rgba(68, 138, 255, 0.68);
+  animation: win7OrbBlue 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.win7-orb-yellow {
+  background: radial-gradient(circle at 35% 35%, #fff08c 0%, #fdd835 55%, #c78b00 100%);
+  box-shadow: 0 0 22px 6px rgba(253, 216, 53, 0.65);
+  animation: win7OrbYellow 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   *,
