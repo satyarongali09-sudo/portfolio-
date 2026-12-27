@@ -646,13 +646,87 @@ body {
   }
 }
 
-/* Subtle Retro CRT Monitor Bezel & Curved Screen Glass (Desktop Only) */
+/* Authentic CRT Monitor Bezel, Curved Screen & Lucas Bebber (hut8) RGB Scanlines/Flicker */
+@keyframes crtFlicker {
+  0% { opacity: 0.27; }
+  5% { opacity: 0.34; }
+  10% { opacity: 0.23; }
+  15% { opacity: 0.85; }
+  20% { opacity: 0.18; }
+  25% { opacity: 0.78; }
+  30% { opacity: 0.65; }
+  35% { opacity: 0.67; }
+  40% { opacity: 0.26; }
+  45% { opacity: 0.84; }
+  50% { opacity: 0.92; }
+  55% { opacity: 0.08; }
+  60% { opacity: 0.20; }
+  65% { opacity: 0.71; }
+  70% { opacity: 0.53; }
+  75% { opacity: 0.37; }
+  80% { opacity: 0.71; }
+  85% { opacity: 0.70; }
+  90% { opacity: 0.68; }
+  95% { opacity: 0.36; }
+  100% { opacity: 0.24; }
+}
+
+@keyframes crtTurnOn {
+  0% {
+    transform: scale(1, 0.8) translate3d(0, 0, 0);
+    filter: brightness(18);
+    opacity: 1;
+  }
+  12% {
+    transform: scale(1.15, 0.35) translate3d(0, 0, 0);
+    filter: brightness(8);
+    opacity: 0.7;
+  }
+  30% {
+    transform: scale(1, 1) translate3d(0, 0, 0);
+    filter: contrast(0.6) brightness(0.4);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1, 1) translate3d(0, 0, 0);
+    filter: contrast(1.04) brightness(1.06) saturate(1.14);
+    opacity: 1;
+  }
+}
+
+@keyframes crtTurnOff {
+  0% {
+    transform: scale(1, 1.15) translate3d(0, 0, 0);
+    filter: brightness(1);
+    opacity: 1;
+  }
+  58% {
+    transform: scale(1.25, 0.004) translate3d(0, 0, 0);
+    filter: brightness(14);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.001, 0.001) translate3d(0, 0, 0);
+    filter: brightness(40);
+    opacity: 0;
+  }
+}
+
+@keyframes crtAvOverlay {
+  0% { opacity: 0; }
+  12% { opacity: 0.95; }
+  78% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
 .crt-monitor-bezel {
   position: fixed;
   inset: 0;
-  padding: 12px 14px 16px 14px;
-  background: radial-gradient(circle at 50% 0%, #26292e 0%, #141619 65%, #0c0d0f 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  padding: 16px 22px 26px 22px;
+  background: radial-gradient(circle at 50% 0%, #2a2d33 0%, #16181c 62%, #0b0c0e 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -3px 10px rgba(0, 0, 0, 0.7);
   display: flex;
   flex-direction: column;
 }
@@ -662,33 +736,95 @@ body {
   flex: 1;
   width: 100%;
   height: 100%;
-  border-radius: 26px / 22px;
+  border-radius: 42px / 32px;
   overflow: hidden;
   transform: translateZ(0);
-  background: #000000;
-  border: 2px solid #090a0c;
+  background: #121010;
+  border: 3px solid #070809;
   box-shadow:
-    0 0 0 2px rgba(255, 255, 255, 0.07),
-    0 12px 32px rgba(0, 0, 0, 0.75);
+    0 0 0 2px rgba(255, 255, 255, 0.08),
+    0 0 0 5px #0f1114,
+    0 18px 42px rgba(0, 0, 0, 0.82);
 }
 
-.crt-glass-overlay {
+.crt-screen-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: translateZ(0);
+}
+
+.crt-screen-inner.crt-on {
+  animation: crtTurnOn 0.9s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+.crt-screen-inner.crt-off {
+  animation: crtTurnOff 0.55s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+/* Lucas Bebber RGB aperture grille + 2px scanlines */
+.crt-scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9994;
+  border-radius: 40px / 30px;
+  background:
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+    linear-gradient(
+      90deg,
+      rgba(255, 0, 0, 0.06),
+      rgba(0, 255, 0, 0.02),
+      rgba(0, 0, 255, 0.06)
+    );
+  background-size: 100% 2px, 3px 100%;
+}
+
+/* Subtle phosphor flicker layer */
+.crt-flicker {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 9995;
-  border-radius: 24px / 20px;
+  border-radius: 40px / 30px;
+  background: rgba(18, 16, 16, 0.06);
+  animation: crtFlicker 0.15s infinite;
+}
+
+/* Curved CRT tube glass vignette & specular reflection */
+.crt-glass-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9996;
+  border-radius: 40px / 30px;
   background:
-    radial-gradient(ellipse at 24% 10%, rgba(255, 255, 255, 0.09) 0%, transparent 48%),
-    radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.34) 100%),
-    repeating-linear-gradient(
-      0deg,
-      rgba(0, 0, 0, 0.055) 0px,
-      rgba(0, 0, 0, 0.055) 1px,
-      transparent 1px,
-      transparent 3px
-    );
+    radial-gradient(ellipse at 22% 10%, rgba(255, 255, 255, 0.12) 0%, transparent 44%),
+    radial-gradient(ellipse at center, transparent 54%, rgba(0, 0, 0, 0.52) 100%);
   box-shadow:
-    inset 0 0 38px rgba(0, 0, 0, 0.48),
-    inset 0 0 2px 1px rgba(255, 255, 255, 0.16);
+    inset 0 0 64px rgba(0, 0, 0, 0.65),
+    inset 0 0 3px 1px rgba(255, 255, 255, 0.2);
+}
+
+/* Retro AV-1 channel HUD */
+.crt-av-badge {
+  position: fixed;
+  top: 22px;
+  right: 34px;
+  z-index: 9997;
+  pointer-events: none;
+  color: #22ff55;
+  font-family: var(--font-mono), monospace;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 10px rgba(34, 255, 85, 0.75), 2px 2px 0 rgba(0, 0, 0, 0.85);
+  animation: crtAvOverlay 3.2s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-flicker {
+    animation: none;
+    opacity: 0;
+  }
 }

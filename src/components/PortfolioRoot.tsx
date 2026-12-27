@@ -37,6 +37,9 @@ export function PortfolioRoot() {
 
   const [recruiterMode, setRecruiterMode] = useState(false);
   const [bootDismissed, setBootDismissed] = useState(false);
+  const [crtPowerOn, setCrtPowerOn] = useState(true);
+  const [crtFxEnabled, setCrtFxEnabled] = useState(true);
+  const [powerCycleKey, setPowerCycleKey] = useState(0);
   const bootDone = bootDismissed || skipBootByPreference;
 
   if (recruiterMode) {
@@ -70,27 +73,84 @@ export function PortfolioRoot() {
   return (
     <div className="crt-monitor-bezel">
       <div className="crt-screen">
-        <DesktopShell onEnterRecruiterMode={() => setRecruiterMode(true)} />
-        {!bootDone && (
-          <BootSequence
-            onEnterWorkspace={() => setBootDismissed(true)}
-            onRecruiterMode={() => {
-              setBootDismissed(true);
-              setRecruiterMode(true);
-            }}
-          />
+        <div
+          className={`crt-screen-inner ${crtPowerOn ? "crt-on" : "crt-off"}`}
+          aria-hidden={!crtPowerOn}
+        >
+          <DesktopShell onEnterRecruiterMode={() => setRecruiterMode(true)} />
+          {!bootDone && (
+            <BootSequence
+              onEnterWorkspace={() => setBootDismissed(true)}
+              onRecruiterMode={() => {
+                setBootDismissed(true);
+                setRecruiterMode(true);
+              }}
+            />
+          )}
+        </div>
+
+        {/* Lucas Bebber / hut8 CRT scanlines, RGB grille, flicker, curved glass & AV-1 badge */}
+        {crtPowerOn && crtFxEnabled && (
+          <>
+            <div className="crt-scanlines" aria-hidden="true" />
+            <div className="crt-flicker" aria-hidden="true" />
+            <div key={powerCycleKey} className="crt-av-badge" aria-hidden="true">
+              AV-1
+            </div>
+          </>
         )}
         <div className="crt-glass-overlay" aria-hidden="true" />
+
+        {/* Click screen to power back on if turned off */}
+        {!crtPowerOn && (
+          <button
+            type="button"
+            onClick={() => {
+              setCrtPowerOn(true);
+              setPowerCycleKey((k) => k + 1);
+            }}
+            className="fixed inset-0 z-[9998] flex items-center justify-center bg-transparent text-white/60 hover:text-white font-mono text-xs tracking-widest uppercase cursor-pointer"
+          >
+            Monitor Off — Click Power or Screen to Turn On
+          </button>
+        )}
       </div>
-      {/* Subtle CRT bezel bottom rim with tiny power LED */}
-      <div
-        aria-hidden="true"
-        className="h-[6px] pt-1 px-5 flex items-center justify-end gap-2 select-none"
-      >
-        <span className="font-mono text-[8px] tracking-[0.22em] text-white/35 uppercase">
-          SATYA.OS CRT-17
+
+      {/* Retro CRT Bezel Bottom Rim with Power & Scanline Controls */}
+      <div className="h-[18px] pt-1.5 px-6 flex items-center justify-between select-none">
+        <span className="font-mono text-[9px] tracking-[0.26em] text-white/35 uppercase">
+          SATYA.OS TRINITRON CRT-17
         </span>
-        <span className="w-1.5 h-1.5 rounded-full bg-[#4ade80] shadow-[0_0_6px_#4ade80]" />
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setCrtFxEnabled((v) => !v)}
+            className="font-mono text-[9px] tracking-wider uppercase text-white/55 hover:text-white cursor-pointer"
+            title="Toggle CRT scanlines & flicker"
+          >
+            CRT FX: {crtFxEnabled ? "ON" : "OFF"}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setCrtPowerOn((on) => {
+                if (!on) setPowerCycleKey((k) => k + 1);
+                return !on;
+              });
+            }}
+            aria-label={crtPowerOn ? "Turn CRT monitor off" : "Turn CRT monitor on"}
+            className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[3px] bg-white/10 hover:bg-white/20 border border-white/20 font-mono text-[9px] tracking-wider uppercase text-white/80 cursor-pointer"
+          >
+            <span
+              className={`w-2 h-2 rounded-full transition-colors ${
+                crtPowerOn
+                  ? "bg-[#22ff55] shadow-[0_0_8px_#22ff55]"
+                  : "bg-[#003321] border border-white/30"
+              }`}
+            />
+            {crtPowerOn ? "Power" : "Standby"}
+          </button>
+        </div>
       </div>
     </div>
   );
