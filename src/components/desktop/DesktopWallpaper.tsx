@@ -11,7 +11,7 @@ export function DesktopWallpaper() {
       }}
     >
       <img
-        src="/images/wallpaper/xp-bliss.jpg"
+        src="/images/wallpaper/satya-sky.jpg"
         alt=""
         className="w-full h-full object-cover object-center"
       />
