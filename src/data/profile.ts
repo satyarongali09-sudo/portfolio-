@@ -65,7 +65,7 @@ export const PROFILE = {
     hasResumePdf: false,
   },
   photos: {
-    mainPortrait: "/images/profile/satya-main.jpg",
+    mainPortrait: "/images/profile/satya-main-v2.jpg",
     mainPortraitAlt: "Dithered black and white studio portrait of Satya",
     deskPlaceholder: "/images/about/desk-placeholder.svg",
   },
