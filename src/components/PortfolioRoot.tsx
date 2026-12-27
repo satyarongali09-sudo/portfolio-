@@ -72,85 +72,119 @@ export function PortfolioRoot() {
 
   return (
     <div className="crt-monitor-bezel">
-      <div className="crt-screen">
-        <div
-          className={`crt-screen-inner ${crtPowerOn ? "crt-on" : "crt-off"}`}
-          aria-hidden={!crtPowerOn}
-        >
-          <DesktopShell onEnterRecruiterMode={() => setRecruiterMode(true)} />
-          {!bootDone && (
-            <BootSequence
-              onEnterWorkspace={() => setBootDismissed(true)}
-              onRecruiterMode={() => {
-                setBootDismissed(true);
-                setRecruiterMode(true);
-              }}
+      <div className="crt-bezel-well">
+        <div className="crt-screen">
+          <div
+            className={`crt-screen-inner ${crtPowerOn ? "crt-on" : "crt-off"}`}
+            aria-hidden={!crtPowerOn}
+          >
+            <DesktopShell onEnterRecruiterMode={() => setRecruiterMode(true)} />
+            {!bootDone && (
+              <BootSequence
+                onEnterWorkspace={() => setBootDismissed(true)}
+                onRecruiterMode={() => {
+                  setBootDismissed(true);
+                  setRecruiterMode(true);
+                }}
+              />
+            )}
+          </div>
+
+          {/* Lucas Bebber / hut8 CRT scanlines, RGB grille, flicker, curved glass & AV-1 badge */}
+          {crtPowerOn && crtFxEnabled && (
+            <>
+              <div className="crt-scanlines" aria-hidden="true" />
+              <div className="crt-flicker" aria-hidden="true" />
+              <div key={powerCycleKey} className="crt-av-badge" aria-hidden="true">
+                AV-1
+              </div>
+            </>
+          )}
+          <div className="crt-glass-overlay" aria-hidden="true" />
+
+          {/* Bowed Convex CRT Inner Plastic Mask — curves all 4 sides gently outward instead of straight lines */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1000 620"
+            preserveAspectRatio="none"
+            className="fixed inset-0 w-full h-full pointer-events-none z-[9997]"
+          >
+            <defs>
+              <linearGradient id="crtPlasticMask" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#939087" />
+                <stop offset="16%" stopColor="#b9b6ac" />
+                <stop offset="52%" stopColor="#cecbc2" />
+                <stop offset="86%" stopColor="#e2e0d7" />
+                <stop offset="100%" stopColor="#eceae2" />
+              </linearGradient>
+            </defs>
+            {/* Outer rect minus convex pillow-curved CRT opening */}
+            <path
+              fillRule="evenodd"
+              fill="url(#crtPlasticMask)"
+              d="M 0 0 H 1000 V 620 H 0 Z M 38 14 Q 500 -4 962 14 Q 988 15 990 42 Q 1004 310 990 578 Q 988 605 962 606 Q 500 624 38 606 Q 12 605 10 578 Q -4 310 10 42 Q 12 15 38 14 Z"
             />
+            {/* Crisp dark inner rubber tube rim along the curved opening */}
+            <path
+              fill="none"
+              stroke="rgba(22, 20, 18, 0.72)"
+              strokeWidth="3.5"
+              d="M 38 14 Q 500 -4 962 14 Q 988 15 990 42 Q 1004 310 990 578 Q 988 605 962 606 Q 500 624 38 606 Q 12 605 10 578 Q -4 310 10 42 Q 12 15 38 14 Z"
+            />
+          </svg>
+
+          {/* Click screen to power back on if turned off */}
+          {!crtPowerOn && (
+            <button
+              type="button"
+              onClick={() => {
+                setCrtPowerOn(true);
+                setPowerCycleKey((k) => k + 1);
+              }}
+              className="fixed inset-0 z-[9998] flex items-center justify-center bg-transparent text-white/60 hover:text-white font-mono text-xs tracking-widest uppercase cursor-pointer"
+            >
+              Monitor Off — Click Power or Screen to Turn On
+            </button>
           )}
         </div>
-
-        {/* Lucas Bebber / hut8 CRT scanlines, RGB grille, flicker, curved glass & AV-1 badge */}
-        {crtPowerOn && crtFxEnabled && (
-          <>
-            <div className="crt-scanlines" aria-hidden="true" />
-            <div className="crt-flicker" aria-hidden="true" />
-            <div key={powerCycleKey} className="crt-av-badge" aria-hidden="true">
-              AV-1
-            </div>
-          </>
-        )}
-        <div className="crt-glass-overlay" aria-hidden="true" />
-
-        {/* Click screen to power back on if turned off */}
-        {!crtPowerOn && (
-          <button
-            type="button"
-            onClick={() => {
-              setCrtPowerOn(true);
-              setPowerCycleKey((k) => k + 1);
-            }}
-            className="fixed inset-0 z-[9998] flex items-center justify-center bg-transparent text-white/60 hover:text-white font-mono text-xs tracking-widest uppercase cursor-pointer"
-          >
-            Monitor Off — Click Power or Screen to Turn On
-          </button>
-        )}
       </div>
 
-      {/* Retro CRT Bezel Bottom Rim with Power & Scanline Controls */}
-      <div className="h-[18px] pt-1.5 px-6 flex items-center justify-between select-none">
-        <span className="font-mono text-[9px] tracking-[0.26em] text-white/35 uppercase">
-          SATYA.OS TRINITRON CRT-17
-        </span>
-        <div className="flex items-center gap-3">
+      {/* Vintage Beige/Off-White Plastic Bottom Bezel Slot & Controls */}
+      <div className="mt-2.5 px-3 flex items-center justify-between gap-4 select-none">
+        <div className="crt-plastic-groove h-[14px] flex-1 rounded-[2px] flex items-center px-3 justify-between">
+          <span className="font-mono text-[9px] font-bold tracking-[0.22em] text-[#4f4d46] uppercase">
+            SATYA.OS CRT-17
+          </span>
           <button
             type="button"
             onClick={() => setCrtFxEnabled((v) => !v)}
-            className="font-mono text-[9px] tracking-wider uppercase text-white/55 hover:text-white cursor-pointer"
+            className="font-mono text-[9px] font-bold tracking-wider uppercase text-[#3d3b35] hover:text-[#0054e3] cursor-pointer"
             title="Toggle CRT scanlines & flicker"
           >
             CRT FX: {crtFxEnabled ? "ON" : "OFF"}
           </button>
-          <button
-            type="button"
-            onClick={() => {
-              setCrtPowerOn((on) => {
-                if (!on) setPowerCycleKey((k) => k + 1);
-                return !on;
-              });
-            }}
-            aria-label={crtPowerOn ? "Turn CRT monitor off" : "Turn CRT monitor on"}
-            className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[3px] bg-white/10 hover:bg-white/20 border border-white/20 font-mono text-[9px] tracking-wider uppercase text-white/80 cursor-pointer"
-          >
-            <span
-              className={`w-2 h-2 rounded-full transition-colors ${
-                crtPowerOn
-                  ? "bg-[#22ff55] shadow-[0_0_8px_#22ff55]"
-                  : "bg-[#003321] border border-white/30"
-              }`}
-            />
-            {crtPowerOn ? "Power" : "Standby"}
-          </button>
         </div>
+
+        <button
+          type="button"
+          onClick={() => {
+            setCrtPowerOn((on) => {
+              if (!on) setPowerCycleKey((k) => k + 1);
+              return !on;
+            });
+          }}
+          aria-label={crtPowerOn ? "Turn CRT monitor off" : "Turn CRT monitor on"}
+          className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[3px] bg-gradient-to-b from-[#ebe9e1] to-[#c8c5bb] hover:brightness-105 border border-[#8e8b82] shadow-[inset_0_1px_0_#ffffff,0_1px_1px_rgba(0,0,0,0.2)] font-mono text-[9px] font-bold tracking-wider uppercase text-[#33322d] cursor-pointer shrink-0"
+        >
+          <span
+            className={`w-2 h-2 rounded-full transition-colors ${
+              crtPowerOn
+                ? "bg-[#22c55e] shadow-[0_0_6px_#22c55e]"
+                : "bg-[#4a554c] border border-[#2d332e]"
+            }`}
+          />
+          {crtPowerOn ? "Power" : "Standby"}
+        </button>
       </div>
     </div>
   );
