@@ -22,6 +22,7 @@ import { ResumeWindow } from "../windows/ResumeWindow";
 import { ContactWindow } from "../windows/ContactWindow";
 import { RecycleBinWindow } from "../windows/RecycleBinWindow";
 import { TerminalWindow } from "../windows/TerminalWindow";
+import { MinesweeperWindow } from "../windows/MinesweeperWindow";
 import { ProjectCaseStudyView } from "../shared/ProjectCaseStudyView";
 
 function renderWindowBody(win: WindowState, openProjects: () => void) {
@@ -61,6 +62,8 @@ function renderWindowBody(win: WindowState, openProjects: () => void) {
       return <RecycleBinWindow />;
     case "terminal":
       return <TerminalWindow />;
+    case "minesweeper":
+      return <MinesweeperWindow />;
     default:
       return null;
   }
@@ -125,13 +128,6 @@ function DesktopSurface() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [cycleWindows, openApp, selectedShortcut, windows]);
 
-  const iconAccentStyle: Record<string, string> = {
-    cobalt: "bg-gradient-to-br from-[#52a3f7] to-[#0f58c7] text-white border-white/80",
-    coral: "bg-gradient-to-br from-[#f2876b] to-[#c73d24] text-white border-white/80",
-    botanical: "bg-gradient-to-br from-[#64bd64] to-[#247024] text-white border-white/80",
-    ink: "bg-gradient-to-br from-[#6d7a89] to-[#2e3844] text-white border-white/80",
-  };
-
   return (
     <main
       className="fixed inset-0 overflow-hidden select-none"
@@ -149,14 +145,13 @@ function DesktopSurface() {
     >
       <DesktopWallpaper />
 
-      {/* Classic XP desktop shortcuts grid */}
+      {/* Classic XP desktop shortcuts grid with authentic sliced pixel icons */}
       <nav
         aria-label="Desktop shortcuts"
-        className="relative z-[2] pt-5 pl-3 pb-12 grid grid-flow-col grid-rows-6 gap-y-2.5 gap-x-1.5 w-fit"
+        className="relative z-[2] pt-5 pl-3 pb-12 grid grid-flow-col grid-rows-6 gap-y-2.5 gap-x-2 w-fit"
       >
         {DESKTOP_SHORTCUTS.map((appId) => {
           const spec = APP_REGISTRY[appId];
-          const Icon = spec.icon;
           const isSelected = selectedShortcut === appId;
           return (
             <button
@@ -182,11 +177,12 @@ function DesktopSurface() {
                   : "hover:bg-white/15"
               }`}
             >
-              <span
-                className={`w-11 h-11 rounded-[7px] border shadow-[0_3px_6px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.45)] flex items-center justify-center ${iconAccentStyle[spec.accent]}`}
-              >
-                <Icon className="w-5 h-5 drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)]" />
-              </span>
+              <img
+                src={spec.iconSrc}
+                alt={spec.label}
+                draggable={false}
+                className="w-11 h-11 object-contain [image-rendering:pixelated] drop-shadow-[0_2px_3px_rgba(0,0,0,0.6)]"
+              />
               <span
                 className={`text-[11px] font-sans leading-tight px-1 py-0.5 rounded-[2px] text-white ${
                   isSelected

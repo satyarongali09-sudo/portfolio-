@@ -39,7 +39,7 @@ export function DesktopWindow({
     height: number;
   } | null>(null);
 
-  const Icon = APP_REGISTRY[win.appId].icon;
+  const iconSrc = APP_REGISTRY[win.appId].iconSrc;
 
   const onTitlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if ((e.target as HTMLElement).closest("button")) return;
@@ -137,9 +137,11 @@ export function DesktopWindow({
         onDoubleClick={() => toggleMaximizeWindow(win.id)}
       >
         <div className="flex items-center gap-1.5 min-w-0">
-          <span className="w-4 h-4 rounded-[2px] bg-white/15 flex items-center justify-center shrink-0">
-            <Icon className="w-3.5 h-3.5 text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.45)]" />
-          </span>
+          <img
+            src={iconSrc}
+            alt=""
+            className="w-4 h-4 object-contain [image-rendering:pixelated] shrink-0"
+          />
           <span className="font-sans font-bold text-[12px] tracking-[0.01em] truncate">
             {win.title}
           </span>

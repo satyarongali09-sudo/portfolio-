@@ -21,14 +21,8 @@ const RIGHT_APPS: AppId[] = [
   "resume",
   "contact",
   "recycle-bin",
+  "minesweeper",
 ];
-
-const ICON_COLOR: Record<string, string> = {
-  cobalt: "text-[#1463c6]",
-  coral: "text-[#d4462c]",
-  botanical: "text-[#2d882e]",
-  ink: "text-[#333333]",
-};
 
 export function StartMenu({ onClose }: { onClose: () => void }) {
   const { openApp, onEnterRecruiterMode } = useWindowManager();
@@ -81,18 +75,19 @@ export function StartMenu({ onClose }: { onClose: () => void }) {
         <div className="bg-white p-1.5 flex flex-col gap-0.5 border-r border-[#95bdee]">
           {LEFT_APPS.map((appId) => {
             const spec = APP_REGISTRY[appId];
-            const Icon = spec.icon;
             return (
               <button
                 key={appId}
                 type="button"
                 role="menuitem"
                 onClick={() => launch(appId)}
-                className="flex items-center gap-2.5 px-2.5 py-2 rounded-[3px] hover:bg-[#316ac5] hover:text-white text-left transition-colors cursor-pointer group"
+                className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-[3px] hover:bg-[#316ac5] hover:text-white text-left transition-colors cursor-pointer group"
               >
-                <span className="w-7 h-7 rounded-[4px] bg-[#f4f6fa] group-hover:bg-white/20 border border-[#d6dce6] group-hover:border-white/30 flex items-center justify-center shrink-0">
-                  <Icon className={`w-4 h-4 ${ICON_COLOR[spec.accent]} group-hover:text-white`} />
-                </span>
+                <img
+                  src={spec.iconSrc}
+                  alt=""
+                  className="w-7 h-7 object-contain [image-rendering:pixelated] shrink-0"
+                />
                 <div className="min-w-0">
                   <div className="font-sans font-bold text-[12px] leading-tight">
                     {spec.label}
@@ -114,7 +109,6 @@ export function StartMenu({ onClose }: { onClose: () => void }) {
         >
           {RIGHT_APPS.map((appId) => {
             const spec = APP_REGISTRY[appId];
-            const Icon = spec.icon;
             return (
               <button
                 key={appId}
@@ -123,7 +117,11 @@ export function StartMenu({ onClose }: { onClose: () => void }) {
                 onClick={() => launch(appId)}
                 className="flex items-center gap-2 px-2.5 py-1.5 rounded-[3px] hover:bg-[#316ac5] hover:text-white text-left transition-colors cursor-pointer font-bold text-[11px]"
               >
-                <Icon className="w-3.5 h-3.5 shrink-0" />
+                <img
+                  src={spec.iconSrc}
+                  alt=""
+                  className="w-4 h-4 object-contain [image-rendering:pixelated] shrink-0"
+                />
                 <span>{spec.label}</span>
               </button>
             );

@@ -12,6 +12,7 @@ import {
   Terminal,
   Home,
   Layers,
+  Bomb,
 } from "lucide-react";
 
 export type AppId =
@@ -26,7 +27,8 @@ export type AppId =
   | "resume"
   | "contact"
   | "recycle-bin"
-  | "terminal";
+  | "terminal"
+  | "minesweeper";
 
 export interface WindowState {
   id: string;
@@ -50,6 +52,7 @@ export interface DesktopShortcut {
   description: string;
   accent: "cobalt" | "coral" | "botanical" | "ink";
   icon: ComponentType<{ className?: string }>;
+  iconSrc: string;
   defaultSize: { width: number; height: number; minWidth: number; minHeight: number };
 }
 
@@ -60,7 +63,8 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     description: "SATYA.OS introduction & quick links",
     accent: "cobalt",
     icon: Home,
-    defaultSize: { width: 820, height: 540, minWidth: 520, minHeight: 400 },
+    iconSrc: "/images/icons/welcome.png",
+    defaultSize: { width: 820, height: 550, minWidth: 520, minHeight: 400 },
   },
   about: {
     appId: "about",
@@ -68,6 +72,7 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     description: "Scrapbook bio, photos & education",
     accent: "coral",
     icon: User,
+    iconSrc: "/images/icons/about.png",
     defaultSize: { width: 820, height: 560, minWidth: 520, minHeight: 400 },
   },
   projects: {
@@ -76,6 +81,7 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     description: "All 11 flagship, secondary & creative builds",
     accent: "cobalt",
     icon: FolderOpen,
+    iconSrc: "/images/icons/projects.png",
     defaultSize: { width: 880, height: 580, minWidth: 560, minHeight: 420 },
   },
   "case-study": {
@@ -84,6 +90,7 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     description: "Structured engineering project breakdown",
     accent: "cobalt",
     icon: Layers,
+    iconSrc: "/images/icons/case-study.png",
     defaultSize: { width: 920, height: 610, minWidth: 580, minHeight: 440 },
   },
   computer: {
@@ -92,7 +99,8 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     description: "System overview & workspace drives",
     accent: "botanical",
     icon: Monitor,
-    defaultSize: { width: 700, height: 470, minWidth: 460, minHeight: 340 },
+    iconSrc: "/images/icons/computer.png",
+    defaultSize: { width: 720, height: 490, minWidth: 460, minHeight: 340 },
   },
   skills: {
     appId: "skills",
@@ -100,6 +108,7 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     description: "Practical toolbox mapped to real projects",
     accent: "botanical",
     icon: Wrench,
+    iconSrc: "/images/icons/skills.png",
     defaultSize: { width: 800, height: 540, minWidth: 520, minHeight: 400 },
   },
   experiments: {
@@ -108,6 +117,7 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     description: "Interactive generative art & 3D lab",
     accent: "coral",
     icon: Sparkles,
+    iconSrc: "/images/icons/experiments.png",
     defaultSize: { width: 840, height: 560, minWidth: 520, minHeight: 400 },
   },
   "build-log": {
@@ -116,6 +126,7 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     description: "Chronological engineering journal",
     accent: "ink",
     icon: BookOpen,
+    iconSrc: "/images/icons/build-log.png",
     defaultSize: { width: 780, height: 520, minWidth: 500, minHeight: 380 },
   },
   resume: {
@@ -124,6 +135,7 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     description: "Summary & replaceable PDF viewer",
     accent: "cobalt",
     icon: FileText,
+    iconSrc: "/images/icons/resume.png",
     defaultSize: { width: 760, height: 540, minWidth: 480, minHeight: 380 },
   },
   contact: {
@@ -132,6 +144,7 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     description: "Email, GitHub & availability",
     accent: "coral",
     icon: Mail,
+    iconSrc: "/images/icons/contact.png",
     defaultSize: { width: 660, height: 470, minWidth: 440, minHeight: 340 },
   },
   "recycle-bin": {
@@ -140,7 +153,8 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     description: "Discarded AI slop & clichés",
     accent: "ink",
     icon: Trash2,
-    defaultSize: { width: 580, height: 410, minWidth: 420, minHeight: 320 },
+    iconSrc: "/images/icons/recycle-bin.png",
+    defaultSize: { width: 580, height: 420, minWidth: 420, minHeight: 320 },
   },
   terminal: {
     appId: "terminal",
@@ -148,7 +162,17 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     description: "Safe portfolio command shell",
     accent: "botanical",
     icon: Terminal,
+    iconSrc: "/images/icons/terminal.png",
     defaultSize: { width: 700, height: 450, minWidth: 460, minHeight: 320 },
+  },
+  minesweeper: {
+    appId: "minesweeper",
+    label: "Minesweeper",
+    description: "Classic 9×9 retro game",
+    accent: "ink",
+    icon: Bomb,
+    iconSrc: "/images/icons/minesweeper.png",
+    defaultSize: { width: 320, height: 410, minWidth: 300, minHeight: 385 },
   },
 };
 
@@ -163,4 +187,5 @@ export const DESKTOP_SHORTCUTS: AppId[] = [
   "contact",
   "recycle-bin",
   "terminal",
+  "minesweeper",
 ];

@@ -65,7 +65,7 @@ export function Taskbar({
 
         <div className="flex items-center gap-1 min-w-0 overflow-x-auto py-1">
           {windows.map((win) => {
-            const Icon = APP_REGISTRY[win.appId].icon;
+            const iconSrc = APP_REGISTRY[win.appId].iconSrc;
             const active = activeWindowId === win.id && !win.minimized;
             return (
               <button
@@ -82,7 +82,11 @@ export function Taskbar({
                   active ? "xp-taskbar-item-active" : ""
                 }`}
               >
-                <Icon className="w-3.5 h-3.5 shrink-0 drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]" />
+                <img
+                  src={iconSrc}
+                  alt=""
+                  className="w-4 h-4 object-contain [image-rendering:pixelated] shrink-0"
+                />
                 <span className="truncate">{win.title.replace("SATYA.OS — ", "")}</span>
               </button>
             );

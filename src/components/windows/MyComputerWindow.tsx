@@ -1,48 +1,51 @@
 "use client";
 
-import { Cpu, FileText, FolderOpen, HardDrive, Mail, Sparkles, Terminal, Wrench } from "lucide-react";
+import { useState } from "react";
+import { Activity, X } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { PROJECTS } from "@/data/projects";
 import { useWindowManager } from "../desktop/WindowManagerContext";
 
 export function MyComputerWindow() {
   const { openApp, onEnterRecruiterMode } = useWindowManager();
+  const [showDiagMeme, setShowDiagMeme] = useState(false);
 
   const drives = [
     {
       label: "Projects (C:)",
       detail: `${PROJECTS.length} documented builds · 4 flagship`,
       appId: "projects" as const,
-      icon: FolderOpen,
-      accent: "text-[#1463c6]",
+      iconSrc: "/images/icons/projects.png",
     },
     {
       label: "Toolbox (D:)",
       detail: "5 practical technology categories",
       appId: "skills" as const,
-      icon: Wrench,
-      accent: "text-[#2d882e]",
+      iconSrc: "/images/icons/skills.png",
     },
     {
       label: "Lab & Shaders (E:)",
       detail: "Interactive canvas & 3D experiments",
       appId: "experiments" as const,
-      icon: Sparkles,
-      accent: "text-[#d4462c]",
+      iconSrc: "/images/icons/experiments.png",
     },
     {
       label: "Resume & Bio (F:)",
       detail: `B.Tech CSE · Expected ${PROFILE.education.expectedGraduation}`,
       appId: "resume" as const,
-      icon: FileText,
-      accent: "text-[#1463c6]",
+      iconSrc: "/images/icons/resume.png",
     },
     {
       label: "Command Prompt (Z:)",
       detail: "Allowlisted safe portfolio shell",
       appId: "terminal" as const,
-      icon: Terminal,
-      accent: "text-[#333333]",
+      iconSrc: "/images/icons/terminal.png",
+    },
+    {
+      label: "Minesweeper (G:)",
+      detail: "Classic 9×9 retro game",
+      appId: "minesweeper" as const,
+      iconSrc: "/images/icons/minesweeper.png",
     },
   ];
 
@@ -58,23 +61,30 @@ export function MyComputerWindow() {
             <button
               type="button"
               onClick={() => openApp("about")}
-              className="flex items-center gap-1.5 hover:underline cursor-pointer text-left"
+              className="block hover:underline cursor-pointer text-left"
             >
-              <Cpu className="w-3.5 h-3.5 shrink-0" /> View About Satya
+              View About Satya
             </button>
             <button
               type="button"
               onClick={() => openApp("projects")}
-              className="flex items-center gap-1.5 hover:underline cursor-pointer text-left"
+              className="block hover:underline cursor-pointer text-left"
             >
-              <FolderOpen className="w-3.5 h-3.5 shrink-0" /> Browse All 11 Projects
+              Browse All 11 Projects
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowDiagMeme(true)}
+              className="flex items-center gap-1 hover:underline cursor-pointer text-left font-bold text-[#c43820]"
+            >
+              <Activity className="w-3 h-3 shrink-0" /> Run System Diagnostics
             </button>
             <button
               type="button"
               onClick={onEnterRecruiterMode}
-              className="flex items-center gap-1.5 hover:underline cursor-pointer text-left font-bold"
+              className="block hover:underline cursor-pointer text-left font-bold"
             >
-              <HardDrive className="w-3.5 h-3.5 shrink-0" /> Open Recruiter Mode
+              Open Recruiter Mode
             </button>
           </div>
         </div>
@@ -87,16 +97,16 @@ export function MyComputerWindow() {
             <button
               type="button"
               onClick={() => openApp("contact")}
-              className="flex items-center gap-1.5 hover:underline cursor-pointer text-left"
+              className="block hover:underline cursor-pointer text-left"
             >
-              <Mail className="w-3.5 h-3.5 shrink-0" /> Contact Satya
+              Contact Satya
             </button>
             <button
               type="button"
               onClick={() => openApp("resume")}
-              className="flex items-center gap-1.5 hover:underline cursor-pointer text-left"
+              className="block hover:underline cursor-pointer text-left"
             >
-              <FileText className="w-3.5 h-3.5 shrink-0" /> Resume Viewer
+              Resume Viewer
             </button>
           </div>
         </div>
@@ -116,9 +126,11 @@ export function MyComputerWindow() {
       {/* Right white drives panel */}
       <div className="p-5 space-y-5 bg-white">
         <div className="flex items-center gap-4 pb-3 border-b border-[#d4d0c8]">
-          <div className="w-12 h-12 rounded-[5px] bg-gradient-to-br from-[#52a3f7] to-[#0f58c7] text-white border border-[#003c74] flex items-center justify-center shrink-0 shadow-sm">
-            <Cpu className="w-6 h-6" />
-          </div>
+          <img
+            src="/images/icons/computer.png"
+            alt="My Computer"
+            className="w-12 h-12 object-contain [image-rendering:pixelated] shrink-0"
+          />
           <div>
             <h2 className="font-display text-xl font-bold text-[#0a246a] leading-tight">
               {PROFILE.productName} System Info
@@ -130,29 +142,30 @@ export function MyComputerWindow() {
         </div>
 
         <div>
-          <h3 className="text-[11px] font-bold text-[#0a246a] pb-1 border-b border-gradient-to-r border-[#89a9d6] mb-3">
+          <h3 className="text-[11px] font-bold text-[#0a246a] pb-1 border-b border-[#89a9d6] mb-3">
             Drives &amp; Workspace Folders
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {drives.map((d) => {
-              const Icon = d.icon;
-              return (
-                <button
-                  key={d.label}
-                  type="button"
-                  onClick={() => openApp(d.appId)}
-                  className="flex items-center gap-3 p-3 rounded-[3px] bg-white hover:bg-[#eaf2fc] border border-transparent hover:border-[#7da2ce] transition-colors text-left cursor-pointer"
-                >
-                  <Icon className={`w-8 h-8 shrink-0 ${d.accent}`} />
-                  <div>
-                    <div className="font-sans font-bold text-[12px] text-[#0a246a]">
-                      {d.label}
-                    </div>
-                    <div className="text-[11px] text-[#555]">{d.detail}</div>
+            {drives.map((d) => (
+              <button
+                key={d.label}
+                type="button"
+                onClick={() => openApp(d.appId)}
+                className="flex items-center gap-3 p-3 rounded-[3px] bg-white hover:bg-[#eaf2fc] border border-transparent hover:border-[#7da2ce] transition-colors text-left cursor-pointer"
+              >
+                <img
+                  src={d.iconSrc}
+                  alt={d.label}
+                  className="w-9 h-9 object-contain [image-rendering:pixelated] shrink-0"
+                />
+                <div>
+                  <div className="font-sans font-bold text-[12px] text-[#0a246a]">
+                    {d.label}
                   </div>
-                </button>
-              );
-            })}
+                  <div className="text-[11px] text-[#555]">{d.detail}</div>
+                </div>
+              </button>
+            ))}
           </div>
         </div>
 
@@ -161,6 +174,39 @@ export function MyComputerWindow() {
           <strong>src/data/projects.ts</strong> with zero database required.
         </div>
       </div>
+
+      {/* Retro Diagnostics Easter Egg Dialog */}
+      {showDiagMeme && (
+        <div
+          role="dialog"
+          aria-label="System Diagnostics"
+          className="fixed inset-0 z-[9850] bg-black/45 flex items-center justify-center p-4"
+          onClick={() => setShowDiagMeme(false)}
+        >
+          <div
+            className="bg-[#c0c0c0] border-2 border-[#000] p-1 shadow-[6px_6px_0_rgba(0,0,0,0.45)] max-w-md w-full"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-2 py-1 bg-[#000080] text-white text-xs font-mono font-bold mb-1">
+              <span>Diagnostics Result</span>
+              <button
+                type="button"
+                onClick={() => setShowDiagMeme(false)}
+                aria-label="Close popup"
+                className="bg-[#c0c0c0] text-black px-1 cursor-pointer"
+              >
+                <X className="w-3 h-3" />
+              </button>
+            </div>
+            <img
+              src="/images/retro/computer-setup-meme.jpg"
+              alt="Windows Computer Setup Your Computer Sucks So What"
+              className="w-full h-auto block cursor-pointer"
+              onClick={() => setShowDiagMeme(false)}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
