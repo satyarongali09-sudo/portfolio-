@@ -6,6 +6,7 @@ import {
   JetBrains_Mono,
   Caveat,
 } from "next/font/google";
+import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -45,7 +46,7 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://satya-os.vercel.app"),
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: "SATYA.OS — Satya | AI Engineer & Product Engineer",
     template: "%s | SATYA.OS",
