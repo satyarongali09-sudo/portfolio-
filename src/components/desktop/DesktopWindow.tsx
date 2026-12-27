@@ -97,8 +97,8 @@ export function DesktopWindow({
         position: "fixed",
         left: 0,
         top: 0,
-        width: "100vw",
-        height: "calc(100vh - 36px)",
+        width: "100%",
+        height: "calc(100% - 36px)",
         zIndex: win.zIndex,
       }
     : {

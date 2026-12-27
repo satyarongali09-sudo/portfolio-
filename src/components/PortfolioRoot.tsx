@@ -68,17 +68,30 @@ export function PortfolioRoot() {
   }
 
   return (
-    <>
-      <DesktopShell onEnterRecruiterMode={() => setRecruiterMode(true)} />
-      {!bootDone && (
-        <BootSequence
-          onEnterWorkspace={() => setBootDismissed(true)}
-          onRecruiterMode={() => {
-            setBootDismissed(true);
-            setRecruiterMode(true);
-          }}
-        />
-      )}
-    </>
+    <div className="crt-monitor-bezel">
+      <div className="crt-screen">
+        <DesktopShell onEnterRecruiterMode={() => setRecruiterMode(true)} />
+        {!bootDone && (
+          <BootSequence
+            onEnterWorkspace={() => setBootDismissed(true)}
+            onRecruiterMode={() => {
+              setBootDismissed(true);
+              setRecruiterMode(true);
+            }}
+          />
+        )}
+        <div className="crt-glass-overlay" aria-hidden="true" />
+      </div>
+      {/* Subtle CRT bezel bottom rim with tiny power LED */}
+      <div
+        aria-hidden="true"
+        className="h-[6px] pt-1 px-5 flex items-center justify-end gap-2 select-none"
+      >
+        <span className="font-mono text-[8px] tracking-[0.22em] text-white/35 uppercase">
+          SATYA.OS CRT-17
+        </span>
+        <span className="w-1.5 h-1.5 rounded-full bg-[#4ade80] shadow-[0_0_6px_#4ade80]" />
+      </div>
+    </div>
   );
 }
