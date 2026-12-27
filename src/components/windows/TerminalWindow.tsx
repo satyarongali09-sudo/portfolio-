@@ -160,15 +160,15 @@ export function TerminalWindow() {
   };
 
   return (
-    <div className="h-full min-h-[340px] flex flex-col bg-[#141716] text-paper font-mono text-xs sm:text-[13px]">
-      <div className="px-3 py-2 bg-[#1e2422] border-b border-paper/15 flex flex-wrap gap-1.5 items-center">
-        <span className="text-cream/70 text-[10px] mr-1">Quick run:</span>
+    <div className="h-full min-h-[340px] flex flex-col bg-[#0c0c0c] text-[#d9d9d9] font-mono text-xs sm:text-[13px]">
+      <div className="px-3 py-1.5 bg-[#1b1b1b] border-b border-white/15 flex flex-wrap gap-1.5 items-center">
+        <span className="text-[#b5b5b5] text-[10px] mr-1">SATYA.OS Command Prompt — quick run:</span>
         {["help", "projects", "skills", "about", "github", "contact", "clear"].map((cmd) => (
           <button
             key={cmd}
             type="button"
             onClick={() => runCommand(cmd)}
-            className="px-2 py-0.5 bg-botanical/60 hover:bg-botanical border border-paper/20 text-[10px] text-paper cursor-pointer"
+            className="px-2 py-0.5 bg-[#316ac5]/80 hover:bg-[#316ac5] border border-white/25 rounded-[2px] text-[10px] text-white cursor-pointer"
           >
             {cmd}
           </button>
@@ -183,10 +183,10 @@ export function TerminalWindow() {
               line.kind === "cmd"
                 ? "text-[#7aa2ff] font-bold mt-2"
                 : line.kind === "accent"
-                  ? "text-coral font-bold"
+                  ? "text-[#ffd27d] font-bold"
                   : line.kind === "err"
                     ? "text-[#ff8f87]"
-                    : "text-paper/90 whitespace-pre-wrap"
+                    : "text-[#e5e5e5] whitespace-pre-wrap"
             }
           >
             {line.text}
@@ -201,15 +201,15 @@ export function TerminalWindow() {
           runCommand(input);
           setInput("");
         }}
-        className="flex items-center gap-2 px-4 py-3 border-t border-paper/20 bg-[#1a1f1d]"
+        className="flex items-center gap-2 px-4 py-2.5 border-t border-white/20 bg-[#141414]"
       >
-        <span className="text-[#7aa2ff] font-bold shrink-0">satya@os:~$</span>
+        <span className="text-white font-bold shrink-0">C:\Users\Satya&gt;</span>
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
           aria-label="Terminal command input"
           placeholder="type 'help' and press Enter..."
-          className="flex-1 bg-transparent text-paper outline-none placeholder:text-cream/40"
+          className="flex-1 bg-transparent text-white outline-none placeholder:text-white/40"
         />
       </form>
     </div>

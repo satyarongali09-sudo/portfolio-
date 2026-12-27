@@ -125,11 +125,11 @@ function DesktopSurface() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [cycleWindows, openApp, selectedShortcut, windows]);
 
-  const iconAccentBg: Record<string, string> = {
-    cobalt: "bg-paper text-cobalt",
-    coral: "bg-paper text-coral",
-    botanical: "bg-paper text-botanical",
-    ink: "bg-paper text-ink",
+  const iconAccentStyle: Record<string, string> = {
+    cobalt: "bg-gradient-to-br from-[#52a3f7] to-[#0f58c7] text-white border-white/80",
+    coral: "bg-gradient-to-br from-[#f2876b] to-[#c73d24] text-white border-white/80",
+    botanical: "bg-gradient-to-br from-[#64bd64] to-[#247024] text-white border-white/80",
+    ink: "bg-gradient-to-br from-[#6d7a89] to-[#2e3844] text-white border-white/80",
   };
 
   return (
@@ -149,10 +149,10 @@ function DesktopSurface() {
     >
       <DesktopWallpaper />
 
-      {/* Desktop shortcuts grid (2 neat vertical columns on left) */}
+      {/* Classic XP desktop shortcuts grid */}
       <nav
         aria-label="Desktop shortcuts"
-        className="relative z-[2] pt-10 pl-4 pb-16 grid grid-flow-col grid-rows-6 gap-y-2.5 gap-x-2 w-fit"
+        className="relative z-[2] pt-5 pl-3 pb-12 grid grid-flow-col grid-rows-6 gap-y-2.5 gap-x-1.5 w-fit"
       >
         {DESKTOP_SHORTCUTS.map((appId) => {
           const spec = APP_REGISTRY[appId];
@@ -176,18 +176,24 @@ function DesktopSurface() {
                   openApp(appId);
                 }
               }}
-              className={`w-[88px] flex flex-col items-center gap-1.5 p-2 rounded-[4px] text-center cursor-pointer transition-colors ${
+              className={`w-[86px] flex flex-col items-center gap-1 p-1.5 rounded-[3px] text-center cursor-pointer transition-colors ${
                 isSelected
-                  ? "bg-paper/25 ring-1 ring-dashed ring-paper"
-                  : "hover:bg-paper/12"
+                  ? "bg-[#316ac5]/55 outline-1 outline-dotted outline-white/90"
+                  : "hover:bg-white/15"
               }`}
             >
               <span
-                className={`w-11 h-11 rounded-[6px] border-2 border-ink shadow-[2px_3px_0_rgba(23,23,23,0.45)] flex items-center justify-center ${iconAccentBg[spec.accent]}`}
+                className={`w-11 h-11 rounded-[7px] border shadow-[0_3px_6px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.45)] flex items-center justify-center ${iconAccentStyle[spec.accent]}`}
               >
-                <Icon className="w-5 h-5" />
+                <Icon className="w-5 h-5 drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)]" />
               </span>
-              <span className="text-[11px] font-display font-bold leading-tight text-paper drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+              <span
+                className={`text-[11px] font-sans leading-tight px-1 py-0.5 rounded-[2px] text-white ${
+                  isSelected
+                    ? "bg-[#316ac5]"
+                    : "drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]"
+                }`}
+              >
                 {spec.label}
               </span>
             </button>

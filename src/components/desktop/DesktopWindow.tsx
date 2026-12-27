@@ -22,6 +22,8 @@ export function DesktopWindow({
     focusWindow,
     moveWindow,
     resizeWindow,
+    arrangeCascade,
+    onEnterRecruiterMode,
   } = useWindowManager();
   const prefersReduced = useReducedMotion();
   const dragState = useRef<{
@@ -96,7 +98,7 @@ export function DesktopWindow({
         left: 0,
         top: 0,
         width: "100vw",
-        height: "calc(100vh - 46px)",
+        height: "calc(100vh - 36px)",
         zIndex: win.zIndex,
       }
     : {
@@ -113,10 +115,10 @@ export function DesktopWindow({
       role="dialog"
       aria-label={win.title}
       style={style}
-      initial={prefersReduced ? false : { opacity: 0, scale: 0.95 }}
+      initial={prefersReduced ? false : { opacity: 0, scale: 0.96 }}
       animate={{ opacity: 1, scale: 1 }}
-      exit={prefersReduced ? undefined : { opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.16, ease: "easeOut" }}
+      exit={prefersReduced ? undefined : { opacity: 0, scale: 0.97 }}
+      transition={{ duration: 0.14, ease: "easeOut" }}
       onMouseDown={() => {
         if (!isActive) focusWindow(win.id);
       }}
@@ -124,9 +126,9 @@ export function DesktopWindow({
         isActive ? "xp-window-active" : ""
       } ${win.maximized ? "!rounded-none" : ""}`}
     >
-      {/* Title Bar */}
+      {/* Authentic Glossy Luna Title Bar */}
       <div
-        className={`flex items-center justify-between gap-2 px-2.5 h-9 shrink-0 cursor-grab active:cursor-grabbing ${
+        className={`flex items-center justify-between gap-2 px-2 h-[30px] shrink-0 cursor-grab active:cursor-grabbing ${
           isActive ? "xp-titlebar" : "xp-titlebar-inactive"
         } ${win.maximized ? "!rounded-none" : ""}`}
         onPointerDown={onTitlePointerDown}
@@ -134,21 +136,23 @@ export function DesktopWindow({
         onPointerUp={onTitlePointerUp}
         onDoubleClick={() => toggleMaximizeWindow(win.id)}
       >
-        <div className="flex items-center gap-2 min-w-0">
-          <Icon className="w-4 h-4 shrink-0 text-paper" />
-          <span className="font-display font-bold text-[13px] tracking-tight truncate">
+        <div className="flex items-center gap-1.5 min-w-0">
+          <span className="w-4 h-4 rounded-[2px] bg-white/15 flex items-center justify-center shrink-0">
+            <Icon className="w-3.5 h-3.5 text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.45)]" />
+          </span>
+          <span className="font-sans font-bold text-[12px] tracking-[0.01em] truncate">
             {win.title}
           </span>
         </div>
 
-        <div className="flex items-center gap-1 shrink-0">
+        <div className="flex items-center gap-[3px] shrink-0">
           <button
             type="button"
             aria-label={`Minimize ${win.title}`}
             onClick={() => minimizeWindow(win.id)}
             className="xp-win-ctrl cursor-pointer"
           >
-            <Minus className="w-3 h-3" strokeWidth={2.75} />
+            <Minus className="w-3 h-3" strokeWidth={3} />
           </button>
           <button
             type="button"
@@ -168,27 +172,79 @@ export function DesktopWindow({
             onClick={() => closeWindow(win.id)}
             className="xp-win-ctrl xp-win-close cursor-pointer"
           >
-            <X className="w-3 h-3" strokeWidth={2.75} />
+            <X className="w-3.5 h-3.5" strokeWidth={3} />
           </button>
         </div>
       </div>
 
-      {/* Content */}
-      <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden bg-paper os-scroll">
-        {children}
+      {/* Beveled XP Window Body */}
+      <div
+        className={`flex-1 min-h-0 flex flex-col overflow-hidden ${
+          isActive ? "xp-window-frame" : "xp-window-frame-inactive"
+        }`}
+      >
+        <div className="xp-menubar flex items-center justify-between px-1.5 py-0.5 shrink-0 select-none">
+          <div className="flex items-center gap-0.5">
+            <button
+              type="button"
+              onClick={() => closeWindow(win.id)}
+              className="xp-menubar-item"
+              title="Close window"
+            >
+              File
+            </button>
+            <button
+              type="button"
+              onClick={() => toggleMaximizeWindow(win.id)}
+              className="xp-menubar-item"
+              title="Maximize / restore window"
+            >
+              View
+            </button>
+            <button
+              type="button"
+              onClick={arrangeCascade}
+              className="xp-menubar-item"
+              title="Cascade open windows"
+            >
+              Window
+            </button>
+            <button
+              type="button"
+              onClick={onEnterRecruiterMode}
+              className="xp-menubar-item"
+              title="Switch to Recruiter Mode"
+            >
+              Recruiter
+            </button>
+          </div>
+          <span className="hidden sm:inline text-[10px] text-[#666] pr-1.5 font-mono">
+            SATYA.OS
+          </span>
+        </div>
+
+        <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden bg-paper os-scroll">
+          {children}
+        </div>
+
+        <div className="xp-statusbar px-2.5 py-1 flex items-center justify-between text-[11px] shrink-0 select-none">
+          <span className="truncate">{APP_REGISTRY[win.appId].description}</span>
+          <span className="hidden sm:inline text-[#555] shrink-0 ml-2">
+            My Computer
+          </span>
+        </div>
       </div>
 
-      {/* Bottom-right resize grip */}
       {!win.maximized && (
         <div
           aria-hidden="true"
           onPointerDown={onResizePointerDown}
           onPointerMove={onResizePointerMove}
           onPointerUp={onResizePointerUp}
-          className="absolute right-0 bottom-0 w-4 h-4 cursor-nwse-resize z-20"
+          className="absolute right-[3px] bottom-[3px] w-4 h-4 cursor-nwse-resize z-20"
           style={{
             background:
-              "linear-gradient(135deg, transparent 45%, rgba(23,23,23,0.45) 45%, rgba(23,23,23,0.45) 55%, transparent 55%, transparent 72%, rgba(23,23,23,0.55) 72%, rgba(23,23,23,0.55) 82%, transparent 82%)",
+              "linear-gradient(135deg, transparent 45%, rgba(90,90,90,0.45) 45%, rgba(90,90,90,0.45) 55%, transparent 55%, transparent 72%, rgba(90,90,90,0.55) 72%, rgba(90,90,90,0.55) 82%, transparent 82%)",
           }}
         />
       )}

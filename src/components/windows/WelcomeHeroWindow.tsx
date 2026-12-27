@@ -8,16 +8,24 @@ export function WelcomeHeroWindow() {
   const { openApp } = useWindowManager();
 
   return (
-    <div className="relative min-h-full bg-paper paper-grain overflow-hidden p-6 sm:p-8 flex flex-col justify-between gap-6">
-      {/* Decorative botanical & brush marks strictly behind text, never obstructing */}
+    <div className="relative min-h-full bg-white overflow-hidden p-6 sm:p-8 flex flex-col justify-between gap-6">
+      {/* Subtle XP sky header wash + editorial brush marks behind text */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-20 pointer-events-none"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(82,163,247,0.14) 0%, rgba(255,255,255,0) 100%)",
+        }}
+      />
       <svg
         aria-hidden="true"
         viewBox="0 0 600 400"
-        className="absolute -right-8 -bottom-10 w-72 h-56 pointer-events-none opacity-25"
+        className="absolute -right-8 -bottom-10 w-72 h-56 pointer-events-none opacity-20"
       >
         <path
           d="M20 380 C160 220, 320 300, 560 80"
-          stroke="#2455C5"
+          stroke="#0054E3"
           strokeWidth="36"
           fill="none"
           strokeLinecap="round"
@@ -29,8 +37,8 @@ export function WelcomeHeroWindow() {
       <div className="relative z-10 grid grid-cols-1 md:grid-cols-[1.25fr_0.9fr] gap-7 items-center my-auto">
         {/* Left: Crisp Developer Positioning */}
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-botanical text-paper font-mono text-[11px] font-semibold tracking-wider uppercase border border-ink shadow-[2px_2px_0_#171717]">
-            <span className="w-2 h-2 rounded-full bg-coral" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[3px] bg-[#3c8c3c] text-white font-mono text-[11px] font-semibold tracking-wider uppercase border border-[#245924] shadow-sm">
+            <span className="w-2 h-2 rounded-full bg-[#ffd24d]" />
             {PROFILE.availability.status}
           </div>
 
