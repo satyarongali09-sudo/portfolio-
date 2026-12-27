@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <rect width="1200" height="720" fill="#EFE6D6"/>
+  <rect x="36" y="36" width="1128" height="648" rx="10" fill="#F7F3E9" stroke="#171717" stroke-width="2"/>
+  <text x="80" y="96" font-family="monospace" font-size="14" font-weight="700" fill="#2455C5" letter-spacing="1.5">DAYSLIP — WINDOWS FLOATING WIDGET &amp; OFFLINE SYNC</text>
+  <text x="80" y="128" font-family="sans-serif" font-size="28" font-weight="700" fill="#171717">Web App + Native Windows Integration</text>
+
+  <!-- Floating window 1 -->
+  <rect x="100" y="180" width="440" height="320" rx="8" fill="#FFFFFF" stroke="#171717" stroke-width="2"/>
+  <rect x="100" y="180" width="440" height="38" rx="8" fill="#2455C5"/>
+  <rect x="100" y="206" width="440" height="12" fill="#2455C5"/>
+  <text x="120" y="204" font-family="monospace" font-size="12" font-weight="700" fill="#F7F3E9">floating-habit-widget.exe</text>
+  <rect x="128" y="248" width="384" height="64" rx="6" fill="#EFE6D6"/>
+  <text x="148" y="286" font-family="monospace" font-size="13" fill="#171717">Always-on-top desktop slip</text>
+  <rect x="128" y="330" width="180" height="120" rx="6" fill="#174D3C"/>
+  <text x="148" y="368" font-family="monospace" font-size="12" fill="#F7F3E9">OFFLINE CACHE</text>
+  <text x="148" y="394" font-family="monospace" font-size="18" font-weight="700" fill="#F7F3E9">SQLite</text>
+  <rect x="332" y="330" width="180" height="120" rx="6" fill="#E85B50"/>
+  <text x="352" y="368" font-family="monospace" font-size="12" fill="#F7F3E9">PRINT QUEUE</text>
+  <text x="352" y="394" font-family="monospace" font-size="18" font-weight="700" fill="#F7F3E9">Receipts</text>
+
+  <!-- Floating window 2 -->
+  <rect x="640" y="230" width="440" height="320" rx="8" fill="#171717" stroke="#171717" stroke-width="2"/>
+  <text x="676" y="284" font-family="monospace" font-size="13" font-weight="700" fill="#E85B50">CONFLICT RESOLUTION FLOW</text>
+  <text x="676" y="328" font-family="monospace" font-size="13" fill="#F7F3E9">1. Write locally to SQLite</text>
+  <text x="676" y="364" font-family="monospace" font-size="13" fill="#F7F3E9">2. Queue delta while offline</text>
+  <text x="676" y="400" font-family="monospace" font-size="13" fill="#F7F3E9">3. Reconnect → push to CockroachDB</text>
+  <text x="676" y="436" font-family="monospace" font-size="13" fill="#F7F3E9">4. Reconcile divergent timestamps</text>
+  <text x="676" y="492" font-family="monospace" font-size="11" fill="#858585">Placeholder · Replace with desktop screenshot</text>
+
+  <path d="M546 340 C585 340, 595 390, 634 390" stroke="#2455C5" stroke-width="4" stroke-dasharray="8 6"/>
+  <text x="80" y="636" font-family="monospace" font-size="12" fill="#858585">ASSET SLOT: public/images/projects/dayslip/desktop-sync.svg</text>
+</svg>

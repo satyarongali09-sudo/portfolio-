@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <rect width="1200" height="720" fill="#F7F3E9"/>
+  <rect x="28" y="28" width="1144" height="664" rx="12" fill="#EFE6D6" stroke="#171717" stroke-width="2"/>
+  <rect x="28" y="28" width="1144" height="48" rx="12" fill="#2455C5"/>
+  <rect x="28" y="64" width="1144" height="12" fill="#2455C5"/>
+  <circle cx="58" cy="52" r="7" fill="#F7F3E9"/>
+  <circle cx="82" cy="52" r="7" fill="#E85B50"/>
+  <circle cx="106" cy="52" r="7" fill="#174D3C"/>
+  <text x="136" y="57" font-family="monospace" font-size="14" font-weight="700" fill="#F7F3E9" letter-spacing="1.5">DAYSLIP — YEAR IN SQUARES</text>
+  <text x="1142" y="57" text-anchor="end" font-family="monospace" font-size="12" fill="#EFE6D6">PLACEHOLDER MOCKUP</text>
+
+  <!-- Left panel: Habit Grid -->
+  <rect x="64" y="112" width="740" height="540" rx="8" fill="#F7F3E9" stroke="#171717" stroke-width="1.5"/>
+  <text x="92" y="152" font-family="sans-serif" font-size="22" font-weight="700" fill="#171717">Your year in squares.</text>
+  <text x="92" y="178" font-family="sans-serif" font-size="14" fill="#858585">365-day visual habit matrix · Replace with live screenshot</text>
+
+  <!-- Stylized grid rows -->
+  <g transform="translate(92, 210)">
+    <g fill="#2455C5">
+      <rect x="0" y="0" width="22" height="22" rx="3"/><rect x="30" y="0" width="22" height="22" rx="3" opacity="0.3"/>
+      <rect x="60" y="0" width="22" height="22" rx="3"/><rect x="90" y="0" width="22" height="22" rx="3" opacity="0.7"/>
+      <rect x="120" y="0" width="22" height="22" rx="3"/><rect x="150" y="0" width="22" height="22" rx="3"/>
+      <rect x="180" y="0" width="22" height="22" rx="3" opacity="0.2"/><rect x="210" y="0" width="22" height="22" rx="3"/>
+      <rect x="240" y="0" width="22" height="22" rx="3" opacity="0.65"/><rect x="270" y="0" width="22" height="22" rx="3"/>
+      <rect x="300" y="0" width="22" height="22" rx="3"/><rect x="330" y="0" width="22" height="22" rx="3" opacity="0.4"/>
+      <rect x="360" y="0" width="22" height="22" rx="3"/><rect x="390" y="0" width="22" height="22" rx="3"/>
+      <rect x="420" y="0" width="22" height="22" rx="3" opacity="0.8"/><rect x="450" y="0" width="22" height="22" rx="3"/>
+      <rect x="480" y="0" width="22" height="22" rx="3" opacity="0.25"/><rect x="510" y="0" width="22" height="22" rx="3"/>
+      <rect x="540" y="0" width="22" height="22" rx="3"/><rect x="570" y="0" width="22" height="22" rx="3" opacity="0.5"/>
+      <rect x="600" y="0" width="22" height="22" rx="3"/><rect x="630" y="0" width="22" height="22" rx="3" opacity="0.9"/>
+    </g>
+    <g fill="#174D3C" transform="translate(0, 32)">
+      <rect x="0" y="0" width="22" height="22" rx="3" opacity="0.8"/><rect x="30" y="0" width="22" height="22" rx="3"/>
+      <rect x="60" y="0" width="22" height="22" rx="3" opacity="0.3"/><rect x="90" y="0" width="22" height="22" rx="3"/>
+      <rect x="120" y="0" width="22" height="22" rx="3" opacity="0.55"/><rect x="150" y="0" width="22" height="22" rx="3"/>
+      <rect x="180" y="0" width="22" height="22" rx="3"/><rect x="210" y="0" width="22" height="22" rx="3" opacity="0.2"/>
+      <rect x="240" y="0" width="22" height="22" rx="3"/><rect x="270" y="0" width="22" height="22" rx="3" opacity="0.7"/>
+      <rect x="300" y="0" width="22" height="22" rx="3"/><rect x="330" y="0" width="22" height="22" rx="3"/>
+      <rect x="360" y="0" width="22" height="22" rx="3" opacity="0.35"/><rect x="390" y="0" width="22" height="22" rx="3"/>
+      <rect x="420" y="0" width="22" height="22" rx="3"/><rect x="450" y="0" width="22" height="22" rx="3" opacity="0.45"/>
+      <rect x="480" y="0" width="22" height="22" rx="3"/><rect x="510" y="0" width="22" height="22" rx="3" opacity="0.85"/>
+      <rect x="540" y="0" width="22" height="22" rx="3" opacity="0.2"/><rect x="570" y="0" width="22" height="22" rx="3"/>
+      <rect x="600" y="0" width="22" height="22" rx="3"/><rect x="630" y="0" width="22" height="22" rx="3" opacity="0.6"/>
+    </g>
+    <g fill="#E85B50" transform="translate(0, 64)">
+      <rect x="0" y="0" width="22" height="22" rx="3" opacity="0.4"/><rect x="30" y="0" width="22" height="22" rx="3"/>
+      <rect x="60" y="0" width="22" height="22" rx="3"/><rect x="90" y="0" width="22" height="22" rx="3" opacity="0.2"/>
+      <rect x="120" y="0" width="22" height="22" rx="3"/><rect x="150" y="0" width="22" height="22" rx="3" opacity="0.7"/>
+      <rect x="180" y="0" width="22" height="22" rx="3"/><rect x="210" y="0" width="22" height="22" rx="3"/>
+      <rect x="240" y="0" width="22" height="22" rx="3" opacity="0.3"/><rect x="270" y="0" width="22" height="22" rx="3"/>
+      <rect x="300" y="0" width="22" height="22" rx="3" opacity="0.75"/><rect x="330" y="0" width="22" height="22" rx="3"/>
+      <rect x="360" y="0" width="22" height="22" rx="3"/><rect x="390" y="0" width="22" height="22" rx="3" opacity="0.25"/>
+      <rect x="420" y="0" width="22" height="22" rx="3"/><rect x="450" y="0" width="22" height="22" rx="3"/>
+      <rect x="480" y="0" width="22" height="22" rx="3" opacity="0.6"/><rect x="510" y="0" width="22" height="22" rx="3"/>
+      <rect x="540" y="0" width="22" height="22" rx="3"/><rect x="570" y="0" width="22" height="22" rx="3" opacity="0.4"/>
+      <rect x="600" y="0" width="22" height="22" rx="3" opacity="0.85"/><rect x="630" y="0" width="22" height="22" rx="3"/>
+    </g>
+    <g fill="#2455C5" transform="translate(0, 108)">
+      <rect x="0" y="0" width="652" height="1" fill="#171717" opacity="0.15"/>
+      <text x="0" y="34" font-family="monospace" font-size="13" fill="#171717" font-weight="700">SYNC ENGINE</text>
+      <rect x="0" y="50" width="310" height="84" rx="6" fill="#EFE6D6" stroke="#171717" stroke-width="1.2"/>
+      <text x="18" y="78" font-family="monospace" font-size="12" fill="#2455C5" font-weight="700">SQLite Local Store</text>
+      <text x="18" y="102" font-family="sans-serif" font-size="12" fill="#171717">Offline-first daily journal &amp; habits</text>
+      <text x="18" y="120" font-family="monospace" font-size="11" fill="#858585">conflict_strategy: merge_delta</text>
+
+      <path d="M316 92 H346" stroke="#171717" stroke-width="2" stroke-dasharray="4 3"/>
+
+      <rect x="350" y="50" width="302" height="84" rx="6" fill="#EFE6D6" stroke="#171717" stroke-width="1.2"/>
+      <text x="368" y="78" font-family="monospace" font-size="12" fill="#174D3C" font-weight="700">CockroachDB Cloud</text>
+      <text x="368" y="102" font-family="sans-serif" font-size="12" fill="#171717">Cross-device web + Windows sync</text>
+      <text x="368" y="120" font-family="monospace" font-size="11" fill="#858585">next.js · react · typescript</text>
+    </g>
+    <rect x="0" y="290" width="652" height="104" rx="6" fill="#171717"/>
+    <text x="24" y="328" font-family="monospace" font-size="13" fill="#F7F3E9" font-weight="700">ASSET SLOT: public/images/projects/dayslip/hero.svg</text>
+    <text x="24" y="356" font-family="sans-serif" font-size="13" fill="#EFE6D6">Drop a 1600×960 screenshot of DaySlip web + yearly square view here.</text>
+    <text x="24" y="378" font-family="monospace" font-size="11" fill="#E85B50">STATUS: LIVE — dayslips.vercel.app</text>
+  </g>
+
+  <!-- Right panel: Thermal Receipt -->
+  <rect x="836" y="112" width="300" height="540" rx="6" fill="#FFFFFF" stroke="#171717" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="986" y="158" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="#171717">DAYSLIP</text>
+  <text x="986" y="180" text-anchor="middle" font-family="monospace" font-size="11" fill="#858585">DAILY RECEIPT ARCHIVE</text>
+  <line x1="864" y1="200" x2="1108" y2="200" stroke="#171717" stroke-dasharray="4 4"/>
+  <text x="864" y="236" font-family="monospace" font-size="12" fill="#171717">01  HABIT TRACKING .... [OK]</text>
+  <text x="864" y="272" font-family="monospace" font-size="12" fill="#171717">02  YEARLY MATRIX ..... [OK]</text>
+  <text x="864" y="308" font-family="monospace" font-size="12" fill="#171717">03  DAILY JOURNAL ..... [OK]</text>
+  <text x="864" y="344" font-family="monospace" font-size="12" fill="#171717">04  FLOATING WINDOWS .. [OK]</text>
+  <text x="864" y="380" font-family="monospace" font-size="12" fill="#171717">05  OFFLINE SYNC ...... [OK]</text>
+  <text x="864" y="416" font-family="monospace" font-size="12" fill="#171717">06  CONFLICT HANDLING . [OK]</text>
+  <line x1="864" y1="450" x2="1108" y2="450" stroke="#171717" stroke-dasharray="4 4"/>
+  <text x="986" y="488" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#2455C5">PROGRESS IN PRINT</text>
+  <g transform="translate(876, 520)" fill="#171717">
+    <rect x="0" y="0" width="6" height="64"/><rect x="12" y="0" width="3" height="64"/><rect x="21" y="0" width="9" height="64"/>
+    <rect x="36" y="0" width="4" height="64"/><rect x="46" y="0" width="2" height="64"/><rect x="54" y="0" width="8" height="64"/>
+    <rect x="68" y="0" width="5" height="64"/><rect x="79" y="0" width="10" height="64"/><rect x="96" y="0" width="3" height="64"/>
+    <rect x="105" y="0" width="6" height="64"/><rect x="118" y="0" width="4" height="64"/><rect x="128" y="0" width="9" height="64"/>
+    <rect x="144" y="0" width="3" height="64"/><rect x="153" y="0" width="7" height="64"/><rect x="167" y="0" width="5" height="64"/>
+    <rect x="179" y="0" width="9" height="64"/><rect x="194" y="0" width="4" height="64"/><rect x="204" y="0" width="8" height="64"/>
+  </g>
+</svg>

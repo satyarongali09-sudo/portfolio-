@@ -1,0 +1,375 @@
+"use client";
+
+import { useState } from "react";
+import {
+  Briefcase,
+  FolderOpen,
+  Github,
+  Home,
+  Mail,
+  MoreHorizontal,
+  User,
+  Wrench,
+  ExternalLink,
+  ArrowRight,
+  GraduationCap,
+  FileText,
+} from "lucide-react";
+import { PROFILE } from "@/data/profile";
+import { PROJECTS, getProjectBySlug, type ProjectTier } from "@/data/projects";
+import { SKILL_CATEGORIES } from "@/data/skills";
+import { BUILD_LOG_ENTRIES } from "@/data/buildLog";
+import { StatusBadge } from "../shared/StatusBadge";
+import { ProjectCaseStudyView } from "../shared/ProjectCaseStudyView";
+
+type MobileTab = "home" | "projects" | "about" | "skills" | "more";
+
+export function MobilePortfolio({
+  onEnterRecruiterMode,
+}: {
+  onEnterRecruiterMode: () => void;
+}) {
+  const [tab, setTab] = useState<MobileTab>("home");
+  const [projectFilter, setProjectFilter] = useState<"all" | ProjectTier>("all");
+  const [activeSlug, setActiveSlug] = useState<string | null>(null);
+
+  const selectedProject = activeSlug ? getProjectBySlug(activeSlug) : undefined;
+  const visibleProjects =
+    projectFilter === "all"
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.tier === projectFilter);
+
+  if (selectedProject) {
+    return (
+      <div className="min-h-screen bg-paper text-ink pb-8">
+        <div className="sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-cobalt text-paper border-b-2 border-ink">
+          <button
+            type="button"
+            onClick={() => setActiveSlug(null)}
+            className="font-mono text-xs font-bold underline underline-offset-4 cursor-pointer"
+          >
+            ← Back
+          </button>
+          <span className="font-display font-bold text-sm truncate ml-3">
+            {selectedProject.shortTitle}
+          </span>
+        </div>
+        <ProjectCaseStudyView project={selectedProject} compact />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-paper text-ink paper-grain pb-24">
+      {/* Top app bar */}
+      <header className="sticky top-0 z-30 bg-cobalt text-paper border-b-2 border-ink px-4 py-3 flex items-center justify-between">
+        <div className="font-display font-bold text-lg tracking-tight">
+          SATYA<span className="text-coral">.</span>OS
+        </div>
+        <button
+          type="button"
+          onClick={onEnterRecruiterMode}
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-coral text-paper border border-ink font-display font-bold text-[11px] cursor-pointer tactile"
+        >
+          <Briefcase className="w-3.5 h-3.5" />
+          Recruiter
+        </button>
+      </header>
+
+      <main className="px-4 py-6 max-w-2xl mx-auto">
+        {tab === "home" && (
+          <div className="space-y-6">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-botanical text-paper font-mono text-[10px] font-bold uppercase tracking-wider border border-ink">
+              <span className="w-2 h-2 rounded-full bg-coral" />
+              {PROFILE.availability.status}
+            </div>
+
+            <div>
+              <h1 className="font-display text-4xl font-bold tracking-[-0.04em] leading-none">
+                {PROFILE.headline}
+              </h1>
+              <p className="mt-1.5 font-serif italic text-3xl text-cobalt">
+                {PROFILE.subheading}
+              </p>
+              <p className="mt-3 text-sm text-ink/85 leading-relaxed">
+                {PROFILE.supportingText}
+              </p>
+            </div>
+
+            <div className="relative mx-auto max-w-[260px]">
+              <div className="polaroid-card p-2 -rotate-1">
+                <img
+                  src={PROFILE.photos.mainPortrait}
+                  alt={PROFILE.photos.mainPortraitAlt}
+                  className="w-full aspect-[3/4] object-cover object-top"
+                />
+              </div>
+              <span className="font-hand text-xl text-coral bg-paper px-2 py-0.5 border border-ink absolute -bottom-2 -right-2 rotate-3">
+                CSE · 2029
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5 pt-2">
+              <button
+                type="button"
+                onClick={() => setTab("projects")}
+                className="xp-btn-primary py-3 px-3 font-display font-bold text-[13px] whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                Projects <ArrowRight className="w-4 h-4 shrink-0" />
+              </button>
+              <a
+                href={`mailto:${PROFILE.contact.email}`}
+                className="xp-btn py-3 px-3 font-display font-bold text-[13px] whitespace-nowrap flex items-center justify-center gap-1.5"
+              >
+                <Mail className="w-4 h-4 shrink-0" /> Email Satya
+              </a>
+            </div>
+
+            <div className="flex items-center justify-between p-3.5 bg-cream border-2 border-ink text-xs font-mono">
+              <a
+                href={PROFILE.contact.githubPrimary}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-cobalt font-bold"
+              >
+                <Github className="w-4 h-4" /> GitHub
+              </a>
+              <span className="text-muted">4 Flagship · 11 Projects</span>
+            </div>
+          </div>
+        )}
+
+        {tab === "projects" && (
+          <div className="space-y-4">
+            <h2 className="font-display text-2xl font-bold">My Projects</h2>
+            <div className="flex gap-1.5 overflow-x-auto pb-1">
+              {(["all", "flagship", "secondary", "creative"] as const).map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  onClick={() => setProjectFilter(f)}
+                  className={`px-3 py-1.5 text-xs font-mono font-semibold border border-ink shrink-0 uppercase cursor-pointer ${
+                    projectFilter === f ? "bg-cobalt text-paper" : "bg-cream text-ink"
+                  }`}
+                >
+                  {f}
+                </button>
+              ))}
+            </div>
+
+            <div className="space-y-4">
+              {visibleProjects.map((project) => (
+                <article
+                  key={project.slug}
+                  className="bg-cream border-2 border-ink overflow-hidden"
+                >
+                  <div className="aspect-[16/9] bg-paper border-b border-ink/25">
+                    <img
+                      src={project.coverImage}
+                      alt={project.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="p-4 space-y-2.5">
+                    <div className="flex flex-wrap gap-1">
+                      {project.statuses.map((s) => (
+                        <StatusBadge key={s} status={s} />
+                      ))}
+                    </div>
+                    <h3 className="font-display font-bold text-xl">{project.title}</h3>
+                    <p className="font-serif italic text-lg text-cobalt">{project.tagline}</p>
+                    <p className="text-xs text-ink/85 leading-relaxed">{project.summary}</p>
+                    <div className="flex flex-wrap items-center gap-3 pt-2">
+                      <button
+                        type="button"
+                        onClick={() => setActiveSlug(project.slug)}
+                        className="xp-btn-primary px-3.5 py-2 text-xs font-display font-bold cursor-pointer"
+                      >
+                        Case Study
+                      </button>
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-mono text-cobalt"
+                        >
+                          Live <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {tab === "about" && (
+          <div className="space-y-6">
+            <h2 className="font-display text-2xl font-bold">About Satya</h2>
+            <div className="space-y-3 text-sm leading-relaxed text-ink/90">
+              {PROFILE.intro.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+
+            <div className="p-4 bg-cream border-2 border-ink flex items-start gap-3">
+              <GraduationCap className="w-5 h-5 text-cobalt shrink-0 mt-0.5" />
+              <div>
+                <div className="font-display font-bold text-sm">{PROFILE.education.degree}</div>
+                <div className="text-xs font-mono text-muted">
+                  {PROFILE.education.year} · Class of {PROFILE.education.expectedGraduation}
+                </div>
+              </div>
+            </div>
+
+            {/* Swipeable scrapbook gallery */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <h3 className="font-display font-bold text-lg">Scrapbook Gallery</h3>
+                <span className="font-mono text-[10px] text-muted">Swipe →</span>
+              </div>
+              <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 -mx-4 px-4">
+                {PROFILE.gallery.map((photo) => (
+                  <figure
+                    key={photo.id}
+                    className="snap-center shrink-0 w-[82vw] max-w-[300px] polaroid-card p-2"
+                  >
+                    <div
+                      className={`overflow-hidden bg-cream ${
+                        photo.aspect === "landscape" ? "aspect-[16/10]" : "aspect-[3/4]"
+                      }`}
+                    >
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        loading="lazy"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <figcaption className="mt-2 text-xs font-medium px-0.5">
+                      {photo.caption}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {tab === "skills" && (
+          <div className="space-y-4">
+            <h2 className="font-display text-2xl font-bold">Skills Toolbox</h2>
+            {SKILL_CATEGORIES.map((cat) => (
+              <div key={cat.id} className="p-4 bg-cream border-2 border-ink space-y-2.5">
+                <h3 className="font-mono text-xs font-bold tracking-widest text-cobalt uppercase">
+                  {cat.title}
+                </h3>
+                <div className="flex flex-wrap gap-1.5">
+                  {cat.skills.map((s) => (
+                    <span
+                      key={s.name}
+                      className="px-2.5 py-1 bg-paper border border-ink/30 text-xs font-medium"
+                    >
+                      {s.name}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {tab === "more" && (
+          <div className="space-y-5">
+            <h2 className="font-display text-2xl font-bold">Resume, Log &amp; Contact</h2>
+
+            <div className="p-4 bg-cream border-2 border-ink space-y-2">
+              <div className="flex items-center gap-2 font-display font-bold">
+                <Mail className="w-4 h-4 text-coral" /> Contact
+              </div>
+              <a
+                href={`mailto:${PROFILE.contact.email}`}
+                className="block font-mono text-xs text-cobalt underline"
+              >
+                {PROFILE.contact.email}
+              </a>
+              <div className="flex flex-wrap gap-3 pt-1 text-xs font-mono">
+                <a
+                  href={PROFILE.contact.githubPrimary}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                >
+                  GitHub (Primary)
+                </a>
+                <a
+                  href={PROFILE.contact.githubSecondary}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                >
+                  GitHub (Secondary)
+                </a>
+              </div>
+            </div>
+
+            <div className="p-4 bg-cream border-2 border-ink space-y-2">
+              <div className="flex items-center gap-2 font-display font-bold">
+                <FileText className="w-4 h-4 text-cobalt" /> Resume
+              </div>
+              <p className="text-xs text-muted">
+                {PROFILE.resume.hasResumePdf
+                  ? "PDF ready for download."
+                  : `Drop your PDF at public${PROFILE.resume.pdfPath} to activate downloads.`}
+              </p>
+            </div>
+
+            <div className="space-y-2">
+              <h3 className="font-display font-bold text-lg">Build Log (Templates)</h3>
+              {BUILD_LOG_ENTRIES.slice(0, 2).map((entry) => (
+                <div key={entry.id} className="p-3 bg-cream border border-ink text-xs space-y-1">
+                  <div className="font-mono font-bold text-cobalt">{entry.project}</div>
+                  <div className="text-muted">{entry.date}</div>
+                  <p>{entry.whatChanged}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </main>
+
+      {/* Bottom mobile tab bar */}
+      <nav
+        aria-label="Mobile navigation"
+        className="fixed bottom-0 left-0 right-0 z-40 bg-paper border-t-2 border-ink grid grid-cols-5 h-16"
+      >
+        {[
+          { id: "home" as const, label: "Home", icon: Home },
+          { id: "projects" as const, label: "Projects", icon: FolderOpen },
+          { id: "about" as const, label: "About", icon: User },
+          { id: "skills" as const, label: "Skills", icon: Wrench },
+          { id: "more" as const, label: "More", icon: MoreHorizontal },
+        ].map((item) => {
+          const Icon = item.icon;
+          const active = tab === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setTab(item.id)}
+              className={`flex flex-col items-center justify-center gap-1 text-[10px] font-display font-bold cursor-pointer ${
+                active ? "bg-cobalt text-paper" : "text-ink"
+              }`}
+            >
+              <Icon className="w-4 h-4" />
+              <span>{item.label}</span>
+            </button>
+          );
+        })}
+      </nav>
+    </div>
+  );
+}

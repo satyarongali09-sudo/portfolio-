@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <rect width="1200" height="720" fill="#EFE6D6"/>
+  <rect x="36" y="36" width="1128" height="648" rx="10" fill="#F7F3E9" stroke="#171717" stroke-width="2"/>
+  <text x="80" y="96" font-family="monospace" font-size="14" font-weight="700" fill="#174D3C" letter-spacing="1.5">SCHOOLRIDE — SAFETY HANDOVER &amp; OFFLINE QUEUE</text>
+  <g transform="translate(80, 150)">
+    <rect x="0" y="0" width="316" height="380" rx="10" fill="#FFFFFF" stroke="#171717" stroke-width="2"/>
+    <rect x="24" y="24" width="268" height="44" rx="6" fill="#174D3C"/>
+    <text x="42" y="51" font-family="monospace" font-size="12" font-weight="700" fill="#F7F3E9">STOP 1 · PICKUP</text>
+    <text x="24" y="114" font-family="sans-serif" font-size="15" font-weight="700" fill="#171717">Handover verification</text>
+    <text x="24" y="144" font-family="sans-serif" font-size="13" fill="#858585">Recorded offline in SQLite when</text>
+    <text x="24" y="166" font-family="sans-serif" font-size="13" fill="#858585">network connectivity drops.</text>
+
+    <rect x="362" y="0" width="316" height="380" rx="10" fill="#FFFFFF" stroke="#171717" stroke-width="2"/>
+    <rect x="386" y="24" width="268" height="44" rx="6" fill="#2455C5"/>
+    <text x="404" y="51" font-family="monospace" font-size="12" font-weight="700" fill="#F7F3E9">TRANSIT · GIS SYNC</text>
+    <text x="386" y="114" font-family="sans-serif" font-size="15" font-weight="700" fill="#171717">Location management</text>
+    <text x="386" y="144" font-family="sans-serif" font-size="13" fill="#858585">Coordinates batched &amp; synced</text>
+    <text x="386" y="166" font-family="sans-serif" font-size="13" fill="#858585">with Supabase when online.</text>
+
+    <rect x="724" y="0" width="316" height="380" rx="10" fill="#FFFFFF" stroke="#171717" stroke-width="2"/>
+    <rect x="748" y="24" width="268" height="44" rx="6" fill="#E85B50"/>
+    <text x="766" y="51" font-family="monospace" font-size="12" font-weight="700" fill="#F7F3E9">STOP N · DROPOFF</text>
+    <text x="748" y="114" font-family="sans-serif" font-size="15" font-weight="700" fill="#171717">Parent confirmation</text>
+    <text x="748" y="144" font-family="sans-serif" font-size="13" fill="#858585">No public APK or deployment URL</text>
+    <text x="748" y="166" font-family="sans-serif" font-size="13" fill="#858585">published yet.</text>
+  </g>
+  <text x="80" y="636" font-family="monospace" font-size="12" fill="#858585">ASSET SLOT: public/images/projects/schoolride/route-safety.svg</text>
+</svg>

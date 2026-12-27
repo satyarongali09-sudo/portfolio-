@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <rect width="1200" height="720" fill="#171717"/>
+  <rect x="28" y="28" width="1144" height="664" rx="12" fill="#F7F3E9" stroke="#E85B50" stroke-width="3"/>
+  <rect x="28" y="28" width="1144" height="56" rx="12" fill="#E85B50"/>
+  <rect x="28" y="70" width="1144" height="14" fill="#E85B50"/>
+  <text x="64" y="63" font-family="monospace" font-size="15" font-weight="700" fill="#F7F3E9" letter-spacing="2">TAPMENU 2.0 — SCAN. ORDER. PAY.</text>
+  <text x="1136" y="63" text-anchor="end" font-family="monospace" font-size="12" font-weight="700" fill="#F7F3E9">IN DEVELOPMENT · PRIVATE REPO</text>
+
+  <!-- Phone QR menu -->
+  <rect x="76" y="132" width="260" height="460" rx="28" fill="#171717"/>
+  <rect x="92" y="156" width="228" height="412" rx="16" fill="#F7F3E9"/>
+  <rect x="148" y="196" width="116" height="116" rx="10" fill="#EFE6D6" stroke="#171717" stroke-width="2"/>
+  <rect x="164" y="212" width="32" height="32" fill="#171717"/>
+  <rect x="216" y="212" width="32" height="32" fill="#171717"/>
+  <rect x="164" y="264" width="32" height="32" fill="#171717"/>
+  <rect x="216" y="264" width="14" height="14" fill="#E85B50"/>
+  <rect x="234" y="282" width="14" height="14" fill="#171717"/>
+  <text x="206" y="352" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#171717">Table QR Menu</text>
+  <rect x="118" y="380" width="176" height="40" rx="6" fill="#EFE6D6"/>
+  <rect x="118" y="432" width="176" height="40" rx="6" fill="#EFE6D6"/>
+  <rect x="118" y="492" width="176" height="42" rx="8" fill="#E85B50"/>
+  <text x="206" y="518" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#F7F3E9">PLACE ORDER</text>
+
+  <!-- KDS + POS -->
+  <rect x="380" y="132" width="744" height="220" rx="10" fill="#174D3C"/>
+  <text x="412" y="176" font-family="monospace" font-size="13" font-weight="700" fill="#EFE6D6">KITCHEN DISPLAY SYSTEM (KDS)</text>
+  <rect x="412" y="200" width="206" height="122" rx="8" fill="#F7F3E9"/>
+  <rect x="642" y="200" width="206" height="122" rx="8" fill="#F7F3E9"/>
+  <rect x="872" y="200" width="220" height="122" rx="8" fill="#EFE6D6"/>
+  <text x="430" y="232" font-family="monospace" font-size="12" font-weight="700" fill="#171717">TICKET #104</text>
+  <text x="660" y="232" font-family="monospace" font-size="12" font-weight="700" fill="#2455C5">TICKET #105</text>
+  <text x="890" y="232" font-family="monospace" font-size="12" font-weight="700" fill="#E85B50">QA NOTICE</text>
+  <text x="890" y="258" font-family="sans-serif" font-size="11" fill="#171717">Security &amp; billing audit</text>
+  <text x="890" y="276" font-family="sans-serif" font-size="11" fill="#171717">items remain open.</text>
+
+  <rect x="380" y="384" width="358" height="208" rx="10" fill="#2455C5"/>
+  <text x="412" y="428" font-family="monospace" font-size="13" font-weight="700" fill="#F7F3E9">ELECTRON DESKTOP POS</text>
+  <text x="412" y="464" font-family="sans-serif" font-size="14" fill="#EFE6D6">GST billing · Waiter workflows</text>
+  <text x="412" y="492" font-family="sans-serif" font-size="14" fill="#EFE6D6">Multi-tenant Supabase backend</text>
+  <text x="412" y="544" font-family="monospace" font-size="11" fill="#F7F3E9">Windows Electron Shell</text>
+
+  <rect x="766" y="384" width="358" height="208" rx="10" fill="#EFE6D6" stroke="#171717" stroke-width="2"/>
+  <text x="798" y="428" font-family="monospace" font-size="13" font-weight="700" fill="#171717">ANDROID APP</text>
+  <text x="798" y="464" font-family="sans-serif" font-size="14" fill="#171717">Kotlin + Jetpack Compose</text>
+  <text x="798" y="492" font-family="sans-serif" font-size="14" fill="#858585">Waiter &amp; table status sync</text>
+  <text x="798" y="544" font-family="monospace" font-size="11" fill="#E85B50">Placeholder · Replace screenshot</text>
+
+  <text x="76" y="644" font-family="monospace" font-size="12" fill="#858585">ASSET SLOT: public/images/projects/tapmenu/hero.svg</text>
+</svg>

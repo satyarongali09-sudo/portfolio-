@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <rect width="1200" height="720" fill="#174D3C"/>
+  <rect x="28" y="28" width="1144" height="664" rx="12" fill="#F7F3E9" stroke="#171717" stroke-width="2"/>
+  <text x="72" y="88" font-family="monospace" font-size="14" font-weight="700" fill="#174D3C" letter-spacing="1.5">SCHOOLRIDE — SMARTER SCHOOL TRANSPORTATION</text>
+  <text x="1128" y="88" text-anchor="end" font-family="monospace" font-size="12" font-weight="700" fill="#2455C5">LOCAL PROTOTYPE · IN DEV</text>
+
+  <!-- Map panel -->
+  <rect x="72" y="124" width="680" height="476" rx="10" fill="#EFE6D6" stroke="#171717" stroke-width="2"/>
+  <g stroke="#858585" stroke-width="1" opacity="0.3">
+    <line x1="72" y1="220" x2="752" y2="220"/><line x1="72" y1="320" x2="752" y2="320"/>
+    <line x1="72" y1="420" x2="752" y2="420"/><line x1="72" y1="520" x2="752" y2="520"/>
+    <line x1="200" y1="124" x2="200" y2="600"/><line x1="360" y1="124" x2="360" y2="600"/>
+    <line x1="520" y1="124" x2="520" y2="600"/><line x1="660" y1="124" x2="660" y2="600"/>
+  </g>
+  <path d="M130 510 C220 460, 260 320, 390 340 S580 220, 690 210" stroke="#2455C5" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="130" cy="510" r="14" fill="#174D3C" stroke="#F7F3E9" stroke-width="4"/>
+  <circle cx="390" cy="340" r="14" fill="#E85B50" stroke="#F7F3E9" stroke-width="4"/>
+  <circle cx="690" cy="210" r="14" fill="#2455C5" stroke="#F7F3E9" stroke-width="4"/>
+  <rect x="96" y="148" width="220" height="44" rx="8" fill="#171717"/>
+  <text x="114" y="175" font-family="monospace" font-size="12" fill="#F7F3E9">GIS ROUTE PLACEHOLDER</text>
+
+  <!-- Role cards -->
+  <rect x="784" y="124" width="344" height="142" rx="10" fill="#2455C5"/>
+  <text x="812" y="166" font-family="monospace" font-size="13" font-weight="700" fill="#F7F3E9">PARENT WORKFLOW</text>
+  <text x="812" y="198" font-family="sans-serif" font-size="14" fill="#EFE6D6">Live bus tracking &amp; handover status</text>
+
+  <rect x="784" y="290" width="344" height="142" rx="10" fill="#174D3C"/>
+  <text x="812" y="332" font-family="monospace" font-size="13" font-weight="700" fill="#F7F3E9">DRIVER WORKFLOW</text>
+  <text x="812" y="364" font-family="sans-serif" font-size="14" fill="#EFE6D6">Route management + offline SQLite</text>
+
+  <rect x="784" y="456" width="344" height="144" rx="10" fill="#E85B50"/>
+  <text x="812" y="498" font-family="monospace" font-size="13" font-weight="700" fill="#F7F3E9">ATTENDANT WORKFLOW</text>
+  <text x="812" y="530" font-family="sans-serif" font-size="14" fill="#F7F3E9">Stop check-ins &amp; safety verification</text>
+
+  <text x="72" y="644" font-family="monospace" font-size="12" fill="#858585">ASSET SLOT: public/images/projects/schoolride/hero.svg · React Native · Expo · Supabase</text>
+</svg>

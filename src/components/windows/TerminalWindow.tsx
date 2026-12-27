@@ -1,0 +1,217 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { PROFILE } from "@/data/profile";
+import { PROJECTS } from "@/data/projects";
+import { SKILL_CATEGORIES } from "@/data/skills";
+import { useWindowManager } from "../desktop/WindowManagerContext";
+
+interface Line {
+  id: number;
+  kind: "cmd" | "out" | "accent" | "err";
+  text: string;
+}
+
+const VALID_COMMANDS = [
+  "help",
+  "about",
+  "projects",
+  "skills",
+  "github",
+  "resume",
+  "contact",
+  "clear",
+  "date",
+  "recruiter",
+] as const;
+
+export function TerminalWindow() {
+  const { openApp, onEnterRecruiterMode } = useWindowManager();
+  const [input, setInput] = useState("");
+  const [lines, setLines] = useState<Line[]>([
+    {
+      id: 1,
+      kind: "accent",
+      text: "SATYA.OS Safe Portfolio Terminal v1.0",
+    },
+    {
+      id: 2,
+      kind: "out",
+      text: "Type 'help' for allowlisted navigation commands. Arbitrary shell execution is disabled.",
+    },
+  ]);
+  const counter = useRef(3);
+  const bottomRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [lines]);
+
+  const append = (entries: Omit<Line, "id">[]) => {
+    setLines((prev) => [
+      ...prev,
+      ...entries.map((e) => ({ ...e, id: counter.current++ })),
+    ]);
+  };
+
+  const runCommand = (raw: string) => {
+    const cmd = raw.trim().toLowerCase();
+    if (!cmd) return;
+
+    if (cmd === "clear") {
+      setLines([]);
+      return;
+    }
+
+    append([{ kind: "cmd", text: `satya@os:~$ ${raw.trim()}` }]);
+
+    switch (cmd) {
+      case "help":
+        append([
+          { kind: "accent", text: "Available commands:" },
+          { kind: "out", text: "  about     — Show intro & open About Me window" },
+          { kind: "out", text: "  projects  — List all 11 projects & open My Projects" },
+          { kind: "out", text: "  skills    — Display 5 skill categories & open Skills" },
+          { kind: "out", text: "  github    — Display primary & secondary GitHub URLs" },
+          { kind: "out", text: "  resume    — Open Resume viewer" },
+          { kind: "out", text: "  contact   — Display email & open Contact window" },
+          { kind: "out", text: "  date      — Show current local date & time" },
+          { kind: "out", text: "  recruiter — Switch to Recruiter Mode" },
+          { kind: "out", text: "  clear     — Clear terminal screen" },
+        ]);
+        break;
+      case "about":
+        append([
+          { kind: "accent", text: `${PROFILE.name} — ${PROFILE.positioning}` },
+          { kind: "out", text: PROFILE.intro[0] },
+          {
+            kind: "out",
+            text: `Education: ${PROFILE.education.degree} (Expected ${PROFILE.education.expectedGraduation})`,
+          },
+          { kind: "out", text: "→ Opening About Me window..." },
+        ]);
+        openApp("about");
+        break;
+      case "projects":
+        append([
+          { kind: "accent", text: `Documented Projects (${PROJECTS.length}):` },
+          ...PROJECTS.map((p) => ({
+            kind: "out" as const,
+            text: `  [${p.tier.toUpperCase()}] ${p.title} (${p.statuses.join(", ")})`,
+          })),
+          { kind: "out", text: "→ Opening My Projects window..." },
+        ]);
+        openApp("projects");
+        break;
+      case "skills":
+        append([
+          { kind: "accent", text: "Technical Toolbox:" },
+          ...SKILL_CATEGORIES.map((c) => ({
+            kind: "out" as const,
+            text: `  ${c.title}: ${c.skills.map((s) => s.name).join(", ")}`,
+          })),
+          { kind: "out", text: "→ Opening Skills window..." },
+        ]);
+        openApp("skills");
+        break;
+      case "github":
+        append([
+          { kind: "accent", text: "GitHub Profiles:" },
+          { kind: "out", text: `  Primary:   ${PROFILE.contact.githubPrimary}` },
+          { kind: "out", text: `  Secondary: ${PROFILE.contact.githubSecondary}` },
+        ]);
+        break;
+      case "resume":
+        append([
+          {
+            kind: "out",
+            text: PROFILE.resume.hasResumePdf
+              ? `PDF ready at ${PROFILE.resume.pdfPath}`
+              : `PDF placeholder ready at public${PROFILE.resume.pdfPath}`,
+          },
+          { kind: "out", text: "→ Opening Resume window..." },
+        ]);
+        openApp("resume");
+        break;
+      case "contact":
+        append([
+          { kind: "accent", text: "Contact Details:" },
+          { kind: "out", text: `  Email: ${PROFILE.contact.email}` },
+          { kind: "out", text: `  Status: ${PROFILE.availability.detail}` },
+          { kind: "out", text: "→ Opening Contact window..." },
+        ]);
+        openApp("contact");
+        break;
+      case "date":
+        append([{ kind: "out", text: new Date().toString() }]);
+        break;
+      case "recruiter":
+        append([{ kind: "accent", text: "→ Switching to Recruiter Mode..." }]);
+        onEnterRecruiterMode();
+        break;
+      default:
+        append([
+          {
+            kind: "err",
+            text: `Unknown command '${cmd}'. Try one of: ${VALID_COMMANDS.join(", ")}`,
+          },
+        ]);
+    }
+  };
+
+  return (
+    <div className="h-full min-h-[340px] flex flex-col bg-[#141716] text-paper font-mono text-xs sm:text-[13px]">
+      <div className="px-3 py-2 bg-[#1e2422] border-b border-paper/15 flex flex-wrap gap-1.5 items-center">
+        <span className="text-cream/70 text-[10px] mr-1">Quick run:</span>
+        {["help", "projects", "skills", "about", "github", "contact", "clear"].map((cmd) => (
+          <button
+            key={cmd}
+            type="button"
+            onClick={() => runCommand(cmd)}
+            className="px-2 py-0.5 bg-botanical/60 hover:bg-botanical border border-paper/20 text-[10px] text-paper cursor-pointer"
+          >
+            {cmd}
+          </button>
+        ))}
+      </div>
+
+      <div className="flex-1 overflow-y-auto os-scroll p-4 space-y-1 leading-relaxed">
+        {lines.map((line) => (
+          <div
+            key={line.id}
+            className={
+              line.kind === "cmd"
+                ? "text-[#7aa2ff] font-bold mt-2"
+                : line.kind === "accent"
+                  ? "text-coral font-bold"
+                  : line.kind === "err"
+                    ? "text-[#ff8f87]"
+                    : "text-paper/90 whitespace-pre-wrap"
+            }
+          >
+            {line.text}
+          </div>
+        ))}
+        <div ref={bottomRef} />
+      </div>
+
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          runCommand(input);
+          setInput("");
+        }}
+        className="flex items-center gap-2 px-4 py-3 border-t border-paper/20 bg-[#1a1f1d]"
+      >
+        <span className="text-[#7aa2ff] font-bold shrink-0">satya@os:~$</span>
+        <input
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          aria-label="Terminal command input"
+          placeholder="type 'help' and press Enter..."
+          className="flex-1 bg-transparent text-paper outline-none placeholder:text-cream/40"
+        />
+      </form>
+    </div>
+  );
+}

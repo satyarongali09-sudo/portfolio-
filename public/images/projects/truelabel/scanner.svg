@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <rect width="1200" height="720" fill="#EFE6D6"/>
+  <rect x="36" y="36" width="1128" height="648" rx="10" fill="#F7F3E9" stroke="#171717" stroke-width="2"/>
+  <text x="80" y="96" font-family="monospace" font-size="14" font-weight="700" fill="#2455C5" letter-spacing="1.5">TRUELABEL — SCAN PIPELINE</text>
+  <g transform="translate(80, 180)">
+    <rect x="0" y="0" width="220" height="220" rx="10" fill="#171717"/>
+    <text x="110" y="102" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#F7F3E9">CAMERA</text>
+    <text x="110" y="132" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#EFE6D6">ZXing Barcode</text>
+
+    <path d="M230 110 H272" stroke="#171717" stroke-width="3"/>
+
+    <rect x="280" y="0" width="220" height="220" rx="10" fill="#2455C5"/>
+    <text x="390" y="102" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#F7F3E9">LOOKUP</text>
+    <text x="390" y="132" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#EFE6D6">Open Food Facts</text>
+
+    <path d="M510 110 H552" stroke="#171717" stroke-width="3"/>
+
+    <rect x="560" y="0" width="220" height="220" rx="10" fill="#174D3C"/>
+    <text x="670" y="102" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#F7F3E9">DECODE</text>
+    <text x="670" y="132" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#EFE6D6">Ingredients + Tags</text>
+
+    <path d="M790 110 H832" stroke="#171717" stroke-width="3"/>
+
+    <rect x="840" y="0" width="200" height="220" rx="10" fill="#E85B50"/>
+    <text x="940" y="102" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#F7F3E9">COMPARE</text>
+    <text x="940" y="132" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#F7F3E9">Alternatives</text>
+  </g>
+  <text x="80" y="636" font-family="monospace" font-size="12" fill="#858585">ASSET SLOT: public/images/projects/truelabel/scanner.svg</text>
+</svg>

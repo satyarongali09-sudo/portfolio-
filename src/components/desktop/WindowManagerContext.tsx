@@ -1,0 +1,324 @@
+"use client";
+
+import React, { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
+import { APP_REGISTRY, type AppId, type WindowState } from "./types";
+import { getProjectBySlug } from "@/data/projects";
+import { playOsSound } from "@/lib/sound";
+
+interface WindowManagerContextValue {
+  windows: WindowState[];
+  activeWindowId: string | null;
+  selectedShortcut: AppId | null;
+  soundEnabled: boolean;
+  setSoundEnabled: (enabled: boolean) => void;
+  selectShortcut: (appId: AppId | null) => void;
+  openApp: (appId: AppId, opts?: { projectSlug?: string; title?: string }) => void;
+  openProjectCaseStudy: (slug: string) => void;
+  closeWindow: (id: string) => void;
+  minimizeWindow: (id: string) => void;
+  toggleMaximizeWindow: (id: string) => void;
+  focusWindow: (id: string) => void;
+  moveWindow: (id: string, x: number, y: number) => void;
+  resizeWindow: (id: string, width: number, height: number) => void;
+  cycleWindows: () => string | null;
+  minimizeAll: () => void;
+  arrangeCascade: () => void;
+  onEnterRecruiterMode: () => void;
+}
+
+const WindowManagerContext = createContext<WindowManagerContextValue | null>(null);
+
+function computeInitialWindow(): WindowState {
+  const vw = typeof window !== "undefined" ? window.innerWidth : 1440;
+  const vh = typeof window !== "undefined" ? window.innerHeight : 900;
+  const spec = APP_REGISTRY.welcome.defaultSize;
+  const width = Math.min(spec.width, Math.max(540, vw - 220));
+  const height = Math.min(spec.height, Math.max(440, vh - 110));
+  const x = Math.max(150, Math.round((vw - width) / 2 + 24));
+  const y = Math.max(24, Math.round((vh - 48 - height) / 2 - 12));
+  return {
+    id: "win-welcome",
+    appId: "welcome",
+    title: "SATYA.OS — Welcome",
+    x,
+    y,
+    width,
+    height,
+    minWidth: spec.minWidth,
+    minHeight: spec.minHeight,
+    zIndex: 10,
+    minimized: false,
+    maximized: false,
+  };
+}
+
+export function WindowManagerProvider({
+  children,
+  onEnterRecruiterMode,
+}: {
+  children: React.ReactNode;
+  onEnterRecruiterMode: () => void;
+}) {
+  const [windows, setWindows] = useState<WindowState[]>(() => [computeInitialWindow()]);
+  const [activeWindowId, setActiveWindowId] = useState<string | null>("win-welcome");
+  const [selectedShortcut, setSelectedShortcut] = useState<AppId | null>(null);
+  const [soundEnabled, setSoundEnabled] = useState(false);
+  const zCounter = useRef(11);
+  const cascadeIndex = useRef(1);
+
+  const nextZ = useCallback(() => {
+    zCounter.current += 1;
+    return zCounter.current;
+  }, []);
+
+  const focusWindow = useCallback(
+    (id: string) => {
+      const z = nextZ();
+      setWindows((prev) =>
+        prev.map((w) => (w.id === id ? { ...w, zIndex: z, minimized: false } : w))
+      );
+      setActiveWindowId(id);
+    },
+    [nextZ]
+  );
+
+  const openApp = useCallback(
+    (appId: AppId, opts?: { projectSlug?: string; title?: string }) => {
+      const spec = APP_REGISTRY[appId];
+      const windowId =
+        appId === "case-study" && opts?.projectSlug
+          ? `win-case-${opts.projectSlug}`
+          : `win-${appId}`;
+
+      setWindows((prev) => {
+        const existing = prev.find((w) => w.id === windowId);
+        const z = nextZ();
+        if (existing) {
+          return prev.map((w) =>
+            w.id === windowId ? { ...w, minimized: false, zIndex: z } : w
+          );
+        }
+
+        const vw = typeof window !== "undefined" ? window.innerWidth : 1440;
+        const vh = typeof window !== "undefined" ? window.innerHeight : 900;
+        const width = Math.min(spec.defaultSize.width, Math.max(460, vw - 160));
+        const height = Math.min(spec.defaultSize.height, Math.max(380, vh - 96));
+        const offset = (cascadeIndex.current % 6) * 28;
+        cascadeIndex.current += 1;
+        const x = Math.min(
+          Math.max(128, Math.round((vw - width) / 2 - 40 + offset)),
+          Math.max(16, vw - width - 24)
+        );
+        const y = Math.min(
+          Math.max(20, Math.round((vh - 48 - height) / 2 - 36 + offset)),
+          Math.max(16, vh - 48 - height - 16)
+        );
+
+        const defaultTitle =
+          appId === "welcome" ? "SATYA.OS — Welcome" : spec.label;
+
+        return [
+          ...prev,
+          {
+            id: windowId,
+            appId,
+            title: opts?.title ?? defaultTitle,
+            x,
+            y,
+            width,
+            height,
+            minWidth: spec.defaultSize.minWidth,
+            minHeight: spec.defaultSize.minHeight,
+            zIndex: z,
+            minimized: false,
+            maximized: false,
+            projectSlug: opts?.projectSlug,
+          },
+        ];
+      });
+      setActiveWindowId(windowId);
+      playOsSound("open", soundEnabled);
+    },
+    [nextZ, soundEnabled]
+  );
+
+  const openProjectCaseStudy = useCallback(
+    (slug: string) => {
+      const project = getProjectBySlug(slug);
+      openApp("case-study", {
+        projectSlug: slug,
+        title: project ? `Case Study — ${project.title}` : "Case Study",
+      });
+    },
+    [openApp]
+  );
+
+  const closeWindow = useCallback(
+    (id: string) => {
+      setWindows((prev) => {
+        const remaining = prev.filter((w) => w.id !== id);
+        setActiveWindowId((curr) => {
+          if (curr !== id) return curr;
+          const visible = remaining.filter((w) => !w.minimized);
+          if (visible.length === 0) return null;
+          return visible.reduce((a, b) => (a.zIndex > b.zIndex ? a : b)).id;
+        });
+        return remaining;
+      });
+      playOsSound("close", soundEnabled);
+    },
+    [soundEnabled]
+  );
+
+  const minimizeWindow = useCallback((id: string) => {
+    setWindows((prev) => {
+      const next = prev.map((w) => (w.id === id ? { ...w, minimized: true } : w));
+      setActiveWindowId((curr) => {
+        if (curr !== id) return curr;
+        const visible = next.filter((w) => !w.minimized);
+        if (visible.length === 0) return null;
+        return visible.reduce((a, b) => (a.zIndex > b.zIndex ? a : b)).id;
+      });
+      return next;
+    });
+  }, []);
+
+  const toggleMaximizeWindow = useCallback(
+    (id: string) => {
+      const z = nextZ();
+      setWindows((prev) =>
+        prev.map((w) =>
+          w.id === id ? { ...w, maximized: !w.maximized, minimized: false, zIndex: z } : w
+        )
+      );
+      setActiveWindowId(id);
+    },
+    [nextZ]
+  );
+
+  const moveWindow = useCallback((id: string, x: number, y: number) => {
+    const vh = typeof window !== "undefined" ? window.innerHeight : 900;
+    const vw = typeof window !== "undefined" ? window.innerWidth : 1440;
+    const clampedX = Math.max(-220, Math.min(vw - 120, x));
+    const clampedY = Math.max(0, Math.min(vh - 88, y));
+    setWindows((prev) =>
+      prev.map((w) => (w.id === id ? { ...w, x: clampedX, y: clampedY } : w))
+    );
+  }, []);
+
+  const resizeWindow = useCallback((id: string, width: number, height: number) => {
+    setWindows((prev) =>
+      prev.map((w) => {
+        if (w.id !== id) return w;
+        const vw = typeof window !== "undefined" ? window.innerWidth : 1440;
+        const vh = typeof window !== "undefined" ? window.innerHeight : 900;
+        return {
+          ...w,
+          width: Math.max(w.minWidth, Math.min(vw - 24, width)),
+          height: Math.max(w.minHeight, Math.min(vh - 64, height)),
+        };
+      })
+    );
+  }, []);
+
+  const cycleWindows = useCallback(() => {
+    let nextId: string | null = null;
+    setWindows((prev) => {
+      if (prev.length === 0) return prev;
+      const sorted = [...prev].sort((a, b) => a.id.localeCompare(b.id));
+      const idx = sorted.findIndex((w) => w.id === activeWindowId);
+      const target = sorted[(idx + 1) % sorted.length];
+      nextId = target.id;
+      const z = nextZ();
+      return prev.map((w) =>
+        w.id === target.id ? { ...w, minimized: false, zIndex: z } : w
+      );
+    });
+    if (nextId) {
+      setActiveWindowId(nextId);
+    }
+    return nextId;
+  }, [activeWindowId, nextZ]);
+
+  const minimizeAll = useCallback(() => {
+    setWindows((prev) => prev.map((w) => ({ ...w, minimized: true })));
+    setActiveWindowId(null);
+  }, []);
+
+  const arrangeCascade = useCallback(() => {
+    const vw = typeof window !== "undefined" ? window.innerWidth : 1440;
+    const vh = typeof window !== "undefined" ? window.innerHeight : 900;
+    setWindows((prev) =>
+      prev.map((w, i) => {
+        const z = nextZ();
+        const width = Math.min(w.width, vw - 180);
+        const height = Math.min(w.height, vh - 110);
+        return {
+          ...w,
+          x: Math.min(132 + i * 32, Math.max(16, vw - width - 24)),
+          y: Math.min(24 + i * 28, Math.max(16, vh - 48 - height - 16)),
+          width,
+          height,
+          minimized: false,
+          maximized: false,
+          zIndex: z,
+        };
+      })
+    );
+  }, [nextZ]);
+
+  const value = useMemo<WindowManagerContextValue>(
+    () => ({
+      windows,
+      activeWindowId,
+      selectedShortcut,
+      soundEnabled,
+      setSoundEnabled,
+      selectShortcut: setSelectedShortcut,
+      openApp,
+      openProjectCaseStudy,
+      closeWindow,
+      minimizeWindow,
+      toggleMaximizeWindow,
+      focusWindow,
+      moveWindow,
+      resizeWindow,
+      cycleWindows,
+      minimizeAll,
+      arrangeCascade,
+      onEnterRecruiterMode,
+    }),
+    [
+      windows,
+      activeWindowId,
+      selectedShortcut,
+      soundEnabled,
+      openApp,
+      openProjectCaseStudy,
+      closeWindow,
+      minimizeWindow,
+      toggleMaximizeWindow,
+      focusWindow,
+      moveWindow,
+      resizeWindow,
+      cycleWindows,
+      minimizeAll,
+      arrangeCascade,
+      onEnterRecruiterMode,
+    ]
+  );
+
+  return (
+    <WindowManagerContext.Provider value={value}>
+      {children}
+    </WindowManagerContext.Provider>
+  );
+}
+
+export function useWindowManager() {
+  const ctx = useContext(WindowManagerContext);
+  if (!ctx) {
+    throw new Error("useWindowManager must be used inside WindowManagerProvider");
+  }
+  return ctx;
+}

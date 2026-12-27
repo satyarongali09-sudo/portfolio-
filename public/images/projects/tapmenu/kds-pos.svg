@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <rect width="1200" height="720" fill="#F7F3E9"/>
+  <rect x="36" y="36" width="1128" height="648" rx="10" fill="#EFE6D6" stroke="#171717" stroke-width="2"/>
+  <text x="80" y="96" font-family="monospace" font-size="14" font-weight="700" fill="#E85B50" letter-spacing="1.5">TAPMENU 2.0 — MULTI-TENANT RESTAURANT WORKFLOW</text>
+  <g transform="translate(80, 148)">
+    <rect x="0" y="0" width="230" height="190" rx="8" fill="#FFFFFF" stroke="#171717" stroke-width="1.8"/>
+    <text x="24" y="40" font-family="monospace" font-size="13" font-weight="700" fill="#2455C5">01. GUEST</text>
+    <text x="24" y="76" font-family="sans-serif" font-size="15" font-weight="700" fill="#171717">QR Order</text>
+    <text x="24" y="106" font-family="sans-serif" font-size="13" fill="#858585">Next.js web menu</text>
+
+    <rect x="270" y="0" width="230" height="190" rx="8" fill="#FFFFFF" stroke="#171717" stroke-width="1.8"/>
+    <text x="294" y="40" font-family="monospace" font-size="13" font-weight="700" fill="#174D3C">02. WAITER</text>
+    <text x="294" y="76" font-family="sans-serif" font-size="15" font-weight="700" fill="#171717">Android App</text>
+    <text x="294" y="106" font-family="sans-serif" font-size="13" fill="#858585">Kotlin / Compose</text>
+
+    <rect x="540" y="0" width="230" height="190" rx="8" fill="#FFFFFF" stroke="#171717" stroke-width="1.8"/>
+    <text x="564" y="40" font-family="monospace" font-size="13" font-weight="700" fill="#E85B50">03. KITCHEN</text>
+    <text x="564" y="76" font-family="sans-serif" font-size="15" font-weight="700" fill="#171717">Live KDS</text>
+    <text x="564" y="106" font-family="sans-serif" font-size="13" fill="#858585">Realtime status</text>
+
+    <rect x="810" y="0" width="230" height="190" rx="8" fill="#FFFFFF" stroke="#171717" stroke-width="1.8"/>
+    <text x="834" y="40" font-family="monospace" font-size="13" font-weight="700" fill="#171717">04. CASHIER</text>
+    <text x="834" y="76" font-family="sans-serif" font-size="15" font-weight="700" fill="#171717">Electron POS</text>
+    <text x="834" y="106" font-family="sans-serif" font-size="13" fill="#858585">GST billing</text>
+
+    <rect x="0" y="246" width="1040" height="160" rx="8" fill="#171717"/>
+    <text x="32" y="294" font-family="monospace" font-size="14" font-weight="700" fill="#E85B50">QA INTEGRITY STATUS — NOT CLAIMED PRODUCTION-READY</text>
+    <text x="32" y="330" font-family="sans-serif" font-size="15" fill="#F7F3E9">Previous independent QA identified role escalation and paid-bill modification issues.</text>
+    <text x="32" y="362" font-family="sans-serif" font-size="14" fill="#EFE6D6">Remediation required before claiming security or financial release readiness.</text>
+  </g>
+  <text x="80" y="636" font-family="monospace" font-size="12" fill="#858585">ASSET SLOT: public/images/projects/tapmenu/kds-pos.svg</text>
+</svg>
