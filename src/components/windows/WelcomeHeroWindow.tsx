@@ -29,7 +29,7 @@ export function WelcomeHeroWindow() {
       {/* Classic Retro Browser Chrome (inspired by Mozilla Firefox / Windows XP) */}
       <div className="bg-[#ece9d8] border-b border-[#aca899] select-none">
         {/* Menu Strip */}
-        <div className="flex items-center gap-3 px-3 py-1 text-[11px] font-sans text-[#171717] border-b border-[#d4d0c8]">
+        <div className="flex items-center gap-3.5 px-3 py-1.5 text-[12px] font-sans text-[#171717] border-b border-[#d4d0c8]">
           <span>File</span>
           <span>Edit</span>
           <span>View</span>
@@ -75,7 +75,7 @@ export function WelcomeHeroWindow() {
           </div>
 
           {/* Address Box */}
-          <div className="flex-1 min-w-[180px] flex items-center gap-1.5 bg-white border border-[#7f9db9] px-2 py-0.5 text-[11px] font-sans text-[#171717] shadow-[inset_1px_1px_2px_rgba(0,0,0,0.08)]">
+          <div className="flex-1 min-w-[180px] flex items-center gap-1.5 bg-white border border-[#7f9db9] px-2.5 py-1 text-[12.5px] font-sans text-[#171717] shadow-[inset_1px_1px_2px_rgba(0,0,0,0.08)]">
             <Monitor className="w-3.5 h-3.5 text-[#2455c5] shrink-0" aria-hidden="true" />
             <span className="truncate">satya.os/welcome</span>
           </div>
@@ -83,20 +83,20 @@ export function WelcomeHeroWindow() {
           <button
             type="button"
             onClick={() => openApp("projects")}
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[3px] bg-[#e3e0d1] hover:bg-[#d8d4c3] border border-[#aca899] text-[11px] font-sans text-[#171717] cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[3px] bg-[#e3e0d1] hover:bg-[#d8d4c3] border border-[#aca899] text-[12px] font-sans text-[#171717] cursor-pointer"
           >
             <span className="w-2.5 h-2.5 rounded-full bg-[#4ea84e] inline-block" aria-hidden="true" />
             <span>Go</span>
           </button>
 
-          <div className="hidden sm:flex items-center gap-1 bg-white border border-[#7f9db9] px-2 py-0.5 text-[11px] font-sans text-[#6e6c67] w-32">
-            <Search className="w-3 h-3 text-[#2455c5] shrink-0" aria-hidden="true" />
+          <div className="hidden sm:flex items-center gap-1 bg-white border border-[#7f9db9] px-2.5 py-1 text-[12px] font-sans text-[#6e6c67] w-32">
+            <Search className="w-3.5 h-3.5 text-[#2455c5] shrink-0" aria-hidden="true" />
             <span className="truncate">SATYA.OS</span>
           </div>
         </div>
 
         {/* Bookmarks Bar */}
-        <div className="flex items-center gap-4 px-3 py-1 text-[11px] font-sans text-[#2b2a27]">
+        <div className="flex items-center gap-4 px-3 py-1.5 text-[12px] font-sans text-[#2b2a27]">
           <button
             type="button"
             onClick={() => openApp("about")}
@@ -137,13 +137,13 @@ export function WelcomeHeroWindow() {
           </div>
 
           {/* Right: Identity, Heartwarming Intro & Find Me Links */}
-          <div className="space-y-2.5">
-            <h1 className="font-display text-2xl sm:text-[28px] font-bold tracking-[-0.02em] text-[#111111] leading-tight">
+          <div className="space-y-3">
+            <h1 className="font-display text-2xl sm:text-[30px] font-bold tracking-[-0.02em] text-[#111111] leading-tight">
               HEY THERE! I&apos;M{" "}
               <span className="text-[#1b45a8]">SATYA</span>.
             </h1>
 
-            <p className="text-[12.5px] sm:text-[13px] leading-relaxed text-[#222222]">
+            <p className="text-[13.5px] sm:text-[14px] leading-relaxed text-[#222222]">
               <span className="text-[#1b45a8] font-semibold">
                 Welcome to my little corner of the digital world.
               </span>{" "}
@@ -151,7 +151,7 @@ export function WelcomeHeroWindow() {
               loves building things that make a difference.
             </p>
 
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] font-bold tracking-wide text-[#171717]">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12.5px] font-bold tracking-wide text-[#171717]">
               <span>FIND ME HERE:</span>
               <a
                 href={PROFILE.contact.githubPrimary}
@@ -190,7 +190,7 @@ export function WelcomeHeroWindow() {
             </div>
 
             {/* Thin Retro Vibe / Status Strip */}
-            <div className="bg-white border border-[#222222] px-2.5 py-1.5 text-[11px] text-[#222222]">
+            <div className="bg-white border border-[#222222] px-3 py-2 text-[12.5px] text-[#222222]">
               ^_^ curious by nature · builder by habit ·{" "}
               <span className="text-[#1b45a8] font-semibold">
                 11 projects (4 major builds)
@@ -198,7 +198,7 @@ export function WelcomeHeroWindow() {
             </div>
 
             {/* Subtle Quick-Jump Row */}
-            <div className="flex flex-wrap items-center justify-end gap-2 text-[11px] font-semibold text-[#1b45a8]">
+            <div className="flex flex-wrap items-center justify-end gap-2.5 text-[12px] font-semibold text-[#1b45a8]">
               <button
                 type="button"
                 onClick={() => openApp("computer")}
@@ -240,10 +240,10 @@ export function WelcomeHeroWindow() {
         {/* Left Column */}
         <div className="space-y-4">
           <section className="space-y-2">
-            <h2 className="text-[16px] font-bold text-[#1b45a8] tracking-tight">
+            <h2 className="text-[18px] font-bold text-[#1b45a8] tracking-tight">
               welcome aboard !
             </h2>
-            <p className="text-[12px] leading-[1.65] text-[#222222]">
+            <p className="text-[13.5px] leading-[1.65] text-[#222222]">
               I&apos;m a Computer Science student, developer, and curious mind who
               loves exploring technology, experimenting with ideas, and building
               things that make a difference. Over time, I&apos;ve built{" "}
@@ -257,16 +257,16 @@ export function WelcomeHeroWindow() {
 
           {/* Classic Windows Dialog Box (matching reference Exit Windows dialog) */}
           <section className="border-2 border-[#0a246a] bg-[#ece9d8] shadow-[3px_3px_0_rgba(0,0,0,0.18)]">
-            <div className="xp-titlebar flex items-center justify-between px-2.5 py-1 text-[11px] font-sans font-bold">
+            <div className="xp-titlebar flex items-center justify-between px-2.5 py-1.5 text-[12px] font-sans font-bold">
               <span>SATYA.OS — Quick Launch</span>
               <span
                 aria-hidden="true"
-                className="w-4 h-4 bg-[#ece9d8] text-[#171717] border border-[#7f7b6e] flex items-center justify-center text-[10px] leading-none"
+                className="w-4 h-4 bg-[#ece9d8] text-[#171717] border border-[#7f7b6e] flex items-center justify-center text-[11px] leading-none"
               >
                 ×
               </span>
             </div>
-            <div className="p-3 space-y-3">
+            <div className="p-3.5 space-y-3">
               <div className="flex items-start gap-2.5">
                 <span
                   aria-hidden="true"
@@ -274,7 +274,7 @@ export function WelcomeHeroWindow() {
                 >
                   <Info className="w-3.5 h-3.5" />
                 </span>
-                <p className="font-sans text-[11.5px] leading-snug text-[#171717]">
+                <p className="font-sans text-[13px] leading-snug text-[#171717]">
                   Curious to see what I&apos;ve been working on? You&apos;re just a
                   few clicks away.
                 </p>
@@ -283,17 +283,17 @@ export function WelcomeHeroWindow() {
                 <button
                   type="button"
                   onClick={() => openApp("computer")}
-                  className="xp-btn-primary px-2.5 py-1.5 text-[11px] font-bold cursor-pointer inline-flex items-center gap-1"
+                  className="xp-btn-primary px-3 py-1.5 text-[12px] font-bold cursor-pointer inline-flex items-center gap-1.5"
                 >
-                  <Monitor className="w-3 h-3" aria-hidden="true" />
+                  <Monitor className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>[ OPEN MY COMPUTER ]</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => openApp("terminal")}
-                  className="xp-btn px-2.5 py-1.5 text-[11px] font-bold cursor-pointer inline-flex items-center gap-1"
+                  className="xp-btn px-3 py-1.5 text-[12px] font-bold cursor-pointer inline-flex items-center gap-1.5"
                 >
-                  <Terminal className="w-3 h-3" aria-hidden="true" />
+                  <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>[ OPEN TERMINAL ]</span>
                 </button>
               </div>
@@ -301,16 +301,16 @@ export function WelcomeHeroWindow() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-[16px] font-bold text-[#1b45a8] tracking-tight">
+            <h2 className="text-[18px] font-bold text-[#1b45a8] tracking-tight">
               a little note !
             </h2>
-            <p className="text-[12px] leading-[1.65] text-[#222222]">
+            <p className="text-[13.5px] leading-[1.65] text-[#222222]">
               I built this space to be more than a collection of links and projects.
               It&apos;s a reflection of my curiosity, learning, experiments, and
               journey as a developer. So, take your time. Open a folder, explore
               something, and don&apos;t hesitate to look around.
             </p>
-            <p className="text-[12px] font-bold text-[#1b45a8]">
+            <p className="text-[13.5px] font-bold text-[#1b45a8]">
               I&apos;m glad you made it here. Welcome aboard! — Satya
             </p>
           </section>
@@ -320,10 +320,10 @@ export function WelcomeHeroWindow() {
         <div className="space-y-4">
           {/* Bordered Exploration Box (matching reference INTERESTS !! box) */}
           <section className="border border-[#171717] bg-white">
-            <div className="bg-[#d6d6d6] border-b border-[#171717] px-2.5 py-1.5 text-[11.5px] font-bold tracking-wide text-[#171717]">
+            <div className="bg-[#d6d6d6] border-b border-[#171717] px-3 py-1.5 text-[12.5px] font-bold tracking-wide text-[#171717]">
               YOUR COMPUTER, YOUR EXPLORATION !!
             </div>
-            <div className="p-3 space-y-2 text-[11.5px] leading-relaxed text-[#222222]">
+            <div className="p-3.5 space-y-2.5 text-[13px] leading-relaxed text-[#222222]">
               <p className="text-[#4a473d]">
                 This isn&apos;t your usual portfolio. Think of it as my personal
                 Windows XP-inspired computer:
@@ -374,13 +374,13 @@ export function WelcomeHeroWindow() {
           </section>
 
           {/* In a Hurry? (matching reference comforts . . .) */}
-          <section className="space-y-2">
-            <h2 className="text-[16px] font-bold text-[#1b45a8] tracking-tight">
+          <section className="space-y-2.5">
+            <h2 className="text-[18px] font-bold text-[#1b45a8] tracking-tight">
               in a hurry . . .
             </h2>
-            <p className="text-[12px] leading-[1.65] text-[#222222]">
+            <p className="text-[13.5px] leading-[1.65] text-[#222222]">
               Press{" "}
-              <kbd className="px-1.5 py-0.5 bg-[#ece9d8] border border-[#7f7b6e] text-[11px] font-bold">
+              <kbd className="px-1.5 py-0.5 bg-[#ece9d8] border border-[#7f7b6e] text-[12px] font-bold">
                 Ctrl + K
               </kbd>{" "}
               to open{" "}
@@ -398,7 +398,7 @@ export function WelcomeHeroWindow() {
             <button
               type="button"
               onClick={onEnterRecruiterMode}
-              className="xp-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-bold cursor-pointer"
+              className="xp-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-bold cursor-pointer"
             >
               <Zap className="w-3.5 h-3.5 text-[#e85b50]" aria-hidden="true" />
               <span>Open Recruiter Mode</span>
@@ -407,10 +407,10 @@ export function WelcomeHeroWindow() {
 
           {/* Right-aligned Footer Signature (matching reference kin list . . .) */}
           <section className="pt-2 border-t border-[#e0ddd2] text-right space-y-1">
-            <h2 className="text-[15px] font-bold text-[#1b45a8] tracking-tight">
+            <h2 className="text-[17px] font-bold text-[#1b45a8] tracking-tight">
               satya.os . . .
             </h2>
-            <p className="text-[11px] text-[#4a473d]">
+            <p className="text-[12.5px] text-[#4a473d]">
               4 Major Projects · 11 Total Builds · B.Tech CSE &apos;29
             </p>
           </section>

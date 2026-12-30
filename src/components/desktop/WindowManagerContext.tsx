@@ -29,14 +29,18 @@ interface WindowManagerContextValue {
 const WindowManagerContext = createContext<WindowManagerContextValue | null>(null);
 
 function computeInitialWindow(initialApp: AppId = "welcome"): WindowState {
-  const vw = typeof window !== "undefined" ? window.innerWidth : 1440;
-  const vh = typeof window !== "undefined" ? window.innerHeight : 900;
+  const container =
+    typeof document !== "undefined"
+      ? document.querySelector<HTMLElement>(".crt-screen-inner")
+      : null;
+  const cw = container?.clientWidth || (typeof window !== "undefined" ? window.innerWidth : 1280);
+  const ch = container?.clientHeight || (typeof window !== "undefined" ? window.innerHeight : 800);
   const app = APP_REGISTRY[initialApp];
   const spec = app.defaultSize;
-  const width = Math.min(spec.width, Math.max(540, vw - 220));
-  const height = Math.min(spec.height, Math.max(440, vh - 110));
-  const x = Math.max(150, Math.round((vw - width) / 2 + 24));
-  const y = Math.max(24, Math.round((vh - 48 - height) / 2 - 12));
+  const width = Math.min(spec.width, Math.max(480, cw - 240));
+  const height = Math.min(spec.height, Math.max(380, ch - 84));
+  const x = Math.max(190, Math.min(cw - width - 18, Math.round((cw - width) / 2 + 36)));
+  const y = Math.max(16, Math.min(ch - height - 48, Math.round((ch - 36 - height) / 2)));
   return {
     id: `win-${initialApp}`,
     appId: initialApp,
