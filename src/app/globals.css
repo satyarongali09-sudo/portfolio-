@@ -719,57 +719,15 @@ body {
   100% { opacity: 0; }
 }
 
-/* Vintage Off-White Plastic 90s CRT Monitor Bezel with Bowed Curved Screen Edges */
-.crt-monitor-bezel {
+/* Pure Full-Bleed Curved CRT Screen (No Monitor Body) */
+.crt-screen {
   position: fixed;
   inset: 0;
-  padding: 20px 26px 34px 26px;
-  background:
-    radial-gradient(ellipse at 50% 0%, #eae8e0 0%, #d5d3ca 45%, #c2bfb5 85%, #b2afa5 100%);
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.85),
-    inset 0 -3px 8px rgba(70, 68, 60, 0.35),
-    inset 2px 0 6px rgba(255, 255, 255, 0.45),
-    inset -2px 0 6px rgba(70, 68, 60, 0.25);
-  display: flex;
-  flex-direction: column;
-}
-
-/* Deep recessed plastic well surrounding the curved tube */
-.crt-bezel-well {
-  position: relative;
-  flex: 1;
-  width: 100%;
-  height: 100%;
-  padding: 12px 14px;
-  border-radius: 18px;
-  background: linear-gradient(
-    180deg,
-    #7f7c73 0%,
-    #9c9990 12%,
-    #c9c6bc 52%,
-    #dedcd3 86%,
-    #eceae2 100%
-  );
-  box-shadow:
-    inset 0 12px 22px rgba(45, 43, 38, 0.52),
-    inset 10px 0 18px rgba(55, 53, 47, 0.28),
-    inset -10px 0 18px rgba(55, 53, 47, 0.24),
-    inset 0 -10px 16px rgba(255, 255, 255, 0.72),
-    0 1px 0 rgba(255, 255, 255, 0.85);
-}
-
-.crt-screen {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 26px / 22px;
+  width: 100vw;
+  height: 100vh;
   overflow: hidden;
   transform: translateZ(0);
-  background: #121010;
-  box-shadow:
-    0 0 0 2px #1c1b18,
-    0 4px 16px rgba(0, 0, 0, 0.45);
+  background: #08080a;
 }
 
 .crt-screen-inner {
@@ -777,14 +735,12 @@ body {
   width: 100%;
   height: 100%;
   transform: translateZ(0);
+  border-radius: 26px / 22px;
+  overflow: hidden;
 }
 
 .crt-screen-inner.crt-on {
   animation: crtTurnOn 0.9s cubic-bezier(0.23, 1, 0.32, 1) forwards;
-}
-
-.crt-screen-inner.crt-off {
-  animation: crtTurnOff 0.55s cubic-bezier(0.23, 1, 0.32, 1) forwards;
 }
 
 /* Lucas Bebber RGB aperture grille + 2px scanlines */
@@ -810,28 +766,23 @@ body {
   inset: 0;
   pointer-events: none;
   z-index: 9995;
-  background: rgba(18, 16, 16, 0.05);
+  background: rgba(18, 16, 16, 0.045);
   animation: crtFlicker 0.15s infinite;
 }
 
-/* Curved CRT tube glass vignette & specular reflection */
+/* Curved CRT tube glass vignette, curved shadow edges & specular sheen */
 .crt-glass-overlay {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 9996;
+  border-radius: 26px / 22px;
   background:
-    radial-gradient(ellipse at 22% 10%, rgba(255, 255, 255, 0.12) 0%, transparent 44%),
-    radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.46) 100%);
-  box-shadow: inset 0 0 54px rgba(0, 0, 0, 0.55);
-}
-
-/* Recessed vintage plastic bezel slot */
-.crt-plastic-groove {
-  background: linear-gradient(180deg, #98958b 0%, #b5b2a8 45%, #d6d4cb 100%);
-  border-top: 1px solid #7d7a71;
-  border-bottom: 1px solid #f0eee7;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+    radial-gradient(ellipse at 22% 10%, rgba(255, 255, 255, 0.1) 0%, transparent 42%),
+    radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, 0.42) 100%);
+  box-shadow:
+    inset 0 0 48px rgba(0, 0, 0, 0.52),
+    inset 0 0 2px 1px rgba(255, 255, 255, 0.12);
 }
 
 /* Retro AV-1 channel HUD */
