@@ -1,13 +1,16 @@
 "use client";
 
 import {
+  ArrowLeft,
+  ArrowRight,
+  Bookmark,
   FolderOpen,
-  Github,
-  Linkedin,
-  Mail,
+  Home,
+  Info,
   Monitor,
+  RefreshCw,
+  Search,
   Terminal,
-  User,
   Zap,
 } from "lucide-react";
 import { PROFILE } from "@/data/profile";
@@ -22,314 +25,396 @@ export function WelcomeHeroWindow() {
       : undefined;
 
   return (
-    <div className="min-h-full bg-[#f5f3ea] text-[#171717] flex flex-col">
-      {/* Top Stage: XP Sky + Philips 201B4 CRT Monitor + Yellow Sticky Note */}
-      <div className="philips-sky-stage px-4 sm:px-6 pt-5 pb-4 border-b border-[#aca899] flex flex-col items-center">
-        <div className="relative w-full max-w-[540px]">
-          {/* Beige Philips 201B4 CRT Monitor */}
-          <div className="philips-bezel p-3.5 sm:p-4 relative">
-            {/* Top Bezel Label */}
-            <div className="flex items-center justify-between px-1 pb-2 text-[10px] font-mono text-[#5f5b4e]">
-              <span className="font-bold tracking-wider">
-                201 <span className="border border-[#7f7a6a] px-1 py-0.2 bg-[#ece8da]">B4</span>
-              </span>
-              <span className="uppercase tracking-[0.16em] text-[9px] opacity-80">
-                SATYA.OS · WELCOME
-              </span>
-            </div>
+    <div className="min-h-full bg-[#ffffff] text-[#171717] font-mono flex flex-col">
+      {/* Classic Retro Browser Chrome (inspired by Mozilla Firefox / Windows XP) */}
+      <div className="bg-[#ece9d8] border-b border-[#aca899] select-none">
+        {/* Menu Strip */}
+        <div className="flex items-center gap-3 px-3 py-1 text-[11px] font-sans text-[#171717] border-b border-[#d4d0c8]">
+          <span>File</span>
+          <span>Edit</span>
+          <span>View</span>
+          <span>Go</span>
+          <span>Bookmarks</span>
+          <span>Tools</span>
+          <span>Help</span>
+        </div>
 
-            {/* Tilted Yellow Sticky Note on top-right bezel */}
-            <div
-              className="philips-sticky-note absolute -top-2 right-4 sm:right-6 z-20 rotate-[3.5deg] px-3 py-2 w-[132px] sm:w-[148px] rounded-[2px]"
-              aria-label="Sticky note: Hello, I'm Satya"
+        {/* Navigation & Address Bar */}
+        <div className="flex flex-wrap items-center gap-2 px-2.5 py-1.5 border-b border-[#d4d0c8]">
+          <div className="flex items-center gap-1">
+            <span
+              aria-hidden="true"
+              className="w-6 h-6 rounded-full bg-[#68b868] border border-[#3c7a3c] text-white flex items-center justify-center shadow-xs"
             >
-              <p className="font-hand text-[19px] sm:text-[21px] font-bold leading-none text-[#1f2937]">
-                Hello, I&apos;m Satya
-              </p>
-              <p className="font-hand text-[13px] leading-tight text-[#4b5563] mt-0.5">
-                version 2026
-              </p>
-            </div>
-
-            {/* Inner Curved Blue CRT Screen */}
-            <div className="philips-inner-screen px-4 sm:px-6 py-5 sm:py-6 text-white relative overflow-hidden">
-              <div className="relative z-10 max-w-[410px]">
-                <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#d6ecff] font-semibold">
-                  SATYA.OS // PERSONAL WORKSPACE
-                </p>
-                <h1 className="mt-1.5 font-display text-2xl sm:text-[32px] font-bold tracking-[-0.03em] leading-[1.06] text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]">
-                  Hey there! I&apos;m Satya.
-                </h1>
-                <p className="mt-1.5 text-xs sm:text-sm text-[#e8f4ff] font-medium">
-                  Welcome to my little corner of the digital world.
-                </p>
-
-                {/* Classic XP Dialog Box inside Monitor Screen */}
-                <div className="mt-4 xp-window bg-[#ece9d8] text-[#171717] overflow-hidden shadow-lg">
-                  <div className="xp-titlebar flex items-center justify-between px-2.5 py-1 text-[11px] font-bold">
-                    <span>welcome.exe</span>
-                    <span
-                      aria-hidden="true"
-                      className="inline-flex items-center justify-center w-4 h-4 rounded-[2px] bg-[#d64830] border border-white/60 text-[10px] leading-none"
-                    >
-                      ×
-                    </span>
-                  </div>
-                  <div className="p-3 space-y-2.5">
-                    <p className="font-sans text-[11.5px] sm:text-xs text-[#222] leading-snug">
-                      Ready to explore? Open My Computer or launch the Terminal.
-                    </p>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => openApp("computer")}
-                        className="xp-btn-primary inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] font-bold cursor-pointer"
-                      >
-                        <Monitor className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>[ OPEN MY COMPUTER ]</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => openApp("terminal")}
-                        className="xp-btn inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] font-bold cursor-pointer"
-                      >
-                        <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>[ OPEN TERMINAL ]</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Bottom Philips Bezel Controls */}
-            <div className="flex items-center justify-between px-2 pt-2.5 text-[10px] text-[#5f5b4e]">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#38c152] border border-[#247a34] shadow-[0_0_6px_rgba(56,193,82,0.75)]" />
-                <span className="font-mono text-[9px] uppercase tracking-wider">ON</span>
-              </div>
-              <span className="font-display font-bold tracking-[0.22em] text-[10px] text-[#575245]">
-                PHILIPS
-              </span>
-              <div className="flex items-center gap-1" aria-hidden="true">
-                <span className="w-3 h-1.5 rounded-full bg-[#c9c3b2] border border-[#96907e]" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#c9c3b2] border border-[#96907e]" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#dcd7c7] border border-[#96907e]" />
-              </div>
-            </div>
+              <ArrowLeft className="w-3.5 h-3.5" />
+            </span>
+            <span
+              aria-hidden="true"
+              className="w-6 h-6 rounded-full bg-[#d4d0c8] border border-[#aca899] text-[#7a7870] flex items-center justify-center"
+            >
+              <ArrowRight className="w-3.5 h-3.5" />
+            </span>
+            <button
+              type="button"
+              onClick={() => openApp("welcome")}
+              title="Refresh Welcome"
+              aria-label="Refresh Welcome"
+              className="w-6 h-6 rounded-[3px] hover:bg-white/70 border border-transparent hover:border-[#aca899] text-[#3563a8] flex items-center justify-center cursor-pointer"
+            >
+              <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => openApp("computer")}
+              title="Open My Computer"
+              aria-label="Open My Computer"
+              className="w-6 h-6 rounded-[3px] hover:bg-white/70 border border-transparent hover:border-[#aca899] text-[#3563a8] flex items-center justify-center cursor-pointer"
+            >
+              <Home className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
           </div>
 
-          {/* Monitor Stand Base */}
-          <div className="mx-auto w-36 sm:w-44 h-4 philips-stand" aria-hidden="true" />
+          {/* Address Box */}
+          <div className="flex-1 min-w-[180px] flex items-center gap-1.5 bg-white border border-[#7f9db9] px-2 py-0.5 text-[11px] font-sans text-[#171717] shadow-[inset_1px_1px_2px_rgba(0,0,0,0.08)]">
+            <Monitor className="w-3.5 h-3.5 text-[#2455c5] shrink-0" aria-hidden="true" />
+            <span className="truncate">satya.os/welcome</span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => openApp("projects")}
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[3px] bg-[#e3e0d1] hover:bg-[#d8d4c3] border border-[#aca899] text-[11px] font-sans text-[#171717] cursor-pointer"
+          >
+            <span className="w-2.5 h-2.5 rounded-full bg-[#4ea84e] inline-block" aria-hidden="true" />
+            <span>Go</span>
+          </button>
+
+          <div className="hidden sm:flex items-center gap-1 bg-white border border-[#7f9db9] px-2 py-0.5 text-[11px] font-sans text-[#6e6c67] w-32">
+            <Search className="w-3 h-3 text-[#2455c5] shrink-0" aria-hidden="true" />
+            <span className="truncate">SATYA.OS</span>
+          </div>
+        </div>
+
+        {/* Bookmarks Bar */}
+        <div className="flex items-center gap-4 px-3 py-1 text-[11px] font-sans text-[#2b2a27]">
+          <button
+            type="button"
+            onClick={() => openApp("about")}
+            className="inline-flex items-center gap-1 hover:text-[#2455c5] hover:underline cursor-pointer"
+          >
+            <Bookmark className="w-3 h-3 text-[#c74137]" aria-hidden="true" />
+            <span>Getting Started</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => openApp("projects")}
+            className="inline-flex items-center gap-1 hover:text-[#2455c5] hover:underline cursor-pointer"
+          >
+            <FolderOpen className="w-3 h-3 text-[#e09f24]" aria-hidden="true" />
+            <span>Latest Projects</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => openApp("terminal")}
+            className="inline-flex items-center gap-1 hover:text-[#2455c5] hover:underline cursor-pointer"
+          >
+            <Terminal className="w-3 h-3 text-[#174d3c]" aria-hidden="true" />
+            <span>Open Terminal</span>
+          </button>
         </div>
       </div>
 
-      {/* Main Welcome Note Content */}
-      <div className="p-5 sm:p-6 space-y-5 flex-1">
-        {/* Intro Story */}
-        <section className="xp-welcome-inset p-4 sm:p-5 space-y-2.5 text-[13px] sm:text-sm leading-relaxed text-[#242320]">
-          <p>
-            I&apos;m a Computer Science student, developer, and curious mind who loves
-            exploring technology, experimenting with ideas, and building things that
-            make a difference.
-          </p>
-          <p>
-            Over time, I&apos;ve built{" "}
-            <strong className="font-semibold text-[#171717]">
-              11 projects, including 4 major projects
-            </strong>
-            . Each one represents an idea, a challenge, and something new I&apos;ve
-            learned along the way.
-          </p>
-          <p className="font-medium text-[#193d94]">
-            Curious to see what I&apos;ve been working on? You&apos;re just a few
-            clicks away.
-          </p>
-        </section>
+      {/* Top Split Hero Band (Retro Gray Frame + Minion Welcome Banner) */}
+      <div className="bg-[#f2f0e8] border-b border-[#aca899] p-4 sm:p-5">
+        <div className="grid grid-cols-1 sm:grid-cols-[185px_1fr] gap-4 sm:gap-5 items-center">
+          {/* Left: Waving Minion Welcome Banner */}
+          <div className="mx-auto sm:mx-0 w-[165px] sm:w-[185px] bg-white border border-[#8e8b7e] p-1.5 shadow-[2px_2px_0_#d0ccc0]">
+            <img
+              src="/images/retro/minion-wave.jpg"
+              alt="Cheerful waving Minion welcoming visitors to Satya's portfolio"
+              className="w-full aspect-square object-contain bg-white"
+            />
+          </div>
 
-        {/* Two-Column Guide: Exploration + In a Hurry */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* Your Computer, Your Exploration */}
-          <section className="xp-welcome-dialog-box p-4 space-y-3">
-            <div className="flex items-center gap-2 border-b border-[#d5d0be] pb-2">
-              <Monitor className="w-4 h-4 text-[#0054e3] shrink-0" aria-hidden="true" />
-              <h2 className="font-mono text-xs font-bold tracking-wider uppercase text-[#0a246a]">
-                YOUR COMPUTER, YOUR EXPLORATION
-              </h2>
-            </div>
-            <p className="text-xs text-[#4a473d] leading-relaxed">
-              This isn&apos;t your usual portfolio. Think of it as my personal Windows
-              XP-inspired computer.
+          {/* Right: Identity, Heartwarming Intro & Find Me Links */}
+          <div className="space-y-2.5">
+            <h1 className="font-display text-2xl sm:text-[28px] font-bold tracking-[-0.02em] text-[#111111] leading-tight">
+              HEY THERE! I&apos;M{" "}
+              <span className="text-[#1b45a8]">SATYA</span>.
+            </h1>
+
+            <p className="text-[12.5px] sm:text-[13px] leading-relaxed text-[#222222]">
+              <span className="text-[#1b45a8] font-semibold">
+                Welcome to my little corner of the digital world.
+              </span>{" "}
+              I&apos;m a Computer Science student, developer &amp; curious mind who
+              loves building things that make a difference.
             </p>
-            <ul className="space-y-1.5 text-xs">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => openApp("computer")}
-                  className="w-full text-left px-2 py-1.5 rounded-[3px] hover:bg-[#316ac5] hover:text-white transition-colors duration-100 cursor-pointer flex items-start gap-2"
+
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] font-bold tracking-wide text-[#171717]">
+              <span>FIND ME HERE:</span>
+              <a
+                href={PROFILE.contact.githubPrimary}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#1b45a8] underline underline-offset-2 hover:text-[#e85b50]"
+              >
+                GITHUB
+              </a>
+              <span aria-hidden="true">·</span>
+              {linkedinHref ? (
+                <a
+                  href={linkedinHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#1b45a8] underline underline-offset-2 hover:text-[#e85b50]"
                 >
-                  <Monitor className="w-3.5 h-3.5 mt-0.5 shrink-0" aria-hidden="true" />
-                  <span>
-                    <strong>This PC</strong> — Explore my digital workspace.
-                  </span>
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => openApp("about")}
-                  className="w-full text-left px-2 py-1.5 rounded-[3px] hover:bg-[#316ac5] hover:text-white transition-colors duration-100 cursor-pointer flex items-start gap-2"
-                >
-                  <User className="w-3.5 h-3.5 mt-0.5 shrink-0" aria-hidden="true" />
-                  <span>
-                    <strong>About Me</strong> — Get to know the person behind the screen.
-                  </span>
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => openApp("projects")}
-                  className="w-full text-left px-2 py-1.5 rounded-[3px] hover:bg-[#316ac5] hover:text-white transition-colors duration-100 cursor-pointer flex items-start gap-2"
-                >
-                  <FolderOpen className="w-3.5 h-3.5 mt-0.5 shrink-0" aria-hidden="true" />
-                  <span>
-                    <strong>Projects &amp; Files</strong> — Discover my experiments,
-                    creations, and work.
-                  </span>
-                </button>
-              </li>
-              <li>
+                  LINKEDIN
+                </a>
+              ) : (
                 <button
                   type="button"
                   onClick={() => openApp("contact")}
-                  className="w-full text-left px-2 py-1.5 rounded-[3px] hover:bg-[#316ac5] hover:text-white transition-colors duration-100 cursor-pointer flex items-start gap-2"
+                  className="text-[#1b45a8] underline underline-offset-2 hover:text-[#e85b50] cursor-pointer"
                 >
-                  <Mail className="w-3.5 h-3.5 mt-0.5 shrink-0" aria-hidden="true" />
-                  <span>
-                    <strong>Connect</strong> — Find me across GitHub, LinkedIn, and email.
-                  </span>
+                  LINKEDIN
                 </button>
-              </li>
-            </ul>
-          </section>
-
-          {/* In a Hurry? */}
-          <section className="xp-welcome-dialog-box p-4 flex flex-col justify-between gap-3">
-            <div className="space-y-2.5">
-              <div className="flex items-center gap-2 border-b border-[#d5d0be] pb-2">
-                <Zap className="w-4 h-4 text-[#e85b50] shrink-0" aria-hidden="true" />
-                <h2 className="font-mono text-xs font-bold tracking-wider uppercase text-[#0a246a]">
-                  IN A HURRY?
-                </h2>
-              </div>
-              <p className="text-xs font-semibold text-[#171717]">
-                Press{" "}
-                <kbd className="px-1.5 py-0.5 bg-white border border-[#aca899] rounded-[3px] font-mono text-[11px] shadow-xs">
-                  Ctrl + K
-                </kbd>{" "}
-                to open Recruiter Mode.
-              </p>
-              <p className="text-xs text-[#4a473d] leading-relaxed">
-                A quick, organized overview of who I am, what I do, my strongest
-                projects, technical skills, and contact information — everything you
-                need without exploring the entire system.
-              </p>
+              )}
+              <span aria-hidden="true">·</span>
+              <a
+                href={`mailto:${PROFILE.contact.email}`}
+                className="text-[#1b45a8] underline underline-offset-2 hover:text-[#e85b50]"
+              >
+                EMAIL
+              </a>
             </div>
 
+            {/* Thin Retro Vibe / Status Strip */}
+            <div className="bg-white border border-[#222222] px-2.5 py-1.5 text-[11px] text-[#222222]">
+              ^_^ curious by nature · builder by habit ·{" "}
+              <span className="text-[#1b45a8] font-semibold">
+                11 projects (4 major builds)
+              </span>
+            </div>
+
+            {/* Subtle Quick-Jump Row */}
+            <div className="flex flex-wrap items-center justify-end gap-2 text-[11px] font-semibold text-[#1b45a8]">
+              <button
+                type="button"
+                onClick={() => openApp("computer")}
+                className="underline underline-offset-2 hover:text-[#e85b50] cursor-pointer"
+              >
+                THIS PC
+              </button>
+              <span className="text-[#6e6c67]" aria-hidden="true">|</span>
+              <button
+                type="button"
+                onClick={() => openApp("about")}
+                className="underline underline-offset-2 hover:text-[#e85b50] cursor-pointer"
+              >
+                ABOUT ME
+              </button>
+              <span className="text-[#6e6c67]" aria-hidden="true">|</span>
+              <button
+                type="button"
+                onClick={() => openApp("projects")}
+                className="underline underline-offset-2 hover:text-[#e85b50] cursor-pointer"
+              >
+                PROJECTS
+              </button>
+              <span className="text-[#6e6c67]" aria-hidden="true">|</span>
+              <button
+                type="button"
+                onClick={onEnterRecruiterMode}
+                className="underline underline-offset-2 hover:text-[#e85b50] cursor-pointer"
+              >
+                RECRUITER MODE
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Two-Column Retro Content Grid (matching reference layout) */}
+      <div className="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 flex-1 bg-white">
+        {/* Left Column */}
+        <div className="space-y-4">
+          <section className="space-y-2">
+            <h2 className="text-[16px] font-bold text-[#1b45a8] tracking-tight">
+              welcome aboard !
+            </h2>
+            <p className="text-[12px] leading-[1.65] text-[#222222]">
+              I&apos;m a Computer Science student, developer, and curious mind who
+              loves exploring technology, experimenting with ideas, and building
+              things that make a difference. Over time, I&apos;ve built{" "}
+              <span className="text-[#1b45a8] font-semibold">
+                11 projects, including 4 major projects
+              </span>
+              . Each one represents an idea, a challenge, and something new I&apos;ve
+              learned along the way.
+            </p>
+          </section>
+
+          {/* Classic Windows Dialog Box (matching reference Exit Windows dialog) */}
+          <section className="border-2 border-[#0a246a] bg-[#ece9d8] shadow-[3px_3px_0_rgba(0,0,0,0.18)]">
+            <div className="xp-titlebar flex items-center justify-between px-2.5 py-1 text-[11px] font-sans font-bold">
+              <span>SATYA.OS — Quick Launch</span>
+              <span
+                aria-hidden="true"
+                className="w-4 h-4 bg-[#ece9d8] text-[#171717] border border-[#7f7b6e] flex items-center justify-center text-[10px] leading-none"
+              >
+                ×
+              </span>
+            </div>
+            <div className="p-3 space-y-3">
+              <div className="flex items-start gap-2.5">
+                <span
+                  aria-hidden="true"
+                  className="w-6 h-6 rounded-full bg-[#1b45a8] text-white flex items-center justify-center shrink-0 mt-0.5"
+                >
+                  <Info className="w-3.5 h-3.5" />
+                </span>
+                <p className="font-sans text-[11.5px] leading-snug text-[#171717]">
+                  Curious to see what I&apos;ve been working on? You&apos;re just a
+                  few clicks away.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => openApp("computer")}
+                  className="xp-btn-primary px-2.5 py-1.5 text-[11px] font-bold cursor-pointer inline-flex items-center gap-1"
+                >
+                  <Monitor className="w-3 h-3" aria-hidden="true" />
+                  <span>[ OPEN MY COMPUTER ]</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openApp("terminal")}
+                  className="xp-btn px-2.5 py-1.5 text-[11px] font-bold cursor-pointer inline-flex items-center gap-1"
+                >
+                  <Terminal className="w-3 h-3" aria-hidden="true" />
+                  <span>[ OPEN TERMINAL ]</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="text-[16px] font-bold text-[#1b45a8] tracking-tight">
+              a little note !
+            </h2>
+            <p className="text-[12px] leading-[1.65] text-[#222222]">
+              I built this space to be more than a collection of links and projects.
+              It&apos;s a reflection of my curiosity, learning, experiments, and
+              journey as a developer. So, take your time. Open a folder, explore
+              something, and don&apos;t hesitate to look around.
+            </p>
+            <p className="text-[12px] font-bold text-[#1b45a8]">
+              I&apos;m glad you made it here. Welcome aboard! — Satya
+            </p>
+          </section>
+        </div>
+
+        {/* Right Column */}
+        <div className="space-y-4">
+          {/* Bordered Exploration Box (matching reference INTERESTS !! box) */}
+          <section className="border border-[#171717] bg-white">
+            <div className="bg-[#d6d6d6] border-b border-[#171717] px-2.5 py-1.5 text-[11.5px] font-bold tracking-wide text-[#171717]">
+              YOUR COMPUTER, YOUR EXPLORATION !!
+            </div>
+            <div className="p-3 space-y-2 text-[11.5px] leading-relaxed text-[#222222]">
+              <p className="text-[#4a473d]">
+                This isn&apos;t your usual portfolio. Think of it as my personal
+                Windows XP-inspired computer:
+              </p>
+              <ul className="space-y-1.5">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => openApp("computer")}
+                    className="text-left hover:text-[#1b45a8] hover:underline cursor-pointer"
+                  >
+                    <strong className="text-[#1b45a8]">This PC</strong> — Explore my
+                    digital workspace.
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => openApp("about")}
+                    className="text-left hover:text-[#1b45a8] hover:underline cursor-pointer"
+                  >
+                    <strong className="text-[#1b45a8]">About Me</strong> — Get to know
+                    the person behind the screen.
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => openApp("projects")}
+                    className="text-left hover:text-[#1b45a8] hover:underline cursor-pointer"
+                  >
+                    <strong className="text-[#1b45a8]">Projects &amp; Files</strong> —
+                    Discover my experiments, creations, and work.
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => openApp("contact")}
+                    className="text-left hover:text-[#1b45a8] hover:underline cursor-pointer"
+                  >
+                    <strong className="text-[#1b45a8]">Connect</strong> — Find me
+                    across GitHub, LinkedIn, and email.
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          {/* In a Hurry? (matching reference comforts . . .) */}
+          <section className="space-y-2">
+            <h2 className="text-[16px] font-bold text-[#1b45a8] tracking-tight">
+              in a hurry . . .
+            </h2>
+            <p className="text-[12px] leading-[1.65] text-[#222222]">
+              Press{" "}
+              <kbd className="px-1.5 py-0.5 bg-[#ece9d8] border border-[#7f7b6e] text-[11px] font-bold">
+                Ctrl + K
+              </kbd>{" "}
+              to open{" "}
+              <button
+                type="button"
+                onClick={onEnterRecruiterMode}
+                className="text-[#1b45a8] font-semibold underline underline-offset-2 hover:text-[#e85b50] cursor-pointer"
+              >
+                Recruiter Mode
+              </button>
+              . A quick, organized overview of who I am, what I do, my strongest
+              projects, technical skills, and contact information — everything you
+              need without exploring the entire system.
+            </p>
             <button
               type="button"
               onClick={onEnterRecruiterMode}
-              className="xp-btn inline-flex items-center justify-center gap-1.5 px-3 py-2 font-mono text-xs font-bold cursor-pointer"
+              className="xp-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-bold cursor-pointer"
             >
               <Zap className="w-3.5 h-3.5 text-[#e85b50]" aria-hidden="true" />
               <span>Open Recruiter Mode</span>
             </button>
           </section>
+
+          {/* Right-aligned Footer Signature (matching reference kin list . . .) */}
+          <section className="pt-2 border-t border-[#e0ddd2] text-right space-y-1">
+            <h2 className="text-[15px] font-bold text-[#1b45a8] tracking-tight">
+              satya.os . . .
+            </h2>
+            <p className="text-[11px] text-[#4a473d]">
+              4 Major Projects · 11 Total Builds · B.Tech CSE &apos;29
+            </p>
+          </section>
         </div>
-
-        {/* A Little Note Before You Explore */}
-        <section className="xp-welcome-inset p-4 sm:p-5 space-y-2 text-xs sm:text-[13px] leading-relaxed text-[#2b2a27]">
-          <h2 className="font-mono text-xs font-bold tracking-wider uppercase text-[#193d94]">
-            A LITTLE NOTE BEFORE YOU EXPLORE
-          </h2>
-          <p>
-            I built this space to be more than a collection of links and projects.
-            It&apos;s a reflection of my curiosity, learning, experiments, and journey
-            as a developer.
-          </p>
-          <p>
-            So, take your time. Open a folder, explore something, and don&apos;t
-            hesitate to look around.
-          </p>
-          <p className="pt-1 font-semibold text-[#171717]">
-            I&apos;m glad you made it here. Welcome aboard!{" "}
-            <span className="font-serif italic font-normal text-[#193d94]">— Satya</span>
-          </p>
-        </section>
-
-        {/* Bottom Actions & Direct Links */}
-        <footer className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 border-t border-[#d5d0be]">
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => openApp("computer")}
-              className="xp-btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 font-mono text-xs font-bold cursor-pointer"
-            >
-              <Monitor className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>[ OPEN MY COMPUTER ]</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => openApp("terminal")}
-              className="xp-btn inline-flex items-center gap-1.5 px-3.5 py-2 font-mono text-xs font-bold cursor-pointer"
-            >
-              <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>[ OPEN TERMINAL ]</span>
-            </button>
-          </div>
-
-          <div className="flex items-center gap-3 font-mono text-xs text-[#4a473d]">
-            <a
-              href={PROFILE.contact.githubPrimary}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 hover:text-[#0054e3] hover:underline"
-            >
-              <Github className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>GitHub</span>
-            </a>
-            <span aria-hidden="true">·</span>
-            {linkedinHref ? (
-              <a
-                href={linkedinHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-[#0054e3] hover:underline"
-              >
-                <Linkedin className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>LinkedIn</span>
-              </a>
-            ) : (
-              <button
-                type="button"
-                onClick={() => openApp("contact")}
-                className="inline-flex items-center gap-1 hover:text-[#0054e3] hover:underline cursor-pointer"
-              >
-                <Linkedin className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>LinkedIn</span>
-              </button>
-            )}
-            <span aria-hidden="true">·</span>
-            <a
-              href={`mailto:${PROFILE.contact.email}`}
-              className="inline-flex items-center gap-1 hover:text-[#0054e3] hover:underline"
-            >
-              <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Email</span>
-            </a>
-          </div>
-        </footer>
       </div>
     </div>
   );
