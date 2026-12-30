@@ -91,28 +91,28 @@ export function PortfolioRoot() {
           <div className="crt-glass-overlay" aria-hidden="true" />
         </div>
 
-        {/* Subtle outer bowed CRT edge frame strictly in the black margin — never covers taskbar or icons */}
+        {/* Convex 16:10 bulged CRT aperture extending smoothly to all 4 corners */}
         <svg
           aria-hidden="true"
-          viewBox="0 0 1000 562"
+          viewBox="0 0 1000 625"
           preserveAspectRatio="none"
           className="absolute inset-0 w-full h-full pointer-events-none z-[9997]"
         >
           <defs>
             <filter id="crtOuterSoft" x="-4%" y="-4%" width="108%" height="108%">
-              <feGaussianBlur stdDeviation="3" />
+              <feGaussianBlur stdDeviation="4" />
             </filter>
           </defs>
           <path
             fillRule="evenodd"
             fill="#000000"
             filter="url(#crtOuterSoft)"
-            d="M -20 -20 H 1020 V 582 H -20 Z M 28 11 Q 500 2 972 11 Q 988 12 990 29 Q 998 281 990 533 Q 988 550 972 551 Q 500 560 28 551 Q 12 550 10 533 Q 2 281 10 29 Q 12 12 28 11 Z"
+            d="M -20 -20 H 1020 V 645 H -20 Z M 38 14 Q 500 -2 962 14 Q 988 16 990 42 Q 1002 312.5 990 583 Q 988 609 962 611 Q 500 627 38 611 Q 12 609 10 583 Q -2 312.5 10 42 Q 12 16 38 14 Z"
           />
           <path
             fillRule="evenodd"
             fill="#000000"
-            d="M 0 0 H 1000 V 562 H 0 Z M 26 9 Q 500 0 974 9 Q 990 10 992 27 Q 1000 281 992 535 Q 990 552 974 553 Q 500 562 26 553 Q 10 552 8 535 Q 0 281 8 27 Q 10 10 26 9 Z"
+            d="M 0 0 H 1000 V 625 H 0 Z M 34 11 Q 500 -4 966 11 Q 991 13 993 38 Q 1004 312.5 993 587 Q 991 612 966 614 Q 500 629 34 614 Q 9 612 7 587 Q -4 312.5 7 38 Q 9 13 34 11 Z"
           />
         </svg>
       </div>
