@@ -82,22 +82,35 @@ export function PortfolioRoot() {
         )}
       </div>
 
-      {/* Pure curved CRT screen effects (no monitor body, taskbar fully unclipped) */}
+      {/* Pure curved CRT screen effects (reference proportions, no monitor body, original colors preserved) */}
       <div className="crt-scanlines" aria-hidden="true" />
       <div className="crt-flicker" aria-hidden="true" />
       <div className="crt-glass-overlay" aria-hidden="true" />
 
-      {/* Subtle curved CRT corner vignette rim (minimal dark curved corners only) */}
+      {/* Feathered convex CRT glass aperture matching reference bowed top/bottom/side proportions */}
       <svg
         aria-hidden="true"
-        viewBox="0 0 1000 620"
+        viewBox="0 0 1000 562"
         preserveAspectRatio="none"
         className="fixed inset-0 w-full h-full pointer-events-none z-[9997]"
       >
+        <defs>
+          <filter id="crtEdgeFeather" x="-6%" y="-6%" width="112%" height="112%">
+            <feGaussianBlur stdDeviation="8" />
+          </filter>
+        </defs>
+        {/* Soft feathered dark-glass barrel falloff */}
         <path
           fillRule="evenodd"
-          fill="#070709"
-          d="M 0 0 H 1000 V 620 H 0 Z M 22 4 Q 500 -4 978 4 Q 996 5 997 24 Q 1003 310 997 596 Q 996 615 978 616 Q 500 624 22 616 Q 4 615 3 596 Q -3 310 3 24 Q 4 5 22 4 Z"
+          fill="#000000"
+          filter="url(#crtEdgeFeather)"
+          d="M -40 -40 H 1040 V 602 H -40 Z M 46 20 Q 500 -8 954 20 Q 982 22 986 52 Q 1006 281 986 510 Q 982 540 954 542 Q 500 570 46 542 Q 18 540 14 510 Q -6 281 14 52 Q 18 22 46 20 Z"
+        />
+        {/* Crisp outer pure-black corner mask */}
+        <path
+          fillRule="evenodd"
+          fill="#000000"
+          d="M 0 0 H 1000 V 562 H 0 Z M 34 10 Q 500 -10 966 10 Q 992 12 995 40 Q 1006 281 995 522 Q 992 550 966 552 Q 500 572 34 552 Q 8 550 5 522 Q -6 281 5 40 Q 8 12 34 10 Z"
         />
       </svg>
     </div>
