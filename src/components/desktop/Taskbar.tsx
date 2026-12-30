@@ -50,7 +50,7 @@ export function Taskbar({
           onClick={onToggleStart}
           aria-expanded={startOpen}
           aria-haspopup="menu"
-          className="xp-start-btn h-full pl-3 pr-5 flex items-center gap-2 font-sans font-bold italic text-[17px] tracking-tight cursor-pointer shrink-0"
+          className="xp-start-btn h-full pl-5 pr-5 flex items-center gap-2 font-sans font-bold italic text-[17px] tracking-tight cursor-pointer shrink-0"
         >
           <span className="xp-windows-flag w-[18px] h-[18px]" aria-hidden="true">
             <span className="xp-windows-flag-red rounded-[1px]" />
@@ -94,7 +94,7 @@ export function Taskbar({
         </div>
       </div>
 
-      <div className="xp-taskbar-tray h-full flex items-center gap-2 pl-2.5 pr-3 shrink-0 text-white">
+      <div className="xp-taskbar-tray h-full flex items-center gap-2 pl-2.5 pr-5 shrink-0 text-white">
         <button
           type="button"
           onClick={onOpenPalette}

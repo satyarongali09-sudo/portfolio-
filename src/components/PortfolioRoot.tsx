@@ -80,14 +80,14 @@ export function PortfolioRoot() {
             }}
           />
         )}
+
+        {/* CRT scanlines, subtle flicker & light glass reflection inside safe curved frame */}
+        <div className="crt-scanlines" aria-hidden="true" />
+        <div className="crt-flicker" aria-hidden="true" />
+        <div className="crt-glass-overlay" aria-hidden="true" />
       </div>
 
-      {/* Pure curved CRT screen effects (reference proportions, no monitor body, original colors preserved) */}
-      <div className="crt-scanlines" aria-hidden="true" />
-      <div className="crt-flicker" aria-hidden="true" />
-      <div className="crt-glass-overlay" aria-hidden="true" />
-
-      {/* Feathered convex CRT glass aperture matching reference bowed top/bottom/side proportions */}
+      {/* Subtle outer bowed CRT edge frame strictly in the black margin — never covers taskbar or icons */}
       <svg
         aria-hidden="true"
         viewBox="0 0 1000 562"
@@ -95,22 +95,20 @@ export function PortfolioRoot() {
         className="fixed inset-0 w-full h-full pointer-events-none z-[9997]"
       >
         <defs>
-          <filter id="crtEdgeFeather" x="-6%" y="-6%" width="112%" height="112%">
-            <feGaussianBlur stdDeviation="8" />
+          <filter id="crtOuterSoft" x="-4%" y="-4%" width="108%" height="108%">
+            <feGaussianBlur stdDeviation="3" />
           </filter>
         </defs>
-        {/* Soft feathered dark-glass barrel falloff */}
         <path
           fillRule="evenodd"
           fill="#000000"
-          filter="url(#crtEdgeFeather)"
-          d="M -40 -40 H 1040 V 602 H -40 Z M 46 20 Q 500 -8 954 20 Q 982 22 986 52 Q 1006 281 986 510 Q 982 540 954 542 Q 500 570 46 542 Q 18 540 14 510 Q -6 281 14 52 Q 18 22 46 20 Z"
+          filter="url(#crtOuterSoft)"
+          d="M -20 -20 H 1020 V 582 H -20 Z M 28 11 Q 500 2 972 11 Q 988 12 990 29 Q 998 281 990 533 Q 988 550 972 551 Q 500 560 28 551 Q 12 550 10 533 Q 2 281 10 29 Q 12 12 28 11 Z"
         />
-        {/* Crisp outer pure-black corner mask */}
         <path
           fillRule="evenodd"
           fill="#000000"
-          d="M 0 0 H 1000 V 562 H 0 Z M 34 10 Q 500 -10 966 10 Q 992 12 995 40 Q 1006 281 995 522 Q 992 550 966 552 Q 500 572 34 552 Q 8 550 5 522 Q -6 281 5 40 Q 8 12 34 10 Z"
+          d="M 0 0 H 1000 V 562 H 0 Z M 26 9 Q 500 0 974 9 Q 990 10 992 27 Q 1000 281 992 535 Q 990 552 974 553 Q 500 562 26 553 Q 10 552 8 535 Q 0 281 8 27 Q 10 10 26 9 Z"
         />
       </svg>
     </div>
