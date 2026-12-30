@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import { BootSequence, shouldSkipBoot } from "./desktop/BootSequence";
 import { DesktopShell } from "./desktop/DesktopShell";
 import { MobilePortfolio } from "./mobile/MobilePortfolio";
 import { RecruiterView } from "./recruiter/RecruiterView";
-import { WelcomeScreen } from "./welcome/WelcomeScreen";
 
 const emptySubscribe = () => () => {};
 
@@ -29,9 +29,15 @@ export function PortfolioRoot() {
     getMobileSnapshot,
     () => false
   );
+  const skipBootByPreference = useSyncExternalStore(
+    emptySubscribe,
+    shouldSkipBoot,
+    () => false
+  );
 
-  const [enteredPortfolio, setEnteredPortfolio] = useState(false);
   const [recruiterMode, setRecruiterMode] = useState(false);
+  const [bootDismissed, setBootDismissed] = useState(false);
+  const bootDone = bootDismissed || skipBootByPreference;
 
   if (recruiterMode) {
     return <RecruiterView onBackToDesktop={() => setRecruiterMode(false)} />;
@@ -40,40 +46,43 @@ export function PortfolioRoot() {
   // SSR / pre-hydration clean shell so portfolio remains readable without JS glitches
   if (!hydrated) {
     return (
-      <div className="xp-welcome-backdrop flex flex-col items-center justify-center p-6 text-center text-white">
-        <p className="font-mono text-xs font-bold tracking-[0.14em] uppercase opacity-90">
-          HELLO, I&apos;M SATYA.
-        </p>
-        <h1 className="mt-2 font-display text-3xl sm:text-5xl font-bold tracking-[-0.04em]">
-          I BUILD IDEAS INTO REAL SOFTWARE.
+      <div className="min-h-screen bg-cobalt text-paper flex flex-col items-center justify-center p-6 text-center">
+        <h1 className="font-display text-5xl font-bold tracking-[-0.04em]">
+          SATYA<span className="text-coral">.</span>OS
         </h1>
-        <p className="mt-2 font-serif italic text-xl opacity-90">
-          AI-Assisted Software Developer | Product Builder
+        <p className="mt-2 font-serif italic text-xl text-cream">
+          I turn ideas into digital products.
         </p>
+        <a
+          href="/recruiter"
+          className="mt-6 px-4 py-2 bg-paper text-ink border-2 border-ink font-display font-bold text-sm"
+        >
+          Open Recruiter Mode
+        </a>
       </div>
     );
   }
 
-  if (!enteredPortfolio) {
-    return <WelcomeScreen onExploreWork={() => setEnteredPortfolio(true)} />;
-  }
-
   if (isMobile) {
-    return (
-      <MobilePortfolio
-        initialTab="projects"
-        onEnterRecruiterMode={() => setRecruiterMode(true)}
-      />
-    );
+    return <MobilePortfolio onEnterRecruiterMode={() => setRecruiterMode(true)} />;
   }
 
   return (
     <div className="crt-screen">
       <div className="crt-screen-inner crt-on">
         <DesktopShell
-          initialApp="projects"
+          initialApp="welcome"
           onEnterRecruiterMode={() => setRecruiterMode(true)}
         />
+        {!bootDone && (
+          <BootSequence
+            onEnterWorkspace={() => setBootDismissed(true)}
+            onRecruiterMode={() => {
+              setBootDismissed(true);
+              setRecruiterMode(true);
+            }}
+          />
+        )}
 
         {/* CRT scanlines, subtle flicker & light glass reflection inside safe curved frame */}
         <div className="crt-scanlines" aria-hidden="true" />

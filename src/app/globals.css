@@ -1004,3 +1004,51 @@ body {
     opacity: 1;
   }
 }
+
+/* ============================================================================
+   Philips 201B4 Vintage CRT Monitor & Sticky Note (WelcomeHeroWindow)
+   ============================================================================ */
+
+.philips-sky-stage {
+  background:
+    radial-gradient(ellipse 55% 32% at 18% 22%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(ellipse 48% 28% at 84% 18%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(ellipse 65% 34% at 72% 76%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 72%),
+    linear-gradient(180deg, #3576cc 0%, #5b9be4 58%, #8cc2f3 100%);
+}
+
+.philips-bezel {
+  background: linear-gradient(180deg, #f2efe4 0%, #e4dfd0 48%, #d4cebc 100%);
+  border: 1px solid #9d9785;
+  border-radius: 14px 14px 18px 18px;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.9),
+    inset 0 -3px 6px rgba(105, 98, 82, 0.28),
+    0 14px 28px -10px rgba(14, 34, 72, 0.45);
+}
+
+.philips-inner-screen {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 30%, rgba(124, 186, 255, 0.26) 0%, transparent 70%),
+    linear-gradient(180deg, #2d6dc4 0%, #4484d8 62%, #5998e5 100%);
+  border: 2px solid #7f7a6a;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 4px 14px rgba(8, 22, 54, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.philips-stand {
+  background: linear-gradient(180deg, #cbc4b2 0%, #e4dfd1 55%, #b9b29f 100%);
+  border: 1px solid #918b7a;
+  border-radius: 0 0 999px 999px;
+  box-shadow: 0 6px 12px rgba(14, 34, 72, 0.28);
+}
+
+.philips-sticky-note {
+  background: linear-gradient(165deg, #fff39a 0%, #f9e268 78%, #eed048 100%);
+  border: 1px solid rgba(173, 144, 30, 0.55);
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
