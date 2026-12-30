@@ -26,10 +26,12 @@ type MobileTab = "home" | "projects" | "about" | "skills" | "more";
 
 export function MobilePortfolio({
   onEnterRecruiterMode,
+  initialTab = "home",
 }: {
   onEnterRecruiterMode: () => void;
+  initialTab?: MobileTab;
 }) {
-  const [tab, setTab] = useState<MobileTab>("home");
+  const [tab, setTab] = useState<MobileTab>(initialTab);
   const [projectFilter, setProjectFilter] = useState<"all" | ProjectTier>("all");
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
 

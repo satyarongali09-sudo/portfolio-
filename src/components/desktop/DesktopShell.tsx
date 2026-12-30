@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import { getProjectBySlug } from "@/data/projects";
-import { APP_REGISTRY, DESKTOP_SHORTCUTS, type WindowState } from "./types";
+import { APP_REGISTRY, DESKTOP_SHORTCUTS, type AppId, type WindowState } from "./types";
 import { useWindowManager, WindowManagerProvider } from "./WindowManagerContext";
 import { DesktopWallpaper } from "./DesktopWallpaper";
 import { DesktopWindow } from "./DesktopWindow";
@@ -255,11 +255,16 @@ function DesktopSurface() {
 
 export function DesktopShell({
   onEnterRecruiterMode,
+  initialApp = "welcome",
 }: {
   onEnterRecruiterMode: () => void;
+  initialApp?: AppId;
 }) {
   return (
-    <WindowManagerProvider onEnterRecruiterMode={onEnterRecruiterMode}>
+    <WindowManagerProvider
+      onEnterRecruiterMode={onEnterRecruiterMode}
+      initialApp={initialApp}
+    >
       <DesktopSurface />
     </WindowManagerProvider>
   );

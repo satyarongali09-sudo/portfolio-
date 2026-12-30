@@ -28,18 +28,19 @@ interface WindowManagerContextValue {
 
 const WindowManagerContext = createContext<WindowManagerContextValue | null>(null);
 
-function computeInitialWindow(): WindowState {
+function computeInitialWindow(initialApp: AppId = "welcome"): WindowState {
   const vw = typeof window !== "undefined" ? window.innerWidth : 1440;
   const vh = typeof window !== "undefined" ? window.innerHeight : 900;
-  const spec = APP_REGISTRY.welcome.defaultSize;
+  const app = APP_REGISTRY[initialApp];
+  const spec = app.defaultSize;
   const width = Math.min(spec.width, Math.max(540, vw - 220));
   const height = Math.min(spec.height, Math.max(440, vh - 110));
   const x = Math.max(150, Math.round((vw - width) / 2 + 24));
   const y = Math.max(24, Math.round((vh - 48 - height) / 2 - 12));
   return {
-    id: "win-welcome",
-    appId: "welcome",
-    title: "SATYA.OS — Welcome",
+    id: `win-${initialApp}`,
+    appId: initialApp,
+    title: `SATYA.OS — ${app.label}`,
     x,
     y,
     width,
@@ -55,12 +56,14 @@ function computeInitialWindow(): WindowState {
 export function WindowManagerProvider({
   children,
   onEnterRecruiterMode,
+  initialApp = "welcome",
 }: {
   children: React.ReactNode;
   onEnterRecruiterMode: () => void;
+  initialApp?: AppId;
 }) {
-  const [windows, setWindows] = useState<WindowState[]>(() => [computeInitialWindow()]);
-  const [activeWindowId, setActiveWindowId] = useState<string | null>("win-welcome");
+  const [windows, setWindows] = useState<WindowState[]>(() => [computeInitialWindow(initialApp)]);
+  const [activeWindowId, setActiveWindowId] = useState<string | null>(`win-${initialApp}`);
   const [selectedShortcut, setSelectedShortcut] = useState<AppId | null>(null);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const zCounter = useRef(11);
