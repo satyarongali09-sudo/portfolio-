@@ -15,6 +15,7 @@ import {
   GraduationCap,
   FileText,
 } from "lucide-react";
+import { ABOUT_CONTENT } from "@/data/about";
 import { PROFILE } from "@/data/profile";
 import { PROJECTS, getProjectBySlug, type ProjectTier } from "@/data/projects";
 import { SKILL_CATEGORIES } from "@/data/skills";
@@ -209,55 +210,102 @@ export function MobilePortfolio({
         )}
 
         {tab === "about" && (
-          <div className="space-y-6">
-            <h2 className="font-display text-2xl font-bold">About Satya</h2>
-            <div className="space-y-3 text-sm leading-relaxed text-ink/90">
-              {PROFILE.intro.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-
-            <div className="p-4 bg-cream border-2 border-ink flex items-start gap-3">
-              <GraduationCap className="w-5 h-5 text-cobalt shrink-0 mt-0.5" />
-              <div>
-                <div className="font-display font-bold text-sm">{PROFILE.education.degree}</div>
-                <div className="text-xs font-mono text-muted">
-                  {PROFILE.education.year} · Class of {PROFILE.education.expectedGraduation}
+          <div className="space-y-5">
+            {/* Identity + Single Main Photograph */}
+            <div className="p-4 bg-white border border-[#aca899] rounded-[6px] space-y-4">
+              <div className="flex items-start gap-3.5">
+                <img
+                  src={PROFILE.photos.mainPortrait}
+                  alt={PROFILE.photos.mainPortraitAlt}
+                  className="w-20 aspect-[3/4] object-cover object-top rounded-[4px] border border-[#aca899] shrink-0"
+                />
+                <div className="min-w-0">
+                  <h2 className="font-display text-2xl font-bold text-ink">
+                    {ABOUT_CONTENT.identity.name}
+                  </h2>
+                  <p className="font-mono text-[11px] font-semibold text-cobalt leading-snug mt-0.5">
+                    {ABOUT_CONTENT.identity.roleLine}
+                  </p>
+                  <div className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-mono text-muted">
+                    <GraduationCap className="w-3.5 h-3.5 text-cobalt" />
+                    <span>{ABOUT_CONTENT.identity.university}</span>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Swipeable scrapbook gallery */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <h3 className="font-display font-bold text-lg">Scrapbook Gallery</h3>
-                <span className="font-mono text-[10px] text-muted">Swipe →</span>
-              </div>
-              <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 -mx-4 px-4">
-                {PROFILE.gallery.map((photo) => (
-                  <figure
-                    key={photo.id}
-                    className="snap-center shrink-0 w-[82vw] max-w-[300px] polaroid-card p-2"
-                  >
-                    <div
-                      className={`overflow-hidden bg-cream ${
-                        photo.aspect === "landscape" ? "aspect-[16/10]" : "aspect-[3/4]"
-                      }`}
-                    >
-                      <img
-                        src={photo.src}
-                        alt={photo.alt}
-                        loading="lazy"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <figcaption className="mt-2 text-xs font-medium px-0.5">
-                      {photo.caption}
-                    </figcaption>
-                  </figure>
+              <div className="space-y-2.5 text-sm leading-relaxed text-ink/90">
+                {ABOUT_CONTENT.identity.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
                 ))}
               </div>
             </div>
+
+            {/* My Story */}
+            <section className="p-4 bg-cream border border-ink/25 rounded-[6px] space-y-2.5">
+              <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-cobalt">
+                My Story · {ABOUT_CONTENT.story.heading}
+              </h3>
+              <div className="space-y-2 text-xs sm:text-sm leading-relaxed text-ink/90">
+                {ABOUT_CONTENT.story.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+            </section>
+
+            {/* How I Build */}
+            <section className="p-4 bg-white border border-ink/25 rounded-[6px] space-y-2.5">
+              <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-cobalt">
+                How I Build · {ABOUT_CONTENT.howIBuild.heading}
+              </h3>
+              <ol className="space-y-1.5 text-xs text-ink/90">
+                {ABOUT_CONTENT.howIBuild.steps.map((step, i) => (
+                  <li key={step} className="flex items-start gap-2">
+                    <span className="font-mono text-[10px] font-bold text-cobalt mt-0.5">
+                      0{i + 1}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="pt-1 text-xs font-medium text-cobalt">
+                {ABOUT_CONTENT.howIBuild.closing[1]}
+              </p>
+            </section>
+
+            {/* What Interests Me */}
+            <section className="p-4 bg-cream border border-ink/25 rounded-[6px] space-y-2.5">
+              <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-cobalt">
+                What Interests Me
+              </h3>
+              <div className="space-y-2">
+                {ABOUT_CONTENT.interests.items.map((item) => (
+                  <div key={item.id} className="p-2.5 bg-paper border border-ink/15 rounded-[4px]">
+                    <div className="font-display font-bold text-xs">{item.title}</div>
+                    <p className="text-[11px] text-ink/80 mt-0.5">{item.description}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Where I'm Heading & Personality */}
+            <section className="p-4 bg-white border border-ink/25 rounded-[6px] space-y-2.5">
+              <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-cobalt">
+                Where I&apos;m Heading · {ABOUT_CONTENT.direction.heading}
+              </h3>
+              <div className="space-y-2 text-xs leading-relaxed text-ink/90">
+                {ABOUT_CONTENT.direction.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+              <div className="pt-2 border-t border-ink/15 space-y-1">
+                <p className="font-display font-bold text-xs text-ink">
+                  {ABOUT_CONTENT.personality.tagline}
+                </p>
+                <p className="text-xs text-ink/80">
+                  {ABOUT_CONTENT.personality.paragraphs[2]}
+                </p>
+              </div>
+            </section>
           </div>
         )}
 
