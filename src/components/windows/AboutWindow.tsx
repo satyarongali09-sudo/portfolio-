@@ -54,15 +54,15 @@ export function AboutWindow() {
   return (
     <div className="min-h-full bg-[#f5f3ea] text-[#171717] flex flex-col">
       {/* XP Folder Address Bar */}
-      <div className="bg-[#ece9d8] border-b border-[#aca899] px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-[13px] font-sans">
+      <div className="bg-[#ece9d8] border-b border-[#aca899] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2 text-[14px] font-sans">
           <FolderOpen className="w-4 h-4 text-[#d19a22] shrink-0" aria-hidden="true" />
           <span className="text-[#5c594e]">Address:</span>
-          <span className="bg-white border border-[#7f9db9] px-2.5 py-0.5 font-mono text-[12px] text-[#171717]">
+          <span className="bg-white border border-[#7f9db9] px-2.5 py-0.5 font-mono text-[13px] text-[#171717]">
             C:\Users\Satya\About Me\{activeMeta.folderName}
           </span>
         </div>
-        <span className="font-mono text-[12px] text-[#5c594e]">
+        <span className="font-mono text-[13px] text-[#5c594e]">
           {ABOUT_CONTENT.identity.university}
         </span>
       </div>
@@ -85,7 +85,7 @@ export function AboutWindow() {
                 key={folder.id}
                 type="button"
                 onClick={() => setActiveFolder(folder.id)}
-                className={`shrink-0 md:w-full flex items-center gap-2 px-2.5 py-2 rounded-[4px] text-left text-[13px] font-sans font-semibold transition-colors duration-100 cursor-pointer ${
+                className={`shrink-0 md:w-full flex items-center gap-2 px-3 py-2.5 rounded-[4px] text-left text-[14px] font-sans font-semibold transition-colors duration-100 cursor-pointer ${
                   isActive
                     ? "bg-[#316ac5] text-white shadow-xs"
                     : "text-[#171717] hover:bg-white/75"
@@ -167,7 +167,7 @@ export function AboutWindow() {
                     </p>
                   </div>
 
-                  <div className="space-y-2.5 text-[14.5px] leading-[1.65] text-[#2b2a27]">
+                  <div className="space-y-3 text-[15.5px] leading-[1.65] text-[#2b2a27]">
                     {ABOUT_CONTENT.identity.paragraphs.map((p) => (
                       <p key={p}>{p}</p>
                     ))}
@@ -285,7 +285,7 @@ export function AboutWindow() {
                 </h2>
               </div>
 
-              <div className="space-y-3.5 text-[14.5px] leading-[1.7] text-[#2b2a27] max-w-[62ch]">
+              <div className="space-y-3.5 text-[15.5px] leading-[1.7] text-[#2b2a27] max-w-[62ch]">
                 {ABOUT_CONTENT.story.paragraphs.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
@@ -374,7 +374,7 @@ export function AboutWindow() {
                 </h2>
               </div>
 
-              <div className="space-y-3.5 text-[14.5px] leading-[1.7] text-[#2b2a27] max-w-[62ch]">
+              <div className="space-y-3.5 text-[15.5px] leading-[1.7] text-[#2b2a27] max-w-[62ch]">
                 {ABOUT_CONTENT.direction.paragraphs.map((p) => (
                   <p key={p}>{p}</p>
                 ))}

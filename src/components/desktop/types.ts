@@ -64,7 +64,7 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     accent: "cobalt",
     icon: Home,
     iconSrc: "/images/icons/welcome.png",
-    defaultSize: { width: 820, height: 550, minWidth: 520, minHeight: 400 },
+    defaultSize: { width: 960, height: 640, minWidth: 560, minHeight: 420 },
   },
   about: {
     appId: "about",
@@ -73,7 +73,7 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     accent: "coral",
     icon: User,
     iconSrc: "/images/icons/about.png",
-    defaultSize: { width: 820, height: 560, minWidth: 520, minHeight: 400 },
+    defaultSize: { width: 960, height: 650, minWidth: 560, minHeight: 420 },
   },
   projects: {
     appId: "projects",
@@ -82,7 +82,7 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     accent: "cobalt",
     icon: FolderOpen,
     iconSrc: "/images/icons/projects.png",
-    defaultSize: { width: 880, height: 580, minWidth: 560, minHeight: 420 },
+    defaultSize: { width: 1020, height: 670, minWidth: 580, minHeight: 440 },
   },
   "case-study": {
     appId: "case-study",
@@ -91,7 +91,7 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     accent: "cobalt",
     icon: Layers,
     iconSrc: "/images/icons/case-study.png",
-    defaultSize: { width: 920, height: 610, minWidth: 580, minHeight: 440 },
+    defaultSize: { width: 1040, height: 680, minWidth: 600, minHeight: 440 },
   },
   computer: {
     appId: "computer",
@@ -100,7 +100,7 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     accent: "botanical",
     icon: Monitor,
     iconSrc: "/images/icons/computer.png",
-    defaultSize: { width: 720, height: 490, minWidth: 460, minHeight: 340 },
+    defaultSize: { width: 860, height: 590, minWidth: 500, minHeight: 380 },
   },
   skills: {
     appId: "skills",
@@ -109,7 +109,7 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     accent: "botanical",
     icon: Wrench,
     iconSrc: "/images/icons/skills.png",
-    defaultSize: { width: 800, height: 540, minWidth: 520, minHeight: 400 },
+    defaultSize: { width: 920, height: 630, minWidth: 540, minHeight: 420 },
   },
   experiments: {
     appId: "experiments",
@@ -118,7 +118,7 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     accent: "coral",
     icon: Sparkles,
     iconSrc: "/images/icons/experiments.png",
-    defaultSize: { width: 840, height: 560, minWidth: 520, minHeight: 400 },
+    defaultSize: { width: 960, height: 640, minWidth: 540, minHeight: 420 },
   },
   "build-log": {
     appId: "build-log",
@@ -127,7 +127,7 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     accent: "ink",
     icon: BookOpen,
     iconSrc: "/images/icons/build-log.png",
-    defaultSize: { width: 780, height: 520, minWidth: 500, minHeight: 380 },
+    defaultSize: { width: 900, height: 610, minWidth: 520, minHeight: 400 },
   },
   resume: {
     appId: "resume",
@@ -136,7 +136,7 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     accent: "cobalt",
     icon: FileText,
     iconSrc: "/images/icons/resume.png",
-    defaultSize: { width: 760, height: 540, minWidth: 480, minHeight: 380 },
+    defaultSize: { width: 880, height: 630, minWidth: 500, minHeight: 400 },
   },
   contact: {
     appId: "contact",
@@ -145,7 +145,7 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     accent: "coral",
     icon: Mail,
     iconSrc: "/images/icons/contact.png",
-    defaultSize: { width: 660, height: 470, minWidth: 440, minHeight: 340 },
+    defaultSize: { width: 840, height: 620, minWidth: 480, minHeight: 380 },
   },
   "recycle-bin": {
     appId: "recycle-bin",
@@ -154,7 +154,7 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     accent: "ink",
     icon: Trash2,
     iconSrc: "/images/icons/recycle-bin.png",
-    defaultSize: { width: 580, height: 420, minWidth: 420, minHeight: 320 },
+    defaultSize: { width: 680, height: 490, minWidth: 440, minHeight: 340 },
   },
   terminal: {
     appId: "terminal",
@@ -163,7 +163,7 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     accent: "botanical",
     icon: Terminal,
     iconSrc: "/images/icons/terminal.png",
-    defaultSize: { width: 700, height: 450, minWidth: 460, minHeight: 320 },
+    defaultSize: { width: 820, height: 540, minWidth: 480, minHeight: 340 },
   },
   minesweeper: {
     appId: "minesweeper",
@@ -172,7 +172,7 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     accent: "ink",
     icon: Bomb,
     iconSrc: "/images/icons/minesweeper.png",
-    defaultSize: { width: 320, height: 410, minWidth: 300, minHeight: 385 },
+    defaultSize: { width: 380, height: 470, minWidth: 340, minHeight: 430 },
   },
 };
 

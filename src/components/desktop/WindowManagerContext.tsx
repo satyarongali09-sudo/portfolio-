@@ -37,10 +37,10 @@ function computeInitialWindow(initialApp: AppId = "welcome"): WindowState {
   const ch = container?.clientHeight || (typeof window !== "undefined" ? window.innerHeight : 800);
   const app = APP_REGISTRY[initialApp];
   const spec = app.defaultSize;
-  const width = Math.min(spec.width, Math.max(480, cw - 240));
-  const height = Math.min(spec.height, Math.max(380, ch - 84));
-  const x = Math.max(190, Math.min(cw - width - 18, Math.round((cw - width) / 2 + 36)));
-  const y = Math.max(16, Math.min(ch - height - 48, Math.round((ch - 36 - height) / 2)));
+  const width = Math.min(spec.width, Math.max(520, cw - 240));
+  const height = Math.min(spec.height, Math.max(420, ch - 72));
+  const x = Math.max(220, Math.min(cw - width - 20, Math.round((cw - width) / 2 + 64)));
+  const y = Math.max(16, Math.min(ch - height - 48, Math.round((ch - 38 - height) / 2)));
   return {
     id: `win-${initialApp}`,
     appId: initialApp,
@@ -106,19 +106,23 @@ export function WindowManagerProvider({
           );
         }
 
-        const vw = typeof window !== "undefined" ? window.innerWidth : 1440;
-        const vh = typeof window !== "undefined" ? window.innerHeight : 900;
-        const width = Math.min(spec.defaultSize.width, Math.max(460, vw - 160));
-        const height = Math.min(spec.defaultSize.height, Math.max(380, vh - 96));
-        const offset = (cascadeIndex.current % 6) * 28;
+        const container =
+          typeof document !== "undefined"
+            ? document.querySelector<HTMLElement>(".crt-screen-inner")
+            : null;
+        const vw = container?.clientWidth || (typeof window !== "undefined" ? window.innerWidth : 1440);
+        const vh = container?.clientHeight || (typeof window !== "undefined" ? window.innerHeight : 900);
+        const width = Math.min(spec.defaultSize.width, Math.max(520, vw - 240));
+        const height = Math.min(spec.defaultSize.height, Math.max(420, vh - 72));
+        const offset = (cascadeIndex.current % 6) * 26;
         cascadeIndex.current += 1;
         const x = Math.min(
-          Math.max(128, Math.round((vw - width) / 2 - 40 + offset)),
-          Math.max(16, vw - width - 24)
+          Math.max(220, Math.round((vw - width) / 2 + 24 + offset)),
+          Math.max(20, vw - width - 20)
         );
         const y = Math.min(
-          Math.max(20, Math.round((vh - 48 - height) / 2 - 36 + offset)),
-          Math.max(16, vh - 48 - height - 16)
+          Math.max(16, Math.round((vh - 38 - height) / 2 - 12 + offset)),
+          Math.max(16, vh - 38 - height - 14)
         );
 
         const defaultTitle =

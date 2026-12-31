@@ -98,7 +98,7 @@ export function DesktopWindow({
         left: 0,
         top: 0,
         width: "100%",
-        height: "calc(100% - 36px)",
+        height: "calc(100% - 38px)",
         zIndex: win.zIndex,
       }
     : {
@@ -128,7 +128,7 @@ export function DesktopWindow({
     >
       {/* Authentic Glossy Luna Title Bar */}
       <div
-        className={`flex items-center justify-between gap-2 px-2 h-[30px] shrink-0 cursor-grab active:cursor-grabbing ${
+        className={`flex items-center justify-between gap-2 px-2.5 h-[34px] shrink-0 cursor-grab active:cursor-grabbing ${
           isActive ? "xp-titlebar" : "xp-titlebar-inactive"
         } ${win.maximized ? "!rounded-none" : ""}`}
         onPointerDown={onTitlePointerDown}
@@ -136,13 +136,13 @@ export function DesktopWindow({
         onPointerUp={onTitlePointerUp}
         onDoubleClick={() => toggleMaximizeWindow(win.id)}
       >
-        <div className="flex items-center gap-1.5 min-w-0">
+        <div className="flex items-center gap-2 min-w-0">
           <img
             src={iconSrc}
             alt=""
-            className="w-4 h-4 object-contain [image-rendering:pixelated] shrink-0"
+            className="w-[18px] h-[18px] object-contain [image-rendering:pixelated] shrink-0"
           />
-          <span className="font-sans font-bold text-[12px] tracking-[0.01em] truncate">
+          <span className="font-sans font-bold text-[13.5px] tracking-[0.01em] truncate">
             {win.title}
           </span>
         </div>

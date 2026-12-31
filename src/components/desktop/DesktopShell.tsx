@@ -148,7 +148,7 @@ function DesktopSurface() {
       {/* Classic XP desktop shortcuts grid with authentic sliced pixel icons */}
       <nav
         aria-label="Desktop shortcuts"
-        className="relative z-[2] pt-5 pl-3 pb-12 grid grid-flow-col grid-rows-6 gap-y-2.5 gap-x-2 w-fit"
+        className="relative z-[2] pt-5 pl-4 pb-14 grid grid-flow-col grid-rows-6 gap-y-3 gap-x-3 w-fit"
       >
         {DESKTOP_SHORTCUTS.map((appId) => {
           const spec = APP_REGISTRY[appId];
@@ -171,7 +171,7 @@ function DesktopSurface() {
                   openApp(appId);
                 }
               }}
-              className={`w-[86px] flex flex-col items-center gap-1 p-1.5 rounded-[3px] text-center cursor-pointer transition-colors ${
+              className={`w-[100px] flex flex-col items-center gap-1.5 p-2 rounded-[4px] text-center cursor-pointer transition-colors ${
                 isSelected
                   ? "bg-[#316ac5]/55 outline-1 outline-dotted outline-white/90"
                   : "hover:bg-white/15"
@@ -181,10 +181,10 @@ function DesktopSurface() {
                 src={spec.iconSrc}
                 alt={spec.label}
                 draggable={false}
-                className="w-11 h-11 object-contain [image-rendering:pixelated] drop-shadow-[0_2px_3px_rgba(0,0,0,0.6)]"
+                className="w-12 h-12 object-contain [image-rendering:pixelated] drop-shadow-[0_2px_3px_rgba(0,0,0,0.6)]"
               />
               <span
-                className={`text-[11px] font-sans leading-tight px-1 py-0.5 rounded-[2px] text-white ${
+                className={`text-[13px] font-medium font-sans leading-tight px-1.5 py-0.5 rounded-[2px] text-white ${
                   isSelected
                     ? "bg-[#316ac5]"
                     : "drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]"

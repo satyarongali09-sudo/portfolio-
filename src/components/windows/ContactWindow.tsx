@@ -176,7 +176,7 @@ export function ContactWindow() {
           </p>
         </div>
 
-        <div className="space-y-2 text-[13.5px] sm:text-sm leading-[1.65] text-[#2b2a27] max-w-[62ch]">
+        <div className="space-y-2 text-[14.5px] sm:text-[15px] leading-[1.65] text-[#2b2a27] max-w-[62ch]">
           <p>Hey, you&apos;ve made it this far!</p>
           <p>
             Whether you have an interesting opportunity, a project idea, a
@@ -251,15 +251,15 @@ export function ContactWindow() {
                       <Icon className="w-4 h-4" aria-hidden="true" />
                     </div>
                     <div>
-                      <h4 className="font-display font-bold text-[15px] text-[#171717] leading-tight">
+                      <h4 className="font-display font-bold text-[16px] text-[#171717] leading-tight">
                         {channel.title}
                       </h4>
-                      <p className="text-xs font-semibold text-[#4a473d]">
+                      <p className="text-[13px] font-semibold text-[#4a473d]">
                         {channel.subtitle}
                       </p>
                     </div>
                   </div>
-                  <p className="text-[13px] leading-relaxed text-[#2b2a27]">
+                  <p className="text-[14px] leading-relaxed text-[#2b2a27]">
                     {channel.description}
                   </p>
                 </div>
@@ -267,7 +267,7 @@ export function ContactWindow() {
                 <button
                   type="button"
                   onClick={() => setActiveDialog(channel.id)}
-                  className="xp-btn w-full py-2 px-3 font-mono text-[11.5px] font-bold text-[#171717] cursor-pointer text-center"
+                  className="xp-btn w-full py-2.5 px-3 font-mono text-[12.5px] font-bold text-[#171717] cursor-pointer text-center"
                 >
                   [ {channel.cta} ]
                 </button>
@@ -278,7 +278,7 @@ export function ContactWindow() {
       </section>
 
       {/* Final Note */}
-      <footer className="xp-welcome-inset p-4 sm:p-5 space-y-1.5 text-[13.5px] text-[#2b2a27]">
+      <footer className="xp-welcome-inset p-4 sm:p-5 space-y-1.5 text-[14.5px] text-[#2b2a27]">
         <p>Don&apos;t overthink the first message. A simple hello is more than enough.</p>
         <p className="font-semibold text-[#171717]">
           Looking forward to hearing from you!{" "}
