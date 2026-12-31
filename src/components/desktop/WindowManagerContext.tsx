@@ -3,6 +3,12 @@
 import React, { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
 import { APP_REGISTRY, type AppId, type WindowState } from "./types";
 import { getProjectBySlug } from "@/data/projects";
+import {
+  INITIAL_RECYCLE_BIN_ITEMS,
+  loadRecycleBinItems,
+  saveRecycleBinItems,
+  type RecycleBinItem,
+} from "@/data/recycleBin";
 import { playOsSound } from "@/lib/sound";
 
 interface WindowManagerContextValue {
@@ -24,6 +30,13 @@ interface WindowManagerContextValue {
   minimizeAll: () => void;
   arrangeCascade: () => void;
   onEnterRecruiterMode: () => void;
+  recycleBinItems: RecycleBinItem[];
+  recycleBinPropsOpen: boolean;
+  setRecycleBinPropsOpen: (open: boolean) => void;
+  restoreRecycleBinItems: (ids: string[]) => RecycleBinItem[];
+  deleteRecycleBinItems: (ids: string[]) => void;
+  emptyRecycleBin: () => void;
+  resetRecycleBinDemo: () => void;
 }
 
 const WindowManagerContext = createContext<WindowManagerContextValue | null>(null);
@@ -70,8 +83,43 @@ export function WindowManagerProvider({
   const [activeWindowId, setActiveWindowId] = useState<string | null>(`win-${initialApp}`);
   const [selectedShortcut, setSelectedShortcut] = useState<AppId | null>(null);
   const [soundEnabled, setSoundEnabled] = useState(false);
+  const [recycleBinItems, setRecycleBinItems] = useState<RecycleBinItem[]>(() =>
+    loadRecycleBinItems()
+  );
+  const [recycleBinPropsOpen, setRecycleBinPropsOpen] = useState(false);
   const zCounter = useRef(11);
   const cascadeIndex = useRef(1);
+
+  const restoreRecycleBinItems = useCallback(
+    (ids: string[]) => {
+      const idSet = new Set(ids);
+      const restored = recycleBinItems.filter((item) => idSet.has(item.id));
+      const remaining = recycleBinItems.filter((item) => !idSet.has(item.id));
+      setRecycleBinItems(remaining);
+      saveRecycleBinItems(remaining);
+      return restored;
+    },
+    [recycleBinItems]
+  );
+
+  const deleteRecycleBinItems = useCallback((ids: string[]) => {
+    const idSet = new Set(ids);
+    setRecycleBinItems((prev) => {
+      const next = prev.filter((item) => !idSet.has(item.id));
+      saveRecycleBinItems(next);
+      return next;
+    });
+  }, []);
+
+  const emptyRecycleBin = useCallback(() => {
+    setRecycleBinItems([]);
+    saveRecycleBinItems([]);
+  }, []);
+
+  const resetRecycleBinDemo = useCallback(() => {
+    setRecycleBinItems(INITIAL_RECYCLE_BIN_ITEMS);
+    saveRecycleBinItems(INITIAL_RECYCLE_BIN_ITEMS);
+  }, []);
 
   const nextZ = useCallback(() => {
     zCounter.current += 1;
@@ -298,6 +346,13 @@ export function WindowManagerProvider({
       minimizeAll,
       arrangeCascade,
       onEnterRecruiterMode,
+      recycleBinItems,
+      recycleBinPropsOpen,
+      setRecycleBinPropsOpen,
+      restoreRecycleBinItems,
+      deleteRecycleBinItems,
+      emptyRecycleBin,
+      resetRecycleBinDemo,
     }),
     [
       windows,
@@ -316,6 +371,12 @@ export function WindowManagerProvider({
       minimizeAll,
       arrangeCascade,
       onEnterRecruiterMode,
+      recycleBinItems,
+      recycleBinPropsOpen,
+      restoreRecycleBinItems,
+      deleteRecycleBinItems,
+      emptyRecycleBin,
+      resetRecycleBinDemo,
     ]
   );
 

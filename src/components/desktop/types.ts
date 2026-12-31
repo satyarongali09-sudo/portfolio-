@@ -154,7 +154,7 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     accent: "ink",
     icon: Trash2,
     iconSrc: "/images/icons/recycle-bin.png",
-    defaultSize: { width: 680, height: 490, minWidth: 440, minHeight: 340 },
+    defaultSize: { width: 880, height: 600, minWidth: 520, minHeight: 400 },
   },
   terminal: {
     appId: "terminal",
