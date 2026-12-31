@@ -170,6 +170,54 @@ export function SkillsWindow() {
             </span>
           </div>
 
+          {activeCategory.id === "ai-cv" && (
+            <section className="xp-welcome-inset p-4 sm:p-5 space-y-3">
+              <div>
+                <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0054e3]">
+                  AGENTIC AI &amp; INTELLIGENT SYSTEMS
+                </p>
+                <h3 className="mt-0.5 font-display font-bold text-[17px] text-[#171717]">
+                  Beyond prompting. Exploring how AI agents think, collaborate, and execute.
+                </h3>
+              </div>
+
+              <div className="space-y-2 text-[13.5px] leading-relaxed text-[#2b2a27]">
+                <p>
+                  One of the areas I&apos;m particularly interested in is Agentic AI —
+                  building systems where AI models can reason through tasks, use tools,
+                  maintain context, and coordinate multiple steps to accomplish a goal.
+                </p>
+                <p>
+                  I&apos;ve been experimenting with agent frameworks, model integrations,
+                  workflow orchestration, and sandboxed execution environments (including
+                  Docker for isolated execution).
+                </p>
+              </div>
+
+              <div className="p-3 bg-[#eef4ff] border border-[#b7ccf5] rounded-[4px] flex flex-wrap items-center justify-between gap-3">
+                <div className="text-[13px] text-[#193d94] space-y-0.5">
+                  <div className="font-mono text-[11px] font-bold uppercase">
+                    Where I&apos;ve applied them · My Interest
+                  </div>
+                  <p>
+                    <strong>AI Engineering Orchestrator</strong> — Exploring multi-agent
+                    coding workflows, task coordination, and controlled execution so agents
+                    can plan, use tools, execute tasks, and verify results.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => openProjectCaseStudy("unified-ai-orchestrator")}
+                  className="xp-btn-primary inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[12px] font-bold cursor-pointer shrink-0"
+                >
+                  <FolderOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>AI Engineering Orchestrator</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </section>
+          )}
+
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
             {activeCategory.skills.map((skill) => {
               const Icon = SKILL_ICON[skill.iconKey];

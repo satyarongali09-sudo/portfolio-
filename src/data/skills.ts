@@ -399,16 +399,16 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       {
         name: "LangGraph",
         iconKey: "brain",
-        oneLiner: "Stateful graph orchestration for multi-step AI agent workflows.",
+        oneLiner: "Stateful, multi-step agent workflows.",
         usedFor:
           "Coordinating cyclic agent nodes, tool calls, and explicit state transitions.",
         howApplied:
-          "Explored in a local prototype unifying multiple agent patterns with deterministic state routing.",
+          "Explored in AI Engineering Orchestrator for multi-agent coding workflows, task coordination, and controlled execution.",
         projects: [
           {
             slug: "unified-ai-orchestrator",
-            label: "AI Orchestrator",
-            context: "Local prototype for stateful multi-agent graph execution.",
+            label: "AI Engineering Orchestrator",
+            context: "Exploring multi-agent coding workflows, task coordination, and controlled execution.",
             status: "LOCAL PROTOTYPE",
           },
         ],
@@ -416,15 +416,15 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       {
         name: "Pydantic AI",
         iconKey: "brain",
-        oneLiner: "Type-safe agent framework with schema-validated structured outputs.",
+        oneLiner: "Structured AI agent development.",
         usedFor:
           "Enforcing strict output schemas and validation retries on model responses.",
         howApplied:
-          "Integrated in the AI Orchestrator prototype to validate structured task outputs.",
+          "Integrated in AI Engineering Orchestrator to validate structured task outputs.",
         projects: [
           {
             slug: "unified-ai-orchestrator",
-            label: "AI Orchestrator",
+            label: "AI Engineering Orchestrator",
             context: "Schema-enforced agent responses in local orchestration prototype.",
             status: "LOCAL PROTOTYPE",
           },
@@ -433,33 +433,73 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       {
         name: "LlamaIndex",
         iconKey: "brain",
-        oneLiner: "Data indexing and retrieval framework for context-aware workflows.",
+        oneLiner: "Working with data and AI-powered retrieval.",
         usedFor:
           "Connecting structured and unstructured document sources to agent queries.",
         howApplied:
-          "Tested retrieval pipelines inside the local AI Orchestrator prototype.",
+          "Tested retrieval pipelines inside AI Engineering Orchestrator.",
         projects: [
           {
             slug: "unified-ai-orchestrator",
-            label: "AI Orchestrator",
-            context: "Document retrieval module in local orchestration prototype.",
+            label: "AI Engineering Orchestrator",
+            context: "Data and AI-powered retrieval module in local orchestration prototype.",
             status: "LOCAL PROTOTYPE",
           },
         ],
       },
       {
-        name: "Smolagents",
+        name: "Hugging Face Smolagents",
         iconKey: "brain",
-        oneLiner: "Lightweight code-first agent runner for sandboxed tool execution.",
+        oneLiner: "Experimenting with tool-using agents.",
         usedFor:
-          "Testing minimal code-executing agent loops in a controlled local sandbox.",
+          "Testing minimal code-executing and tool-using agent loops in a controlled local sandbox.",
         howApplied:
-          "Evaluated alongside LangGraph in the local AI Orchestrator prototype.",
+          "Evaluated alongside LangGraph in AI Engineering Orchestrator.",
         projects: [
           {
             slug: "unified-ai-orchestrator",
-            label: "AI Orchestrator",
-            context: "Code-action agent experiment in local prototype.",
+            label: "AI Engineering Orchestrator",
+            context: "Tool-using agent experiments in local prototype.",
+            status: "LOCAL PROTOTYPE",
+          },
+        ],
+      },
+      {
+        name: "Google Gemini API",
+        iconKey: "brain",
+        oneLiner: "Model integration for agent reasoning and multimodal tasks.",
+        usedFor:
+          "Integrating LLM reasoning and structured tool-calling into agentic prototypes.",
+        howApplied:
+          "Used for model integration in AI Engineering Orchestrator and Friday Assistant.",
+        projects: [
+          {
+            slug: "unified-ai-orchestrator",
+            label: "AI Engineering Orchestrator",
+            context: "Model integration for multi-step agent reasoning.",
+            status: "LOCAL PROTOTYPE",
+          },
+          {
+            slug: "friday",
+            label: "Friday Assistant",
+            context: "Local desktop assistant prototype.",
+            status: "LOCAL PROTOTYPE",
+          },
+        ],
+      },
+      {
+        name: "Model Context Protocol (MCP)",
+        iconKey: "server",
+        oneLiner: "Connecting AI systems with external tools.",
+        usedFor:
+          "Standardizing how AI agents discover and invoke external tools and data sources.",
+        howApplied:
+          "Explored in AI Engineering Orchestrator for connecting agent workflows with external tools.",
+        projects: [
+          {
+            slug: "unified-ai-orchestrator",
+            label: "AI Engineering Orchestrator",
+            context: "Tool-connection protocol experiments for controlled execution.",
             status: "LOCAL PROTOTYPE",
           },
         ],
