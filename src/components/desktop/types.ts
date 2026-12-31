@@ -28,7 +28,8 @@ export type AppId =
   | "contact"
   | "recycle-bin"
   | "terminal"
-  | "minesweeper";
+  | "minesweeper"
+  | "browser";
 
 export interface WindowState {
   id: string;
@@ -174,6 +175,15 @@ export const APP_REGISTRY: Record<AppId, DesktopShortcut> = {
     iconSrc: "/images/icons/minesweeper.png",
     defaultSize: { width: 380, height: 470, minWidth: 340, minHeight: 430 },
   },
+  browser: {
+    appId: "browser",
+    label: "Satya Chrome",
+    description: "Vintage Google search & personal web browser",
+    accent: "cobalt",
+    icon: Monitor,
+    iconSrc: "/images/icons/browser.svg",
+    defaultSize: { width: 980, height: 650, minWidth: 560, minHeight: 420 },
+  },
 };
 
 export const DESKTOP_SHORTCUTS: AppId[] = [
@@ -188,4 +198,5 @@ export const DESKTOP_SHORTCUTS: AppId[] = [
   "recycle-bin",
   "terminal",
   "minesweeper",
+  "browser",
 ];

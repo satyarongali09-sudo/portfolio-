@@ -23,6 +23,7 @@ import { ContactWindow } from "../windows/ContactWindow";
 import { RecycleBinWindow } from "../windows/RecycleBinWindow";
 import { TerminalWindow } from "../windows/TerminalWindow";
 import { MinesweeperWindow } from "../windows/MinesweeperWindow";
+import { BrowserWindow } from "../windows/BrowserWindow";
 import { ProjectCaseStudyView } from "../shared/ProjectCaseStudyView";
 
 function renderWindowBody(win: WindowState, openProjects: () => void) {
@@ -64,6 +65,8 @@ function renderWindowBody(win: WindowState, openProjects: () => void) {
       return <TerminalWindow />;
     case "minesweeper":
       return <MinesweeperWindow />;
+    case "browser":
+      return <BrowserWindow />;
     default:
       return null;
   }
