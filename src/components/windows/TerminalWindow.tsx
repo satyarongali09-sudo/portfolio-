@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { PROFILE } from "@/data/profile";
-import { PROJECTS } from "@/data/projects";
+import { getProjectBySlug, PROJECTS } from "@/data/projects";
+import { getProjectsInFolder, PROJECT_FOLDERS, type ProjectFolderId } from "@/data/projectFolders";
 import { SKILL_CATEGORIES } from "@/data/skills";
 import { useWindowManager } from "../desktop/WindowManagerContext";
 
@@ -26,7 +27,8 @@ const VALID_COMMANDS = [
 ] as const;
 
 export function TerminalWindow() {
-  const { openApp, onEnterRecruiterMode } = useWindowManager();
+  const { openApp, openProjectCaseStudy, onEnterRecruiterMode } = useWindowManager();
+  const [cwd, setCwd] = useState<ProjectFolderId | null>(null);
   const [input, setInput] = useState("");
   const [lines, setLines] = useState<Line[]>([
     {
@@ -55,7 +57,8 @@ export function TerminalWindow() {
   };
 
   const runCommand = (raw: string) => {
-    const cmd = raw.trim().toLowerCase();
+    const trimmed = raw.trim();
+    const cmd = trimmed.toLowerCase();
     if (!cmd) return;
 
     if (cmd === "clear") {
@@ -63,21 +66,103 @@ export function TerminalWindow() {
       return;
     }
 
-    append([{ kind: "cmd", text: `satya@os:~$ ${raw.trim()}` }]);
+    append([{ kind: "cmd", text: `satya@os:~$ ${trimmed}` }]);
+
+    if (cmd === "ls" || cmd === "dir") {
+      if (cwd === null || cwd === "root") {
+        append([
+          { kind: "accent", text: "C:\\Users\\Satya\\Projects folders:" },
+          ...PROJECT_FOLDERS.map((f) => ({
+            kind: "out" as const,
+            text: `  [DIR] ${f.id.padEnd(10)} — ${f.name} (${f.slugs.length})`,
+          })),
+          { kind: "out", text: "Tip: use 'cd featured' or 'open <slug>'." },
+        ]);
+      } else {
+        const list = getProjectsInFolder(cwd);
+        append([
+          { kind: "accent", text: `Projects in '${cwd}':` },
+          ...list.map((p) => ({
+            kind: "out" as const,
+            text: `  ${p.slug.padEnd(24)} [${p.statuses[0]}] ${p.shortTitle}`,
+          })),
+        ]);
+      }
+      return;
+    }
+
+    if (cmd.startsWith("cd ")) {
+      const target = cmd.slice(3).trim();
+      if (target === ".." || target === "root" || target === "~") {
+        setCwd(null);
+        append([{ kind: "out", text: "Returned to C:\\Users\\Satya" }]);
+      } else if (target === "projects") {
+        setCwd("root");
+        append([{ kind: "out", text: "Directory: C:\\Users\\Satya\\Projects" }]);
+      } else {
+        const match = PROJECT_FOLDERS.find(
+          (f) => f.id === target || f.name.toLowerCase().includes(target)
+        );
+        if (match) {
+          setCwd(match.id);
+          append([
+            {
+              kind: "out",
+              text: `Directory: C:\\Users\\Satya\\Projects\\${match.name}`,
+            },
+          ]);
+        } else {
+          append([
+            {
+              kind: "err",
+              text: `Folder not found: '${target}'. Try: ${PROJECT_FOLDERS.map((f) => f.id).join(", ")}`,
+            },
+          ]);
+        }
+      }
+      return;
+    }
+
+    if (cmd.startsWith("open ") || cmd.startsWith("cat ")) {
+      const slug = cmd.replace(/^(open|cat)\s+/, "").trim();
+      const proj = getProjectBySlug(slug);
+      if (!proj) {
+        append([
+          {
+            kind: "err",
+            text: `Project '${slug}' not found. Run 'projects' to list slugs.`,
+          },
+        ]);
+      } else if (cmd.startsWith("cat ")) {
+        append([
+          { kind: "accent", text: `${proj.title} [${proj.statuses.join(", ")}]` },
+          { kind: "out", text: proj.summary },
+          { kind: "out", text: `Tech: ${proj.technologies.join(", ")}` },
+        ]);
+      } else {
+        append([{ kind: "out", text: `→ Opening ${proj.shortTitle} details...` }]);
+        openProjectCaseStudy(proj.slug);
+      }
+      return;
+    }
 
     switch (cmd) {
       case "help":
         append([
           { kind: "accent", text: "Available commands:" },
-          { kind: "out", text: "  about     — Show intro & open About Me window" },
-          { kind: "out", text: "  projects  — List all 11 projects & open My Projects" },
-          { kind: "out", text: "  skills    — Display 5 skill categories & open Skills" },
-          { kind: "out", text: "  github    — Display primary & secondary GitHub URLs" },
-          { kind: "out", text: "  resume    — Open Resume viewer" },
-          { kind: "out", text: "  contact   — Display email & open Contact window" },
-          { kind: "out", text: "  date      — Show current local date & time" },
-          { kind: "out", text: "  recruiter — Switch to Recruiter Mode" },
-          { kind: "out", text: "  clear     — Clear terminal screen" },
+          { kind: "out", text: "  about       — Show intro & open About Me window" },
+          { kind: "out", text: "  projects    — List all 11 projects & open Projects" },
+          { kind: "out", text: "  ls / dir    — List project directories or items" },
+          { kind: "out", text: "  cd <folder> — Navigate folders (featured, ai, web, creative)" },
+          { kind: "out", text: "  open <slug> — Open a project's details window" },
+          { kind: "out", text: "  cat <slug>  — Print project summary & tech stack" },
+          { kind: "out", text: "  skills      — Display skill categories & open Skills" },
+          { kind: "out", text: "  github      — Display primary & secondary GitHub URLs" },
+          { kind: "out", text: "  resume      — Open Resume viewer" },
+          { kind: "out", text: "  contact     — Display email & open Contact window" },
+          { kind: "out", text: "  date        — Show current local date & time" },
+          { kind: "out", text: "  recruiter   — Switch to Recruiter Mode" },
+          { kind: "out", text: "  clear       — Clear terminal screen" },
         ]);
         break;
       case "about":
