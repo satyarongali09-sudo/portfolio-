@@ -336,9 +336,9 @@ export function MobilePortfolio({
           <div className="space-y-5">
             <h2 className="font-display text-2xl font-bold">Resume, Log &amp; Contact</h2>
 
-            <div className="p-4 bg-cream border-2 border-ink space-y-2">
+            <div className="p-4 bg-cream border-2 border-ink space-y-3">
               <div className="flex items-center gap-2 font-display font-bold">
-                <Mail className="w-4 h-4 text-coral" /> Contact
+                <Mail className="w-4 h-4 text-coral" /> Contact &amp; Socials
               </div>
               <a
                 href={`mailto:${PROFILE.contact.email}`}
@@ -346,22 +346,44 @@ export function MobilePortfolio({
               >
                 {PROFILE.contact.email}
               </a>
-              <div className="flex flex-wrap gap-3 pt-1 text-xs font-mono">
+              <div className="flex flex-wrap gap-2 pt-1 text-xs font-mono">
+                <a
+                  href="https://wa.me/917093915878?text=Hey%20Satya!%20I%20found%20your%20portfolio%20and%20wanted%20to%20connect."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-2.5 py-1 bg-[#ecfdf3] border border-[#86efac] text-[#15803d] font-semibold rounded-[3px]"
+                >
+                  WhatsApp
+                </a>
+                <a
+                  href="tel:+917093915878"
+                  className="px-2.5 py-1 bg-[#eef4ff] border border-[#b7ccf5] text-[#0054e3] font-semibold rounded-[3px]"
+                >
+                  Call (+91 7093915878)
+                </a>
                 <a
                   href={PROFILE.contact.githubPrimary}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline"
+                  className="px-2.5 py-1 bg-paper border border-ink/30 rounded-[3px]"
                 >
-                  GitHub (Primary)
+                  GitHub
                 </a>
                 <a
-                  href={PROFILE.contact.githubSecondary}
+                  href="https://www.instagram.com/urstrulysatya07"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline"
+                  className="px-2.5 py-1 bg-[#fdf2f8] border border-[#f9a8d4] text-[#be185d] font-semibold rounded-[3px]"
                 >
-                  GitHub (Secondary)
+                  Instagram
+                </a>
+                <a
+                  href="https://letterboxd.com/satyyyyyy/qr/?optionalTracking=off"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-2.5 py-1 bg-[#f0fdf4] border border-[#4ade80] text-[#166534] font-semibold rounded-[3px]"
+                >
+                  Letterboxd
                 </a>
               </div>
             </div>
