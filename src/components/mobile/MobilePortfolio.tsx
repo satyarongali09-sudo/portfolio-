@@ -311,20 +311,41 @@ export function MobilePortfolio({
 
         {tab === "skills" && (
           <div className="space-y-4">
-            <h2 className="font-display text-2xl font-bold">Skills Toolbox</h2>
+            <div>
+              <h2 className="font-display text-2xl font-bold">Skills Explorer</h2>
+              <p className="text-xs text-muted mt-0.5">
+                Technologies grounded in real shipped &amp; prototype builds.
+              </p>
+            </div>
             {SKILL_CATEGORIES.map((cat) => (
-              <div key={cat.id} className="p-4 bg-cream border-2 border-ink space-y-2.5">
-                <h3 className="font-mono text-xs font-bold tracking-widest text-cobalt uppercase">
-                  {cat.title}
-                </h3>
-                <div className="flex flex-wrap gap-1.5">
+              <div key={cat.id} className="p-4 bg-cream border-2 border-ink space-y-3">
+                <div>
+                  <h3 className="font-mono text-xs font-bold tracking-widest text-cobalt uppercase">
+                    {cat.title}
+                  </h3>
+                  <p className="text-[11px] text-muted mt-0.5">{cat.subtitle}</p>
+                </div>
+                <div className="space-y-2">
                   {cat.skills.map((s) => (
-                    <span
+                    <div
                       key={s.name}
-                      className="px-2.5 py-1 bg-paper border border-ink/30 text-xs font-medium"
+                      className="p-2.5 bg-paper border border-ink/25 rounded-[4px] space-y-1.5"
                     >
-                      {s.name}
-                    </span>
+                      <div className="font-display font-bold text-sm">{s.name}</div>
+                      <p className="text-xs text-ink/80">{s.oneLiner}</p>
+                      <div className="flex flex-wrap gap-1.5 pt-0.5">
+                        {s.projects.map((p) => (
+                          <button
+                            key={p.slug}
+                            type="button"
+                            onClick={() => setActiveSlug(p.slug)}
+                            className="px-2 py-0.5 bg-cream border border-ink/25 font-mono text-[10px] font-semibold text-cobalt cursor-pointer"
+                          >
+                            {p.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>
