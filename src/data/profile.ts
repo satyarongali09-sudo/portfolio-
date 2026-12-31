@@ -55,8 +55,8 @@ export const PROFILE = {
     // Editable LinkedIn configuration field.
     // Replace with your public profile URL (e.g. "https://www.linkedin.com/in/your-handle")
     // and set linkedinConfigured to true. Do not use a LinkedIn settings URL.
-    linkedinUrl: "",
-    linkedinConfigured: false,
+    linkedinUrl: "https://www.linkedin.com/in/sai-satya-teja-rongali-03448238b",
+    linkedinConfigured: true,
     linkedinPlaceholderLabel: "LinkedIn profile URL (editable in src/data/profile.ts)",
   },
   resume: {

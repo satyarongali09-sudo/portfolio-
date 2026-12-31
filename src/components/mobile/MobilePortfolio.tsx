@@ -362,6 +362,14 @@ export function MobilePortfolio({
                   Call (+91 7093915878)
                 </a>
                 <a
+                  href={PROFILE.contact.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-2.5 py-1 bg-[#eff6ff] border border-[#93c5fd] text-[#0a66c2] font-semibold rounded-[3px]"
+                >
+                  LinkedIn
+                </a>
+                <a
                   href={PROFILE.contact.githubPrimary}
                   target="_blank"
                   rel="noopener noreferrer"
