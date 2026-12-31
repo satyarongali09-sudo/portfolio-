@@ -1,1292 +1,982 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUp,
-  ChevronDown,
-  ChevronUp,
+  Brain,
+  Clock,
+  Compass,
+  Cpu,
   ExternalLink,
-  Folder,
-  FolderOpen,
+  Eye,
+  Filter,
+  FlaskConical,
   Github,
-  HardDrive,
-  Image as ImageIcon,
-  Info,
-  LayoutGrid,
-  List,
-  Monitor,
+  Layers,
+  Lock,
   Network,
   Search,
-  TableProperties,
-  X,
+  Shuffle,
+  Smartphone,
+  Sparkles,
 } from "lucide-react";
-import { PROJECTS, type Project } from "@/data/projects";
+import { PROJECTS, type Project, type ProjectStatus } from "@/data/projects";
 import {
-  getExplorerMeta,
-  getFolderForProject,
-  getProjectsInFolder,
-  PROJECT_FOLDERS,
-  type ProjectFolderId,
-} from "@/data/projectFolders";
+  buildVerifiedTechMap,
+  getLabProjects,
+  getProjectCategories,
+  LAB_CATEGORIES,
+  type LabCategoryId,
+} from "@/data/innovationLab";
 import { StatusBadge } from "../shared/StatusBadge";
 import { useWindowManager } from "../desktop/WindowManagerContext";
 
-type ViewMode = "details" | "icons" | "list" | "thumbnails";
-type SortField = "name" | "type" | "dateModified" | "sizeBytes" | "status";
-type SortDir = "asc" | "desc";
-type MenuKey = "file" | "edit" | "view" | "favorites" | "tools" | "help";
+type LabMode = "exhibition" | "tech-map" | "timeline" | "discover";
+
+const CATEGORY_ICON: Record<LabCategoryId, typeof Layers> = {
+  fullstack: Layers,
+  "agentic-ai": Brain,
+  "mobile-desktop": Smartphone,
+  creative: Sparkles,
+  vision: Eye,
+  experiments: FlaskConical,
+};
+
+const ACCENT_STYLES: Record<
+  string,
+  { border: string; badge: string; text: string; bg: string }
+> = {
+  cobalt: {
+    border: "border-t-[#0054e3]",
+    badge: "bg-[#eef4ff] text-[#0054e3] border-[#b7ccf5]",
+    text: "text-[#0054e3]",
+    bg: "bg-[#f4f8ff]",
+  },
+  indigo: {
+    border: "border-t-[#4338ca]",
+    badge: "bg-[#eef2ff] text-[#3730a3] border-[#a5b4fc]",
+    text: "text-[#3730a3]",
+    bg: "bg-[#f5f7ff]",
+  },
+  botanical: {
+    border: "border-t-[#174d3c]",
+    badge: "bg-[#ecfdf5] text-[#174d3c] border-[#a7f3d0]",
+    text: "text-[#174d3c]",
+    bg: "bg-[#f3fbf7]",
+  },
+  coral: {
+    border: "border-t-[#c74137]",
+    badge: "bg-[#fff1f2] text-[#be123c] border-[#fecdd3]",
+    text: "text-[#c74137]",
+    bg: "bg-[#fff7f7]",
+  },
+  amber: {
+    border: "border-t-[#b45309]",
+    badge: "bg-[#fffbeb] text-[#b45309] border-[#fde68a]",
+    text: "text-[#b45309]",
+    bg: "bg-[#fffdf5]",
+  },
+  ink: {
+    border: "border-t-[#374151]",
+    badge: "bg-[#f3f4f6] text-[#1f2937] border-[#d1d5db]",
+    text: "text-[#1f2937]",
+    bg: "bg-[#f9fafb]",
+  },
+};
+
+const MAJOR_SLUGS = ["tapmenu", "schoolride", "dayslip", "truelabel"];
 
 export function ProjectsWindow() {
-  const { openApp, openProjectCaseStudy, minimizeAll, closeWindow } =
-    useWindowManager();
+  const { openProjectCaseStudy } = useWindowManager();
   const prefersReducedMotion = useReducedMotion();
 
-  // Section 11: Make Featured Projects the first folder visitors encounter
-  const [history, setHistory] = useState<ProjectFolderId[]>(["featured"]);
-  const [historyIndex, setHistoryIndex] = useState(0);
-  const currentFolder = history[historyIndex];
-
-  const [viewMode, setViewMode] = useState<ViewMode>("details");
-  const [sortField, setSortField] = useState<SortField>("name");
-  const [sortDir, setSortDir] = useState<SortDir>("asc");
-  const [showSidebar, setShowSidebar] = useState(true);
-  const [showSearch, setShowSearch] = useState(false);
+  const [labMode, setLabMode] = useState<LabMode>("exhibition");
+  const [activeCategoryId, setActiveCategoryId] = useState<LabCategoryId | null>(null);
+  const [selectedTech, setSelectedTech] = useState<string>("Next.js");
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
-  const [lastAnchorSlug, setLastAnchorSlug] = useState<string | null>(null);
-  const [openMenu, setOpenMenu] = useState<MenuKey | null>(null);
-  const [ctxMenu, setCtxMenu] = useState<{
-    x: number;
-    y: number;
-    project: Project;
-  } | null>(null);
-  const [propsProject, setPropsProject] = useState<Project | null>(null);
-  const [helpOpen, setHelpOpen] = useState(false);
+  const [statusFilter, setStatusFilter] = useState<"ALL" | ProjectStatus>("ALL");
+  const [tierFilter, setTierFilter] = useState<"all" | "major" | "experiments">("all");
+  const [categoryFilter, setCategoryFilter] = useState<"all" | LabCategoryId>("all");
 
-  const navigateTo = (folderId: ProjectFolderId) => {
-    if (folderId === currentFolder) return;
-    const nextHistory = [...history.slice(0, historyIndex + 1), folderId];
-    setHistory(nextHistory);
-    setHistoryIndex(nextHistory.length - 1);
-    setSelectedSlugs([]);
-    setLastAnchorSlug(null);
-  };
+  const categoriesRef = useRef<HTMLDivElement>(null);
 
-  const canGoBack = historyIndex > 0;
-  const canGoForward = historyIndex < history.length - 1;
-  const canGoUp = currentFolder !== "root";
-
-  const currentFolderSpec = PROJECT_FOLDERS.find((f) => f.id === currentFolder);
-  const addressPath =
-    currentFolder === "root"
-      ? "C:\\Users\\Satya\\Projects"
-      : `C:\\Users\\Satya\\Projects\\${currentFolderSpec?.name ?? ""}`;
-
-  const visibleProjects = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    const base = q
-      ? PROJECTS.filter((p) => {
-          const folderName = getFolderForProject(p.slug).name.toLowerCase();
-          return (
-            p.title.toLowerCase().includes(q) ||
-            p.shortTitle.toLowerCase().includes(q) ||
-            p.summary.toLowerCase().includes(q) ||
-            p.tagline.toLowerCase().includes(q) ||
-            folderName.includes(q) ||
-            p.technologies.some((t) => t.toLowerCase().includes(q)) ||
-            p.features.some((f) => f.toLowerCase().includes(q))
-          );
-        })
-      : currentFolder === "root"
-        ? []
-        : getProjectsInFolder(currentFolder);
-
-    if (currentFolder === "featured" && !q && sortField === "name" && sortDir === "asc") {
-      // Preserve explicit priority order: TapMenu, SchoolRide, DaySlip, TrueLabel
-      return base;
-    }
-
-    return [...base].sort((a, b) => {
-      const metaA = getExplorerMeta(a.slug);
-      const metaB = getExplorerMeta(b.slug);
-      let cmp = 0;
-      switch (sortField) {
-        case "type":
-          cmp = metaA.typeLabel.localeCompare(metaB.typeLabel);
-          break;
-        case "dateModified":
-          cmp = metaA.dateModified.localeCompare(metaB.dateModified);
-          break;
-        case "sizeBytes":
-          cmp = metaA.sizeBytes - metaB.sizeBytes;
-          break;
-        case "status":
-          cmp = (a.statuses[0] ?? "").localeCompare(b.statuses[0] ?? "");
-          break;
-        case "name":
-        default:
-          cmp = a.shortTitle.localeCompare(b.shortTitle);
-          break;
-      }
-      return sortDir === "asc" ? cmp : -cmp;
-    });
-  }, [currentFolder, searchQuery, sortDir, sortField]);
-
-  const selectedProjects = useMemo(
-    () => PROJECTS.filter((p) => selectedSlugs.includes(p.slug)),
-    [selectedSlugs]
+  const techMap = useMemo(() => buildVerifiedTechMap(), []);
+  const majorProjects = useMemo(
+    () =>
+      MAJOR_SLUGS.map((s) => PROJECTS.find((p) => p.slug === s)).filter(
+        (p): p is Project => Boolean(p)
+      ),
+    []
   );
 
-  const primarySelected =
-    selectedProjects.length === 1 ? selectedProjects[0] : null;
+  const activeCategory = useMemo(
+    () => LAB_CATEGORIES.find((c) => c.id === activeCategoryId) ?? null,
+    [activeCategoryId]
+  );
 
-  const toggleSort = (field: SortField) => {
-    if (sortField === field) {
-      setSortDir((prev) => (prev === "asc" ? "desc" : "asc"));
-    } else {
-      setSortField(field);
-      setSortDir("asc");
+  const activeCategoryProjects = useMemo(
+    () => (activeCategory ? getLabProjects(activeCategory.slugs) : []),
+    [activeCategory]
+  );
+
+  const activeCategoryTechs = useMemo(() => {
+    const set = new Set<string>();
+    for (const p of activeCategoryProjects) {
+      for (const t of p.technologies) set.add(t);
     }
-  };
+    return Array.from(set);
+  }, [activeCategoryProjects]);
 
-  const handleSelectProject = (
-    project: Project,
-    e: React.MouseEvent | React.KeyboardEvent
-  ) => {
-    e.stopPropagation();
-    setCtxMenu(null);
-    setOpenMenu(null);
+  const selectedTechNode = useMemo(
+    () => techMap.find((n) => n.tech === selectedTech) ?? techMap[0],
+    [selectedTech, techMap]
+  );
 
-    if (e.shiftKey && lastAnchorSlug) {
-      const idxA = visibleProjects.findIndex((p) => p.slug === lastAnchorSlug);
-      const idxB = visibleProjects.findIndex((p) => p.slug === project.slug);
-      if (idxA !== -1 && idxB !== -1) {
-        const [start, end] = idxA < idxB ? [idxA, idxB] : [idxB, idxA];
-        setSelectedSlugs(visibleProjects.slice(start, end + 1).map((p) => p.slug));
-        return;
+  const filteredProjects = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return PROJECTS.filter((p) => {
+      if (tierFilter === "major" && p.tier !== "flagship") return false;
+      if (tierFilter === "experiments" && p.tier === "flagship") return false;
+      if (statusFilter !== "ALL" && !p.statuses.includes(statusFilter)) return false;
+      if (categoryFilter !== "all") {
+        const cat = LAB_CATEGORIES.find((c) => c.id === categoryFilter);
+        if (!cat?.slugs.includes(p.slug)) return false;
       }
-    }
-
-    if (e.ctrlKey || e.metaKey) {
-      setSelectedSlugs((prev) =>
-        prev.includes(project.slug)
-          ? prev.filter((s) => s !== project.slug)
-          : [...prev, project.slug]
+      if (!q) return true;
+      const cats = getProjectCategories(p.slug)
+        .map((c) => c.title.toLowerCase())
+        .join(" ");
+      return (
+        p.title.toLowerCase().includes(q) ||
+        p.shortTitle.toLowerCase().includes(q) ||
+        p.summary.toLowerCase().includes(q) ||
+        p.tagline.toLowerCase().includes(q) ||
+        cats.includes(q) ||
+        p.technologies.some((t) => t.toLowerCase().includes(q)) ||
+        p.features.some((f) => f.toLowerCase().includes(q))
       );
-      setLastAnchorSlug(project.slug);
-      return;
-    }
+    });
+  }, [categoryFilter, searchQuery, statusFilter, tierFilter]);
 
-    setSelectedSlugs([project.slug]);
-    setLastAnchorSlug(project.slug);
+  const handleSurpriseMe = () => {
+    const random = PROJECTS[Math.floor(Math.random() * PROJECTS.length)];
+    if (random) openProjectCaseStudy(random.slug);
   };
 
-  useEffect(() => {
-    const closeMenus = () => {
-      setOpenMenu(null);
-      setCtxMenu(null);
-    };
-    window.addEventListener("click", closeMenus);
-    return () => window.removeEventListener("click", closeMenus);
-  }, []);
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).tagName === "INPUT") return;
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "a") {
-      e.preventDefault();
-      setSelectedSlugs(visibleProjects.map((p) => p.slug));
-      return;
-    }
-    if (e.key === "Escape") {
-      if (propsProject) {
-        setPropsProject(null);
-      } else if (helpOpen) {
-        setHelpOpen(false);
-      } else {
-        setSelectedSlugs([]);
-        setOpenMenu(null);
-        setCtxMenu(null);
-      }
-      return;
-    }
-    if (e.key === "Enter" && primarySelected) {
-      e.preventDefault();
-      openProjectCaseStudy(primarySelected.slug);
-    }
-  };
-
-  const viewModeLabels: { id: ViewMode; label: string }[] = [
-    { id: "details", label: "Details" },
-    { id: "icons", label: "Icons" },
-    { id: "list", label: "List" },
-    { id: "thumbnails", label: "Thumbnails" },
-  ];
-
-  const cycleViewMode = () => {
-    const idx = viewModeLabels.findIndex((v) => v.id === viewMode);
-    setViewMode(viewModeLabels[(idx + 1) % viewModeLabels.length].id);
-  };
-
-  return (
-    <div
-      tabIndex={0}
-      onKeyDown={handleKeyDown}
-      onClick={() => {
-        setOpenMenu(null);
-        setCtxMenu(null);
-      }}
-      className="relative min-h-full bg-[#ece9d8] text-[#171717] flex flex-col font-sans select-none focus:outline-none"
-    >
-      {/* MENU BAR */}
-      <div
-        role="menubar"
-        aria-label="Projects Explorer menu bar"
-        className="relative z-30 flex items-center gap-1 px-2 py-1 bg-[#ece9d8] border-b border-[#aca899] text-[13px]"
+  const renderExhibitActions = (project: Project) => (
+    <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#e2dfd2]">
+      <button
+        type="button"
+        onClick={() => openProjectCaseStudy(project.slug)}
+        className="xp-btn-primary inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[12px] font-bold cursor-pointer"
       >
-        {(
-          [
-            { key: "file", label: "File" },
-            { key: "edit", label: "Edit" },
-            { key: "view", label: "View" },
-            { key: "favorites", label: "Favorites" },
-            { key: "tools", label: "Tools" },
-            { key: "help", label: "Help" },
-          ] as { key: MenuKey; label: string }[]
-        ).map((m) => (
-          <div key={m.key} className="relative">
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setOpenMenu((prev) => (prev === m.key ? null : m.key));
-              }}
-              className={`px-2.5 py-0.5 rounded-[2px] cursor-pointer ${
-                openMenu === m.key
-                  ? "bg-[#316ac5] text-white"
-                  : "hover:bg-[#316ac5] hover:text-white"
-              }`}
-            >
-              {m.label}
-            </button>
+        <span>Inspect Exhibit</span>
+        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+      </button>
 
-            {openMenu === m.key && (
-              <div
-                role="menu"
-                onClick={(e) => e.stopPropagation()}
-                className="absolute left-0 top-full mt-0.5 w-56 bg-[#ece9d8] border border-[#aca899] shadow-[2px_3px_8px_rgba(0,0,0,0.3)] py-1 text-[12.5px] z-50"
-              >
-                {m.key === "file" && (
-                  <>
-                    <button
-                      type="button"
-                      disabled={!primarySelected}
-                      onClick={() => {
-                        if (primarySelected) {
-                          openProjectCaseStudy(primarySelected.slug);
-                        }
-                        setOpenMenu(null);
-                      }}
-                      className="w-full px-3 py-1.5 text-left hover:bg-[#316ac5] hover:text-white disabled:opacity-45 cursor-pointer"
-                    >
-                      Open Project Details
-                    </button>
-                    <button
-                      type="button"
-                      disabled={!primarySelected}
-                      onClick={() => {
-                        if (primarySelected) {
-                          setPropsProject(primarySelected);
-                        }
-                        setOpenMenu(null);
-                      }}
-                      className="w-full px-3 py-1.5 text-left hover:bg-[#316ac5] hover:text-white disabled:opacity-45 cursor-pointer"
-                    >
-                      Properties
-                    </button>
-                    <div className="my-1 h-px bg-[#aca899] mx-1" />
-                    <button
-                      type="button"
-                      onClick={() => {
-                        closeWindow("win-projects");
-                        setOpenMenu(null);
-                      }}
-                      className="w-full px-3 py-1.5 text-left hover:bg-[#316ac5] hover:text-white cursor-pointer"
-                    >
-                      Close
-                    </button>
-                  </>
-                )}
-
-                {m.key === "edit" && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedSlugs(visibleProjects.map((p) => p.slug));
-                        setOpenMenu(null);
-                      }}
-                      className="w-full px-3 py-1.5 text-left hover:bg-[#316ac5] hover:text-white cursor-pointer"
-                    >
-                      Select All (Ctrl+A)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedSlugs([]);
-                        setOpenMenu(null);
-                      }}
-                      className="w-full px-3 py-1.5 text-left hover:bg-[#316ac5] hover:text-white cursor-pointer"
-                    >
-                      Clear Selection (Esc)
-                    </button>
-                  </>
-                )}
-
-                {m.key === "view" && (
-                  <>
-                    {viewModeLabels.map((v) => (
-                      <button
-                        key={v.id}
-                        type="button"
-                        onClick={() => {
-                          setViewMode(v.id);
-                          setOpenMenu(null);
-                        }}
-                        className="w-full px-3 py-1.5 text-left hover:bg-[#316ac5] hover:text-white cursor-pointer"
-                      >
-                        {viewMode === v.id ? "✓ " : "   "}
-                        {v.label}
-                      </button>
-                    ))}
-                    <div className="my-1 h-px bg-[#aca899] mx-1" />
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setShowSidebar((v) => !v);
-                        setOpenMenu(null);
-                      }}
-                      className="w-full px-3 py-1.5 text-left hover:bg-[#316ac5] hover:text-white cursor-pointer"
-                    >
-                      {showSidebar ? "✓ " : "   "}Explorer Sidebar
-                    </button>
-                  </>
-                )}
-
-                {m.key === "favorites" && (
-                  <>
-                    {PROJECT_FOLDERS.map((folder) => (
-                      <button
-                        key={folder.id}
-                        type="button"
-                        onClick={() => {
-                          setSearchQuery("");
-                          navigateTo(folder.id);
-                          setOpenMenu(null);
-                        }}
-                        className="w-full px-3 py-1.5 text-left hover:bg-[#316ac5] hover:text-white cursor-pointer"
-                      >
-                        {folder.name}
-                      </button>
-                    ))}
-                  </>
-                )}
-
-                {m.key === "tools" && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        openApp("terminal");
-                        setOpenMenu(null);
-                      }}
-                      className="w-full px-3 py-1.5 text-left hover:bg-[#316ac5] hover:text-white cursor-pointer"
-                    >
-                      Open Terminal (Project CLI)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setShowSearch(true);
-                        setOpenMenu(null);
-                      }}
-                      className="w-full px-3 py-1.5 text-left hover:bg-[#316ac5] hover:text-white cursor-pointer"
-                    >
-                      Search Projects
-                    </button>
-                  </>
-                )}
-
-                {m.key === "help" && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setHelpOpen(true);
-                      setOpenMenu(null);
-                    }}
-                    className="w-full px-3 py-1.5 text-left hover:bg-[#316ac5] hover:text-white cursor-pointer"
-                  >
-                    About Projects Explorer
-                  </button>
-                )}
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-
-      {/* TOOLBAR */}
-      <div className="flex flex-wrap items-center gap-1.5 px-2.5 py-1.5 bg-[#ece9d8] border-b border-[#aca899] text-[12.5px]">
-        <button
-          type="button"
-          disabled={!canGoBack}
-          onClick={() => {
-            if (canGoBack) {
-              setHistoryIndex((i) => i - 1);
-              setSelectedSlugs([]);
-            }
-          }}
-          className="xp-btn inline-flex items-center gap-1 px-2 py-1 disabled:opacity-45 cursor-pointer disabled:cursor-not-allowed"
-        >
-          <ArrowLeft className="w-3.5 h-3.5 text-[#3c8c3c]" aria-hidden="true" />
-          <span>Back</span>
-        </button>
-        <button
-          type="button"
-          disabled={!canGoForward}
-          onClick={() => {
-            if (canGoForward) {
-              setHistoryIndex((i) => i + 1);
-              setSelectedSlugs([]);
-            }
-          }}
-          aria-label="Forward"
-          className="xp-btn inline-flex items-center gap-1 px-2 py-1 disabled:opacity-45 cursor-pointer disabled:cursor-not-allowed"
-        >
-          <ArrowRight className="w-3.5 h-3.5 text-[#3c8c3c]" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          disabled={!canGoUp}
-          onClick={() => {
-            setSearchQuery("");
-            navigateTo("root");
-          }}
-          className="xp-btn inline-flex items-center gap-1 px-2 py-1 disabled:opacity-45 cursor-pointer disabled:cursor-not-allowed"
-        >
-          <ArrowUp className="w-3.5 h-3.5 text-[#0054e3]" aria-hidden="true" />
-          <span>Up</span>
-        </button>
-
-        <div className="w-px h-5 bg-[#aca899] mx-0.5" />
-
-        <button
-          type="button"
-          onClick={() => setShowSearch((v) => !v)}
-          className={`xp-btn inline-flex items-center gap-1.5 px-2.5 py-1 cursor-pointer ${
-            showSearch ? "!bg-[#d6e4f7] !border-[#316ac5]" : ""
-          }`}
-        >
-          <Search className="w-3.5 h-3.5 text-[#0054e3]" aria-hidden="true" />
-          <span>Search</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setShowSidebar((v) => !v)}
-          className={`xp-btn inline-flex items-center gap-1.5 px-2.5 py-1 cursor-pointer ${
-            showSidebar ? "!bg-[#d6e4f7] !border-[#316ac5]" : ""
-          }`}
-        >
-          <FolderOpen className="w-3.5 h-3.5 text-[#d19a22]" aria-hidden="true" />
-          <span>Folders</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={cycleViewMode}
-          className="xp-btn inline-flex items-center gap-1.5 px-2.5 py-1 cursor-pointer"
-        >
-          {viewMode === "details" && (
-            <TableProperties className="w-3.5 h-3.5 text-[#0054e3]" aria-hidden="true" />
-          )}
-          {viewMode === "icons" && (
-            <LayoutGrid className="w-3.5 h-3.5 text-[#0054e3]" aria-hidden="true" />
-          )}
-          {viewMode === "list" && (
-            <List className="w-3.5 h-3.5 text-[#0054e3]" aria-hidden="true" />
-          )}
-          {viewMode === "thumbnails" && (
-            <ImageIcon className="w-3.5 h-3.5 text-[#0054e3]" aria-hidden="true" />
-          )}
-          <span>
-            Views ({viewMode.charAt(0).toUpperCase() + viewMode.slice(1)})
-          </span>
-        </button>
-      </div>
-
-      {/* ADDRESS BAR */}
-      <div className="flex flex-wrap items-center gap-2 px-3 py-1.5 bg-[#ece9d8] border-b border-[#aca899] text-[12.5px]">
-        <span className="text-[#5c594e]">Address</span>
-        <div className="flex-1 min-w-[200px] flex items-center gap-2 bg-white border border-[#7f9db9] px-2.5 py-1 font-mono text-[12.5px]">
-          <FolderOpen className="w-4 h-4 text-[#d19a22] shrink-0" aria-hidden="true" />
-          <span className="truncate">{addressPath}</span>
-        </div>
-        {showSearch && (
-          <input
-            type="search"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search name, tech, features..."
-            aria-label="Search projects"
-            className="w-60 bg-white border border-[#7f9db9] px-2.5 py-1 text-[12.5px] focus:outline-2 focus:outline-[#0054e3]"
-          />
-        )}
-      </div>
-
-      {/* MAIN EXPLORER SPLIT */}
-      <div className="flex-1 grid grid-cols-1 md:grid-cols-[245px_1fr] min-h-0">
-        {/* LEFT SIDEBAR */}
-        {showSidebar && (
-          <aside
-            aria-label="Projects Explorer sidebar"
-            className="p-3 space-y-3 border-b md:border-b-0 md:border-r border-[#93b0e2]"
-            style={{
-              background: "linear-gradient(180deg, #7ba2e7 0%, #6385d6 100%)",
-            }}
-          >
-            {/* PROJECT TASKS */}
-            <section className="rounded-t-[5px] overflow-hidden border border-white/60 bg-[#d6dff7]">
-              <div className="px-3 py-1.5 text-[12px] font-bold text-[#0a246a] bg-gradient-to-r from-white to-[#c6d5f7]">
-                Project Tasks
-              </div>
-              <div className="p-2.5 space-y-1.5 text-[12.5px]">
-                <button
-                  type="button"
-                  disabled={!primarySelected}
-                  onClick={() => {
-                    if (primarySelected) openProjectCaseStudy(primarySelected.slug);
-                  }}
-                  className="w-full flex items-center gap-2 text-left text-[#0a246a] hover:underline disabled:opacity-45 disabled:no-underline cursor-pointer disabled:cursor-not-allowed"
-                >
-                  <Info className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>View project details</span>
-                </button>
-
-                {primarySelected?.liveUrl ? (
-                  <a
-                    href={primarySelected.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full flex items-center gap-2 text-left text-[#0a246a] hover:underline"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>Open project demo</span>
-                  </a>
-                ) : (
-                  <span className="w-full flex items-center gap-2 text-left text-[#0a246a] opacity-45">
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>Open project demo</span>
-                  </span>
-                )}
-
-                {primarySelected?.repoUrl ? (
-                  <a
-                    href={primarySelected.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full flex items-center gap-2 text-left text-[#0a246a] hover:underline"
-                  >
-                    <Github className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>Visit GitHub repository</span>
-                  </a>
-                ) : (
-                  <span className="w-full flex items-center gap-2 text-left text-[#0a246a] opacity-45">
-                    <Github className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>Visit GitHub repository</span>
-                  </span>
-                )}
-              </div>
-            </section>
-
-            {/* DIRECTORY FOLDERS */}
-            <section className="rounded-t-[5px] overflow-hidden border border-white/60 bg-[#d6dff7]">
-              <div className="px-3 py-1.5 text-[12px] font-bold text-[#0a246a] bg-gradient-to-r from-white to-[#c6d5f7]">
-                Project Folders
-              </div>
-              <div className="p-2 space-y-1 text-[12.5px]">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSearchQuery("");
-                    navigateTo("root");
-                  }}
-                  className={`w-full flex items-center gap-2 px-2 py-1 rounded-[3px] text-left cursor-pointer ${
-                    currentFolder === "root" && !searchQuery
-                      ? "bg-[#316ac5] text-white font-semibold"
-                      : "text-[#0a246a] hover:bg-white/60"
-                  }`}
-                >
-                  <Folder className="w-3.5 h-3.5 shrink-0 text-[#d19a22]" aria-hidden="true" />
-                  <span>All Folders (4)</span>
-                </button>
-                {PROJECT_FOLDERS.map((folder) => {
-                  const active = currentFolder === folder.id && !searchQuery;
-                  return (
-                    <button
-                      key={folder.id}
-                      type="button"
-                      onClick={() => {
-                        setSearchQuery("");
-                        navigateTo(folder.id);
-                      }}
-                      className={`w-full flex items-center justify-between gap-1.5 px-2 py-1 rounded-[3px] text-left cursor-pointer ${
-                        active
-                          ? "bg-[#316ac5] text-white font-semibold"
-                          : "text-[#0a246a] hover:bg-white/60"
-                      }`}
-                    >
-                      <span className="flex items-center gap-1.5 min-w-0">
-                        <FolderOpen
-                          className="w-3.5 h-3.5 shrink-0 text-[#d19a22]"
-                          aria-hidden="true"
-                        />
-                        <span className="truncate">{folder.name}</span>
-                      </span>
-                      <span className="font-mono text-[11px] opacity-80">
-                        {folder.slugs.length}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
-
-            {/* OTHER PLACES */}
-            <section className="rounded-t-[5px] overflow-hidden border border-white/60 bg-[#d6dff7]">
-              <div className="px-3 py-1.5 text-[12px] font-bold text-[#0a246a] bg-gradient-to-r from-white to-[#c6d5f7]">
-                Other Places
-              </div>
-              <div className="p-2.5 space-y-1.5 text-[12.5px] text-[#0a246a]">
-                <button
-                  type="button"
-                  onClick={() => minimizeAll()}
-                  className="w-full flex items-center gap-2 text-left hover:underline cursor-pointer"
-                >
-                  <Monitor className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Desktop</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigateTo("root")}
-                  className="w-full flex items-center gap-2 text-left hover:underline cursor-pointer"
-                >
-                  <Folder className="w-3.5 h-3.5 shrink-0 text-[#d19a22]" aria-hidden="true" />
-                  <span>My Documents</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openApp("computer")}
-                  className="w-full flex items-center gap-2 text-left hover:underline cursor-pointer"
-                >
-                  <HardDrive className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>My Computer</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openApp("contact")}
-                  className="w-full flex items-center gap-2 text-left hover:underline cursor-pointer"
-                >
-                  <Network className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Network Places</span>
-                </button>
-              </div>
-            </section>
-
-            {/* PROJECT INFORMATION */}
-            <section className="rounded-t-[5px] overflow-hidden border border-white/60 bg-[#d6dff7]">
-              <div className="px-3 py-1.5 text-[12px] font-bold text-[#0a246a] bg-gradient-to-r from-white to-[#c6d5f7]">
-                Project Information
-              </div>
-              <div className="p-2.5 text-[12px] text-[#1f2937] space-y-1">
-                <div>
-                  <strong>Total projects:</strong> {PROJECTS.length}
-                </div>
-                <div>
-                  <strong>Major projects:</strong> 4
-                </div>
-                <div>
-                  <strong>Categories:</strong> {PROJECT_FOLDERS.length}
-                </div>
-                <div className="pt-1 border-t border-[#b4c4eb]">
-                  <strong>Selected:</strong>{" "}
-                  {primarySelected
-                    ? primarySelected.shortTitle
-                    : selectedProjects.length > 1
-                      ? `${selectedProjects.length} projects`
-                      : "None"}
-                </div>
-              </div>
-            </section>
-          </aside>
-        )}
-
-        {/* RIGHT CONTENT AREA */}
-        <div
-          onClick={() => setSelectedSlugs([])}
-          className={`bg-white flex-1 overflow-auto min-h-[300px] ${
-            !showSidebar ? "md:col-span-2" : ""
-          }`}
-        >
-          {/* Root Directory View (4 Category Folders) */}
-          {currentFolder === "root" && !searchQuery.trim() ? (
-            <div className="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {PROJECT_FOLDERS.map((folder) => (
-                <button
-                  key={folder.id}
-                  type="button"
-                  onDoubleClick={() => navigateTo(folder.id)}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    navigateTo(folder.id);
-                  }}
-                  className="p-4 bg-[#fbfaf6] hover:bg-[#eef4ff] border border-[#ccc7b5] hover:border-[#316ac5] rounded-[4px] flex items-start gap-3.5 text-left cursor-pointer"
-                >
-                  <FolderOpen
-                    className="w-9 h-9 text-[#d19a22] shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <div className="min-w-0">
-                    <div className="font-display font-bold text-[15px] text-[#171717]">
-                      {folder.name}
-                    </div>
-                    <p className="text-[12.5px] text-[#4a473d] mt-0.5 leading-snug">
-                      {folder.description}
-                    </p>
-                    <span className="inline-block mt-1.5 font-mono text-[11px] font-semibold text-[#0054e3]">
-                      {folder.slugs.length}{" "}
-                      {folder.slugs.length === 1 ? "project" : "projects"} →
-                    </span>
-                  </div>
-                </button>
-              ))}
-            </div>
-          ) : visibleProjects.length === 0 ? (
-            <div className="h-full min-h-[260px] flex flex-col items-center justify-center p-6 text-center space-y-2 text-[#5c594e]">
-              <p className="text-[15px] font-semibold text-[#171717]">
-                No projects match &ldquo;{searchQuery}&rdquo;
-              </p>
-              <p className="text-[13px]">
-                Try searching for a technology (Next.js, MediaPipe, LangGraph), category,
-                or project name.
-              </p>
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                className="xp-btn px-3 py-1.5 text-[12px] font-semibold cursor-pointer"
-              >
-                Clear Search
-              </button>
-            </div>
-          ) : viewMode === "details" ? (
-            <table className="w-full text-left border-collapse text-[13px]">
-              <thead className="sticky top-0 bg-[#ece9d8] border-b border-[#aca899] text-[#171717] z-10">
-                <tr>
-                  {(
-                    [
-                      { field: "name", label: "Name" },
-                      { field: "type", label: "Type" },
-                      { field: "dateModified", label: "Date Modified" },
-                      { field: "sizeBytes", label: "Size" },
-                      { field: "status", label: "Status" },
-                    ] as { field: SortField; label: string }[]
-                  ).map((col) => (
-                    <th
-                      key={col.field}
-                      className="border-r border-[#d4d0c8] last:border-r-0"
-                    >
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          toggleSort(col.field);
-                        }}
-                        className="w-full px-3 py-1.5 flex items-center justify-between gap-1 font-semibold hover:bg-[#e0dcd0] cursor-pointer"
-                      >
-                        <span>{col.label}</span>
-                        {sortField === col.field &&
-                          (sortDir === "asc" ? (
-                            <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
-                          ) : (
-                            <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
-                          ))}
-                      </button>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {visibleProjects.map((project) => {
-                  const meta = getExplorerMeta(project.slug);
-                  const isSelected = selectedSlugs.includes(project.slug);
-                  return (
-                    <tr
-                      key={project.slug}
-                      onClick={(e) => handleSelectProject(project, e)}
-                      onDoubleClick={(e) => {
-                        e.stopPropagation();
-                        openProjectCaseStudy(project.slug);
-                      }}
-                      onContextMenu={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        if (!selectedSlugs.includes(project.slug)) {
-                          setSelectedSlugs([project.slug]);
-                        }
-                        setCtxMenu({ x: e.clientX, y: e.clientY, project });
-                      }}
-                      className={`border-b border-[#f0ede4] cursor-pointer ${
-                        isSelected
-                          ? "bg-[#316ac5] text-white"
-                          : "hover:bg-[#eef4ff]"
-                      }`}
-                    >
-                      <td className="px-3 py-2.5 font-semibold">
-                        <span className="flex items-center gap-2">
-                          <Folder
-                            className={`w-4 h-4 shrink-0 ${
-                              isSelected ? "text-[#ffd479]" : "text-[#d19a22]"
-                            }`}
-                            aria-hidden="true"
-                          />
-                          <span>{project.shortTitle}</span>
-                        </span>
-                      </td>
-                      <td className="px-3 py-2.5 whitespace-nowrap">
-                        {meta.typeLabel}
-                      </td>
-                      <td className="px-3 py-2.5 whitespace-nowrap font-mono text-[12px]">
-                        {meta.dateModified}
-                      </td>
-                      <td className="px-3 py-2.5 whitespace-nowrap font-mono text-[12px]">
-                        {meta.sizeLabel}
-                      </td>
-                      <td className="px-3 py-2.5 whitespace-nowrap">
-                        <span
-                          className={`px-2 py-0.5 rounded-[2px] font-mono text-[11px] font-bold ${
-                            isSelected
-                              ? "bg-white/20 text-white"
-                              : "bg-[#eef4ff] text-[#193d94] border border-[#b7ccf5]"
-                          }`}
-                        >
-                          {project.statuses[0]}
-                        </span>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          ) : viewMode === "icons" ? (
-            <div className="p-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
-              {visibleProjects.map((project) => {
-                const isSelected = selectedSlugs.includes(project.slug);
-                return (
-                  <button
-                    key={project.slug}
-                    type="button"
-                    onClick={(e) => handleSelectProject(project, e)}
-                    onDoubleClick={(e) => {
-                      e.stopPropagation();
-                      openProjectCaseStudy(project.slug);
-                    }}
-                    onContextMenu={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      setSelectedSlugs([project.slug]);
-                      setCtxMenu({ x: e.clientX, y: e.clientY, project });
-                    }}
-                    className={`p-3 rounded-[4px] flex flex-col items-center gap-2 text-center cursor-pointer ${
-                      isSelected
-                        ? "bg-[#316ac5] text-white"
-                        : "hover:bg-[#eef4ff] text-[#171717]"
-                    }`}
-                  >
-                    <FolderOpen
-                      className={`w-10 h-10 ${
-                        isSelected ? "text-[#ffd479]" : "text-[#d19a22]"
-                      }`}
-                      aria-hidden="true"
-                    />
-                    <span className="text-[13px] font-semibold leading-tight">
-                      {project.shortTitle}
-                    </span>
-                    <span
-                      className={`font-mono text-[10.5px] ${
-                        isSelected ? "text-white/85" : "text-[#5c594e]"
-                      }`}
-                    >
-                      {project.statuses[0]}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          ) : viewMode === "list" ? (
-            <div className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-              {visibleProjects.map((project) => {
-                const isSelected = selectedSlugs.includes(project.slug);
-                return (
-                  <button
-                    key={project.slug}
-                    type="button"
-                    onClick={(e) => handleSelectProject(project, e)}
-                    onDoubleClick={(e) => {
-                      e.stopPropagation();
-                      openProjectCaseStudy(project.slug);
-                    }}
-                    onContextMenu={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      setSelectedSlugs([project.slug]);
-                      setCtxMenu({ x: e.clientX, y: e.clientY, project });
-                    }}
-                    className={`px-3 py-2 rounded-[3px] flex items-center justify-between gap-2 text-left text-[13px] cursor-pointer ${
-                      isSelected
-                        ? "bg-[#316ac5] text-white"
-                        : "hover:bg-[#eef4ff] text-[#171717]"
-                    }`}
-                  >
-                    <span className="flex items-center gap-2 min-w-0">
-                      <Folder
-                        className={`w-4 h-4 shrink-0 ${
-                          isSelected ? "text-[#ffd479]" : "text-[#d19a22]"
-                        }`}
-                        aria-hidden="true"
-                      />
-                      <span className="font-semibold truncate">
-                        {project.shortTitle}
-                      </span>
-                    </span>
-                    <span className="font-mono text-[11px] opacity-80 shrink-0">
-                      {project.statuses[0]}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {visibleProjects.map((project) => {
-                const isSelected = selectedSlugs.includes(project.slug);
-                return (
-                  <button
-                    key={project.slug}
-                    type="button"
-                    onClick={(e) => handleSelectProject(project, e)}
-                    onDoubleClick={(e) => {
-                      e.stopPropagation();
-                      openProjectCaseStudy(project.slug);
-                    }}
-                    onContextMenu={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      setSelectedSlugs([project.slug]);
-                      setCtxMenu({ x: e.clientX, y: e.clientY, project });
-                    }}
-                    className={`p-2.5 rounded-[4px] border text-left cursor-pointer space-y-2 ${
-                      isSelected
-                        ? "bg-[#316ac5] text-white border-[#0a246a]"
-                        : "bg-[#fbfaf6] hover:bg-[#eef4ff] border-[#ccc7b5]"
-                    }`}
-                  >
-                    <div className="aspect-[16/9] bg-white border border-[#aca899] overflow-hidden">
-                      <img
-                        src={project.coverImage}
-                        alt={project.shortTitle}
-                        loading="lazy"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-display font-bold text-[14px] truncate">
-                        {project.shortTitle}
-                      </span>
-                      <span className="font-mono text-[10.5px] opacity-85 shrink-0">
-                        {project.statuses[0]}
-                      </span>
-                    </div>
-                    <p
-                      className={`text-[12px] line-clamp-2 ${
-                        isSelected ? "text-white/90" : "text-[#4a473d]"
-                      }`}
-                    >
-                      {project.summary}
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* STATUS BAR */}
-      <footer className="xp-statusbar px-3 py-1.5 flex items-center justify-between gap-2">
-        <span>
-          {currentFolder === "root" && !searchQuery
-            ? `${PROJECT_FOLDERS.length} folders · ${PROJECTS.length} total projects`
-            : `${visibleProjects.length} ${
-                visibleProjects.length === 1 ? "object" : "objects"
-              }${
-                selectedProjects.length > 0
-                  ? ` (${selectedProjects.length} selected)`
-                  : ""
-              }`}
-        </span>
-        <span>Double-click a project to view details · My Computer</span>
-      </footer>
-
-      {/* RIGHT-CLICK PROJECT CONTEXT MENU */}
-      {ctxMenu && (
-        <div
-          role="menu"
-          aria-label="Project context menu"
-          style={{
-            left:
-              typeof window !== "undefined"
-                ? Math.min(ctxMenu.x, window.innerWidth - 200)
-                : ctxMenu.x,
-            top:
-              typeof window !== "undefined"
-                ? Math.min(ctxMenu.y, window.innerHeight - 210)
-                : ctxMenu.y,
-          }}
-          onClick={(e) => e.stopPropagation()}
-          className="fixed z-[9860] w-48 bg-[#ece9d8] border border-[#aca899] shadow-[2px_3px_6px_rgba(0,0,0,0.35),inset_1px_1px_0_#ffffff] py-1 text-[12.5px] text-black"
-        >
-          <button
-            type="button"
-            onClick={() => {
-              openProjectCaseStudy(ctxMenu.project.slug);
-              setCtxMenu(null);
-            }}
-            className="w-full px-3 py-1.5 font-bold hover:bg-[#316ac5] hover:text-white text-left cursor-pointer"
-          >
-            Open
-          </button>
+      <div className="flex items-center gap-3 text-[12px] font-mono">
+        {project.liveUrl && (
           <a
-            href={`/projects/${ctxMenu.project.slug}`}
+            href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => setCtxMenu(null)}
-            className="block w-full px-3 py-1.5 hover:bg-[#316ac5] hover:text-white text-left"
+            className="inline-flex items-center gap-1 text-[#0054e3] hover:underline font-semibold"
           >
-            Open in New Window
+            <span>Live</span>
+            <ExternalLink className="w-3 h-3" aria-hidden="true" />
           </a>
-          <button
-            type="button"
-            onClick={() => {
-              openProjectCaseStudy(ctxMenu.project.slug);
-              setCtxMenu(null);
-            }}
-            className="w-full px-3 py-1.5 hover:bg-[#316ac5] hover:text-white text-left cursor-pointer"
+        )}
+        {project.repoUrl ? (
+          <a
+            href={project.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-[#171717] hover:underline font-semibold"
           >
-            View Details
-          </button>
-          {ctxMenu.project.liveUrl && (
-            <a
-              href={ctxMenu.project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setCtxMenu(null)}
-              className="block w-full px-3 py-1.5 hover:bg-[#316ac5] hover:text-white text-left"
-            >
-              Open Live Demo
-            </a>
-          )}
-          {ctxMenu.project.repoUrl && (
-            <a
-              href={ctxMenu.project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setCtxMenu(null)}
-              className="block w-full px-3 py-1.5 hover:bg-[#316ac5] hover:text-white text-left"
-            >
-              Visit GitHub
-            </a>
-          )}
-          <div className="my-1 h-px bg-[#aca899] mx-1" />
-          <button
-            type="button"
-            onClick={() => {
-              setPropsProject(ctxMenu.project);
-              setCtxMenu(null);
-            }}
-            className="w-full px-3 py-1.5 hover:bg-[#316ac5] hover:text-white text-left cursor-pointer"
-          >
-            Properties
-          </button>
-        </div>
-      )}
+            <Github className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Code</span>
+          </a>
+        ) : project.repoPrivate ? (
+          <span className="inline-flex items-center gap-1 text-[#5c594e]">
+            <Lock className="w-3 h-3" aria-hidden="true" />
+            <span>Private</span>
+          </span>
+        ) : null}
+      </div>
+    </div>
+  );
 
-      {/* PROJECT PROPERTIES DIALOG */}
-      <AnimatePresence>
-        {propsProject && (
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={prefersReducedMotion ? undefined : { opacity: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.12 }}
-            className="fixed inset-0 z-[9870] bg-[#0a1833]/50 flex items-center justify-center p-4"
-            onClick={() => setPropsProject(null)}
-          >
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-label={`${propsProject.shortTitle} Properties`}
-              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.97 }}
-              onClick={(e) => e.stopPropagation()}
-              className="xp-window w-full max-w-[450px] overflow-hidden"
+  return (
+    <div className="min-h-full bg-[#f5f3ea] text-[#171717] flex flex-col">
+      {/* Windows XP Innovation Lab Top Bar */}
+      <header className="bg-[#ece9d8] border-b border-[#aca899] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5 sticky top-0 z-20">
+        <div className="flex flex-wrap items-center gap-2">
+          {activeCategory ? (
+            <button
+              type="button"
+              onClick={() => setActiveCategoryId(null)}
+              className="xp-btn inline-flex items-center gap-1.5 px-3 py-1 font-mono text-[12px] font-bold cursor-pointer"
             >
-              <div className="xp-titlebar flex items-center justify-between px-3 py-2">
-                <span className="text-[13px] font-bold truncate">
-                  {propsProject.shortTitle} Properties
-                </span>
+              <ArrowLeft className="w-3.5 h-3.5 text-[#0054e3]" aria-hidden="true" />
+              <span>BACK TO ALL PROJECTS</span>
+            </button>
+          ) : (
+            <div className="flex items-center gap-2 font-mono text-[12px] font-bold text-[#0a246a]">
+              <Cpu className="w-4 h-4 text-[#0054e3]" aria-hidden="true" />
+              <span>SATYA.OS // DEVELOPER INNOVATION LAB</span>
+            </div>
+          )}
+
+          {/* Mode Tabs */}
+          <nav
+            aria-label="Innovation Lab views"
+            className="flex flex-wrap items-center gap-1 ml-1"
+          >
+            {(
+              [
+                { id: "exhibition", label: "Exhibition", icon: Compass },
+                { id: "tech-map", label: "Tech Map", icon: Network },
+                { id: "timeline", label: "Timeline", icon: Clock },
+                { id: "discover", label: "Search & Filter", icon: Filter },
+              ] as { id: LabMode; label: string; icon: typeof Compass }[]
+            ).map((tab) => {
+              const Icon = tab.icon;
+              const isActive = labMode === tab.id && !activeCategory;
+              return (
                 <button
+                  key={tab.id}
                   type="button"
-                  onClick={() => setPropsProject(null)}
-                  aria-label="Close project properties"
-                  className="w-5 h-5 rounded-[3px] bg-gradient-to-b from-[#f38068] to-[#c7331a] border border-white/60 text-white flex items-center justify-center cursor-pointer"
+                  onClick={() => {
+                    setActiveCategoryId(null);
+                    setLabMode(tab.id);
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] text-[12.5px] font-semibold border cursor-pointer transition-colors ${
+                    isActive
+                      ? "bg-[#316ac5] text-white border-[#0a246a]"
+                      : "bg-white/75 text-[#171717] border-[#aca899] hover:bg-white"
+                  }`}
                 >
-                  <X className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{tab.label}</span>
                 </button>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* Surprise Me Button */}
+        <button
+          type="button"
+          onClick={handleSurpriseMe}
+          className="xp-btn inline-flex items-center gap-1.5 px-3 py-1 font-mono text-[11.5px] font-bold text-[#0a246a] cursor-pointer"
+        >
+          <Shuffle className="w-3.5 h-3.5 text-[#c74137]" aria-hidden="true" />
+          <span>SHOW ME SOMETHING INTERESTING</span>
+        </button>
+      </header>
+
+      {/* Main Content */}
+      <div className="flex-1 p-5 sm:p-7 space-y-7">
+        <AnimatePresence mode="wait">
+          {/* DEDICATED CATEGORY EXPERIENCE */}
+          {activeCategory ? (
+            <motion.div
+              key={`cat-${activeCategory.id}`}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.16 }}
+              className="space-y-6"
+            >
+              {/* Quick Category Switcher Strip */}
+              <div className="flex flex-wrap gap-1.5">
+                {LAB_CATEGORIES.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setActiveCategoryId(cat.id)}
+                    className={`px-2.5 py-1 rounded-[3px] font-mono text-[11.5px] font-semibold border cursor-pointer ${
+                      cat.id === activeCategory.id
+                        ? "bg-[#316ac5] text-white border-[#0a246a]"
+                        : "bg-white text-[#171717] border-[#aca899] hover:bg-[#eef4ff]"
+                    }`}
+                  >
+                    {cat.number} · {cat.title}
+                  </button>
+                ))}
               </div>
-              <div className="p-4 bg-[#ece9d8] space-y-3.5 text-[13px]">
-                <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-[#ccc7b5]">
-                  <div>
-                    <div className="font-display font-bold text-[16px]">
-                      {propsProject.title}
+
+              {/* Category Hero Panel */}
+              {(() => {
+                const style = ACCENT_STYLES[activeCategory.accent];
+                const Icon = CATEGORY_ICON[activeCategory.id];
+                return (
+                  <section
+                    className={`bg-white border border-[#aca899] border-t-[5px] ${style.border} p-5 sm:p-6 space-y-4`}
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div className="flex items-start gap-3">
+                        <div
+                          className={`w-10 h-10 rounded-[5px] border flex items-center justify-center shrink-0 ${style.badge}`}
+                        >
+                          <Icon className="w-5 h-5" aria-hidden="true" />
+                        </div>
+                        <div>
+                          <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#5c594e]">
+                            CATEGORY {activeCategory.number} · {activeCategoryProjects.length}{" "}
+                            EXHIBITS
+                          </div>
+                          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+                            {activeCategory.title}
+                          </h2>
+                          <p className={`font-serif italic text-lg ${style.text}`}>
+                            {activeCategory.subtitle}
+                          </p>
+                        </div>
+                      </div>
                     </div>
-                    <div className="text-[#5c594e]">
-                      {getFolderForProject(propsProject.slug).name}
+
+                    <p className="text-[14.5px] leading-relaxed text-[#222222] max-w-3xl">
+                      {activeCategory.description}
+                    </p>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-2">
+                      <div className="p-3.5 bg-[#f8f6ef] border border-[#d5d0be] rounded-[4px]">
+                        <div className="font-mono text-[11px] font-bold uppercase text-[#0054e3]">
+                          Why I Explore This
+                        </div>
+                        <p className="mt-1 text-[13px] leading-relaxed text-[#2b2a27]">
+                          {activeCategory.whyExplore}
+                        </p>
+                      </div>
+                      <div className="p-3.5 bg-[#f8f6ef] border border-[#d5d0be] rounded-[4px]">
+                        <div className="font-mono text-[11px] font-bold uppercase text-[#174d3c]">
+                          What I Implemented
+                        </div>
+                        <p className="mt-1 text-[13px] leading-relaxed text-[#2b2a27]">
+                          {activeCategory.whatImplemented}
+                        </p>
+                      </div>
+                      <div className="p-3.5 bg-[#f8f6ef] border border-[#d5d0be] rounded-[4px]">
+                        <div className="font-mono text-[11px] font-bold uppercase text-[#c74137]">
+                          Engineering Challenges
+                        </div>
+                        <p className="mt-1 text-[13px] leading-relaxed text-[#2b2a27]">
+                          {activeCategory.challenges}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                      <span className="font-mono text-[11px] font-bold text-[#5c594e] mr-1">
+                        Verified Stack:
+                      </span>
+                      {activeCategoryTechs.map((tech) => (
+                        <button
+                          key={tech}
+                          type="button"
+                          onClick={() => {
+                            setActiveCategoryId(null);
+                            setSelectedTech(tech);
+                            setLabMode("tech-map");
+                          }}
+                          className="px-2 py-0.5 bg-[#ece9d8] hover:bg-[#316ac5] hover:text-white border border-[#aca899] font-mono text-[11.5px] cursor-pointer"
+                        >
+                          {tech}
+                        </button>
+                      ))}
+                    </div>
+                  </section>
+                );
+              })()}
+
+              {/* Category Project Exhibits */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                {activeCategoryProjects.map((project) => (
+                  <article
+                    key={project.slug}
+                    className="bg-white border border-[#aca899] rounded-[5px] overflow-hidden flex flex-col justify-between shadow-xs"
+                  >
+                    <div>
+                      <div className="aspect-[16/9] bg-[#eae6d7] border-b border-[#d5d0be] overflow-hidden relative">
+                        <img
+                          src={project.coverImage}
+                          alt={project.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover"
+                        />
+                        {project.tier === "flagship" && (
+                          <span className="absolute top-2.5 left-2.5 px-2 py-0.5 bg-[#0054e3] text-white font-mono text-[10.5px] font-bold uppercase">
+                            Major Project
+                          </span>
+                        )}
+                      </div>
+                      <div className="p-4 sm:p-5 space-y-2.5">
+                        <div className="flex flex-wrap gap-1">
+                          {project.statuses.map((s) => (
+                            <StatusBadge key={s} status={s} />
+                          ))}
+                        </div>
+                        <div>
+                          <h3 className="font-display font-bold text-xl text-[#171717]">
+                            {project.title}
+                          </h3>
+                          <p className="font-serif italic text-[17px] text-[#0054e3]">
+                            {project.tagline}
+                          </p>
+                        </div>
+                        <p className="text-[13.5px] leading-relaxed text-[#2b2a27]">
+                          {project.summary}
+                        </p>
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {project.technologies.map((t) => (
+                            <span
+                              key={t}
+                              className="px-2 py-0.5 bg-[#f5f3ea] border border-[#d5d0be] font-mono text-[11px]"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="px-4 sm:px-5 pb-4">{renderExhibitActions(project)}</div>
+                  </article>
+                ))}
+              </div>
+            </motion.div>
+          ) : labMode === "exhibition" ? (
+            /* 1. OPENING EXPERIENCE & 6 CATEGORIES */
+            <motion.div
+              key="exhibition-home"
+              initial={prefersReducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+              className="space-y-8"
+            >
+              {/* Exhibition Opening Banner */}
+              <section className="xp-welcome-inset p-5 sm:p-7 space-y-5">
+                <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.9fr] gap-6 items-center">
+                  <div className="space-y-3.5">
+                    <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-[3px] bg-[#eef4ff] border border-[#b7ccf5] font-mono text-[11px] font-bold text-[#0054e3]">
+                      <span>EXHIBITION INTRODUCTION · WELCOME TO MY WORKSPACE</span>
+                    </div>
+                    <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-[1.06] text-[#171717]">
+                      IDEAS INTO INTERACTIVE REALITY.
+                    </h1>
+                    <p className="text-[14.5px] leading-[1.65] text-[#2b2a27]">
+                      I don&apos;t like keeping ideas on paper. I like exploring them,
+                      experimenting with technology, and turning them into something
+                      people can actually use.
+                    </p>
+                    <p className="text-[14.5px] leading-[1.65] text-[#2b2a27]">
+                      From full-stack applications and cross-platform software to
+                      creative experiences and agentic AI experiments, here&apos;s a
+                      collection of things I&apos;ve been building.
+                    </p>
+
+                    <div className="pt-1 flex flex-wrap items-center gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          categoriesRef.current?.scrollIntoView({ behavior: "smooth" })
+                        }
+                        className="xp-btn-primary inline-flex items-center gap-2 px-4 py-2 font-mono text-[12.5px] font-bold cursor-pointer"
+                      >
+                        <span>EXPLORE MY WORK</span>
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setLabMode("tech-map")}
+                        className="xp-btn inline-flex items-center gap-2 px-4 py-2 font-mono text-[12.5px] font-bold cursor-pointer"
+                      >
+                        <Network className="w-4 h-4 text-[#0054e3]" aria-hidden="true" />
+                        <span>DISCOVER WHAT I BUILD</span>
+                      </button>
                     </div>
                   </div>
-                  <div className="flex flex-wrap gap-1 justify-end">
-                    {propsProject.statuses.map((s) => (
-                      <StatusBadge key={s} status={s} />
+
+                  {/* Compact Verified Lab Statistics + Visual Mosaic */}
+                  <div className="xp-welcome-dialog-box p-4 space-y-3">
+                    <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0a246a] border-b border-[#d5d0be] pb-1.5">
+                      Verified Lab Index
+                    </div>
+                    <div className="grid grid-cols-2 gap-2.5 text-[12.5px]">
+                      <div className="p-2.5 bg-white border border-[#d5d0be] rounded-[3px]">
+                        <div className="font-mono text-[10.5px] text-[#5c594e]">
+                          Total Projects
+                        </div>
+                        <div className="font-display text-xl font-bold text-[#0054e3]">
+                          {PROJECTS.length}
+                        </div>
+                      </div>
+                      <div className="p-2.5 bg-white border border-[#d5d0be] rounded-[3px]">
+                        <div className="font-mono text-[10.5px] text-[#5c594e]">
+                          Major Projects
+                        </div>
+                        <div className="font-display text-xl font-bold text-[#174d3c]">
+                          {majorProjects.length}
+                        </div>
+                      </div>
+                      <div className="p-2.5 bg-white border border-[#d5d0be] rounded-[3px]">
+                        <div className="font-mono text-[10.5px] text-[#5c594e]">
+                          Technology Areas
+                        </div>
+                        <div className="font-display text-xl font-bold text-[#171717]">
+                          {LAB_CATEGORIES.length}
+                        </div>
+                      </div>
+                      <div className="p-2.5 bg-white border border-[#d5d0be] rounded-[3px]">
+                        <div className="font-mono text-[10.5px] text-[#5c594e]">
+                          Verified Techs
+                        </div>
+                        <div className="font-display text-xl font-bold text-[#c74137]">
+                          {techMap.length}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="text-[12px] text-[#4a473d]">
+                      <strong>Focus:</strong> Software, Products &amp; AI Systems
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* 2. SIX INTERACTIVE CATEGORIES */}
+              <section ref={categoriesRef} className="space-y-3.5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h2 className="font-display text-xl font-bold text-[#171717]">
+                    Discover My World · 6 Innovation Areas
+                  </h2>
+                  <span className="font-mono text-[12px] text-[#5c594e]">
+                    Select a category to enter its exhibition
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {LAB_CATEGORIES.map((cat) => {
+                    const style = ACCENT_STYLES[cat.accent];
+                    const Icon = CATEGORY_ICON[cat.id];
+                    const catProjects = getLabProjects(cat.slugs);
+                    const catTechs = Array.from(
+                      new Set(catProjects.flatMap((p) => p.technologies))
+                    ).slice(0, 5);
+
+                    return (
+                      <article
+                        key={cat.id}
+                        className={`bg-white border border-[#aca899] border-t-[5px] ${style.border} rounded-[4px] p-4 sm:p-5 flex flex-col justify-between gap-4 ${
+                          cat.featured ? "ring-2 ring-[#4338ca]/25" : ""
+                        }`}
+                      >
+                        <div className="space-y-2.5">
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="flex items-center gap-2.5">
+                              <div
+                                className={`w-9 h-9 rounded-[4px] border flex items-center justify-center shrink-0 ${style.badge}`}
+                              >
+                                <Icon className="w-4.5 h-4.5" aria-hidden="true" />
+                              </div>
+                              <div>
+                                <div className="font-mono text-[10.5px] font-bold text-[#5c594e]">
+                                  CATEGORY {cat.number}
+                                  {cat.featured ? " · KEY EXPLORATION" : ""}
+                                </div>
+                                <h3 className="font-display font-bold text-[15.5px] leading-tight text-[#171717]">
+                                  {cat.title}
+                                </h3>
+                              </div>
+                            </div>
+                            <span
+                              className={`px-2 py-0.5 rounded-[3px] border font-mono text-[11px] font-bold shrink-0 ${style.badge}`}
+                            >
+                              {catProjects.length} projects
+                            </span>
+                          </div>
+
+                          <p className={`font-serif italic text-[16px] ${style.text}`}>
+                            {cat.subtitle}
+                          </p>
+                          <p className="text-[13.5px] leading-relaxed text-[#2b2a27]">
+                            {cat.description}
+                          </p>
+
+                          <div className="flex flex-wrap gap-1.5">
+                            {catTechs.map((t) => (
+                              <span
+                                key={t}
+                                className="px-2 py-0.5 bg-[#f5f3ea] border border-[#d5d0be] font-mono text-[11px]"
+                              >
+                                {t}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="pt-3 border-t border-[#e2dfd2] flex flex-wrap items-center justify-between gap-2">
+                          <div className="text-[12px] text-[#5c594e]">
+                            <strong>Featured:</strong>{" "}
+                            {catProjects
+                              .slice(0, 2)
+                              .map((p) => p.shortTitle)
+                              .join(", ")}
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setActiveCategoryId(cat.id)}
+                            className="xp-btn-primary inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[12px] font-bold cursor-pointer"
+                          >
+                            <span>Explore Area</span>
+                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          </button>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </section>
+
+              {/* 5. SPECIAL SPOTLIGHT FOR FOUR MAJOR PROJECTS */}
+              <section className="space-y-3.5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#d5d0be] pb-2">
+                  <h2 className="font-display text-xl font-bold text-[#171717]">
+                    Major Product Exhibits (Top 4)
+                  </h2>
+                  <span className="font-mono text-[12px] text-[#5c594e]">
+                    TapMenu · SchoolRide · DaySlip · TrueLabel
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {majorProjects.map((project, idx) => (
+                    <article
+                      key={project.slug}
+                      className="bg-white border border-[#aca899] rounded-[5px] overflow-hidden flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="aspect-[16/9] bg-[#eae6d7] border-b border-[#d5d0be] overflow-hidden relative">
+                          <img
+                            src={project.coverImage}
+                            alt={project.title}
+                            loading="lazy"
+                            className="w-full h-full object-cover"
+                          />
+                          <span className="absolute top-2.5 left-2.5 px-2 py-0.5 bg-[#0a246a] text-white font-mono text-[10.5px] font-bold">
+                            EXHIBIT 0{idx + 1}
+                          </span>
+                        </div>
+                        <div className="p-4 space-y-2">
+                          <div className="flex flex-wrap gap-1">
+                            {project.statuses.map((s) => (
+                              <StatusBadge key={s} status={s} />
+                            ))}
+                          </div>
+                          <h3 className="font-display font-bold text-lg text-[#171717]">
+                            {project.title}
+                          </h3>
+                          <p className="font-serif italic text-[16px] text-[#0054e3]">
+                            {project.tagline}
+                          </p>
+                          <p className="text-[13px] text-[#2b2a27] leading-relaxed">
+                            {project.summary}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="px-4 pb-4">{renderExhibitActions(project)}</div>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            </motion.div>
+          ) : labMode === "tech-map" ? (
+            /* 6A. INTERACTIVE TECHNOLOGY MAP */
+            <motion.div
+              key="tech-map"
+              initial={prefersReducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="space-y-5"
+            >
+              <div className="xp-welcome-inset p-5 space-y-1.5">
+                <h2 className="font-display text-2xl font-bold">
+                  Technology Relationship Map
+                </h2>
+                <p className="text-[14px] text-[#4a473d]">
+                  Click any verified technology to see which projects genuinely use it.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-5 items-start">
+                <div className="bg-white border border-[#aca899] p-4 rounded-[5px] flex flex-wrap gap-2">
+                  {techMap.map((node) => {
+                    const active = selectedTechNode?.tech === node.tech;
+                    return (
+                      <button
+                        key={node.tech}
+                        type="button"
+                        onClick={() => setSelectedTech(node.tech)}
+                        className={`px-3 py-1.5 rounded-[4px] border font-mono text-[12px] font-semibold cursor-pointer transition-colors ${
+                          active
+                            ? "bg-[#316ac5] text-white border-[#0a246a]"
+                            : "bg-[#f5f3ea] text-[#171717] border-[#ccc7b5] hover:bg-[#eef4ff]"
+                        }`}
+                      >
+                        {node.tech}{" "}
+                        <span className="opacity-75">({node.projects.length})</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {selectedTechNode && (
+                  <div className="bg-white border border-[#aca899] p-5 rounded-[5px] space-y-4">
+                    <div className="border-b border-[#e2dfd2] pb-2.5">
+                      <div className="font-mono text-[11px] font-bold uppercase text-[#0054e3]">
+                        Connected Projects
+                      </div>
+                      <h3 className="font-display text-xl font-bold">
+                        {selectedTechNode.tech} → {selectedTechNode.projects.length}{" "}
+                        {selectedTechNode.projects.length === 1 ? "Project" : "Projects"}
+                      </h3>
+                    </div>
+
+                    <div className="space-y-3">
+                      {selectedTechNode.projects.map((p) => (
+                        <div
+                          key={p.slug}
+                          className="p-3.5 bg-[#f8f6ef] border border-[#d5d0be] rounded-[4px] flex flex-wrap items-center justify-between gap-3"
+                        >
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-2">
+                              <span className="font-display font-bold text-[15px]">
+                                {p.shortTitle}
+                              </span>
+                              <StatusBadge status={p.statuses[0]} />
+                            </div>
+                            <p className="text-[12.5px] text-[#4a473d] mt-0.5">
+                              {p.tagline}
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => openProjectCaseStudy(p.slug)}
+                            className="xp-btn-primary px-3 py-1.5 font-mono text-[11.5px] font-bold cursor-pointer shrink-0"
+                          >
+                            Open Exhibit →
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          ) : labMode === "timeline" ? (
+            /* 6B. PROJECT EVOLUTION TIMELINE (HONEST, NO INVENTED DATES) */
+            <motion.div
+              key="timeline"
+              initial={prefersReducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="space-y-5"
+            >
+              <div className="xp-welcome-inset p-5 space-y-1.5">
+                <h2 className="font-display text-2xl font-bold">
+                  Project-Building Evolution
+                </h2>
+                <p className="text-[14px] text-[#4a473d]">
+                  Organized by verified project tier and current implementation status
+                  (no fabricated dates or milestones).
+                </p>
+              </div>
+
+              <div className="space-y-3 border-l-2 border-[#0054e3] pl-5 ml-2">
+                {PROJECTS.map((project, i) => {
+                  const cats = getProjectCategories(project.slug);
+                  return (
+                    <div
+                      key={project.slug}
+                      className="relative bg-white border border-[#aca899] rounded-[4px] p-4 flex flex-wrap items-center justify-between gap-3"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="absolute -left-[27px] top-5 w-3 h-3 rounded-full bg-[#0054e3] border-2 border-white"
+                      />
+                      <div className="space-y-1 min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono text-[11px] font-bold text-[#0054e3]">
+                            #{String(i + 1).padStart(2, "0")} ·{" "}
+                            {project.tier.toUpperCase()}
+                          </span>
+                          {project.statuses.map((s) => (
+                            <StatusBadge key={s} status={s} />
+                          ))}
+                        </div>
+                        <h3 className="font-display font-bold text-[16px]">
+                          {project.title}
+                        </h3>
+                        <p className="text-[13px] text-[#4a473d]">
+                          {cats.map((c) => c.title).join(" · ")} — {project.tagline}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => openProjectCaseStudy(project.slug)}
+                        className="xp-btn px-3 py-1.5 font-mono text-[12px] font-bold cursor-pointer shrink-0"
+                      >
+                        Inspect →
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </motion.div>
+          ) : (
+            /* 6C & 6E. SEARCH & DISCOVERY FILTERS */
+            <motion.div
+              key="discover"
+              initial={prefersReducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="space-y-5"
+            >
+              <div className="xp-welcome-inset p-4 sm:p-5 space-y-3.5">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <div className="relative flex-1 min-w-[220px]">
+                    <Search
+                      className="w-4 h-4 text-[#5c594e] absolute left-3 top-1/2 -translate-y-1/2"
+                      aria-hidden="true"
+                    />
+                    <input
+                      type="search"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Search projects, tech, features, categories..."
+                      aria-label="Search all projects"
+                      className="w-full pl-9 pr-3 py-2 bg-white border border-[#7f9db9] rounded-[3px] text-[13.5px] focus:outline-2 focus:outline-[#0054e3]"
+                    />
+                  </div>
+
+                  <select
+                    aria-label="Filter by category"
+                    value={categoryFilter}
+                    onChange={(e) =>
+                      setCategoryFilter(e.target.value as "all" | LabCategoryId)
+                    }
+                    className="px-3 py-2 bg-white border border-[#7f9db9] rounded-[3px] text-[13px]"
+                  >
+                    <option value="all">All Categories</option>
+                    {LAB_CATEGORIES.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.title}
+                      </option>
+                    ))}
+                  </select>
+
+                  <select
+                    aria-label="Filter by status"
+                    value={statusFilter}
+                    onChange={(e) =>
+                      setStatusFilter(e.target.value as "ALL" | ProjectStatus)
+                    }
+                    className="px-3 py-2 bg-white border border-[#7f9db9] rounded-[3px] text-[13px]"
+                  >
+                    <option value="ALL">All Statuses</option>
+                    <option value="LIVE">LIVE</option>
+                    <option value="LOCAL PROTOTYPE">LOCAL PROTOTYPE</option>
+                    <option value="IN DEVELOPMENT">IN DEVELOPMENT</option>
+                    <option value="EXPERIMENTAL">EXPERIMENTAL</option>
+                  </select>
+
+                  <div className="flex items-center gap-1">
+                    {(
+                      [
+                        { id: "all", label: "All" },
+                        { id: "major", label: "Major (4)" },
+                        { id: "experiments", label: "Other (7)" },
+                      ] as const
+                    ).map((t) => (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => setTierFilter(t.id)}
+                        className={`px-2.5 py-1.5 rounded-[3px] border font-mono text-[11.5px] font-semibold cursor-pointer ${
+                          tierFilter === t.id
+                            ? "bg-[#316ac5] text-white border-[#0a246a]"
+                            : "bg-white text-[#171717] border-[#aca899]"
+                        }`}
+                      >
+                        {t.label}
+                      </button>
                     ))}
                   </div>
                 </div>
+              </div>
 
-                <div className="xp-welcome-inset p-3.5 space-y-1.5">
-                  <div>
-                    <strong>Technologies:</strong> {propsProject.technologies.length}{" "}
-                    ({propsProject.technologies.slice(0, 5).join(", ")}
-                    {propsProject.technologies.length > 5 ? "..." : ""})
-                  </div>
-                  <div>
-                    <strong>Available media:</strong>{" "}
-                    {propsProject.screenshots.length} screenshot(s)
-                    {propsProject.demoVideoUrl ? " · Demo video available" : ""}
-                  </div>
-                  <div>
-                    <strong>Repository:</strong>{" "}
-                    {propsProject.repoUrl
-                      ? "Public on GitHub"
-                      : propsProject.repoPrivate
-                        ? "Private repository"
-                        : "Local prototype"}
-                  </div>
-                  <div>
-                    <strong>Live deployment:</strong>{" "}
-                    {propsProject.liveUrl ? "Available" : "Local prototype only"}
-                  </div>
-                  <p className="pt-1 text-[#2b2a27] leading-relaxed">
-                    {propsProject.summary}
+              {filteredProjects.length === 0 ? (
+                <div className="p-10 bg-white border border-[#aca899] text-center space-y-2">
+                  <p className="font-display font-bold text-lg">
+                    No matching exhibits found
                   </p>
-                </div>
-
-                <div className="flex justify-end gap-2">
+                  <p className="text-[13.5px] text-[#5c594e]">
+                    Try clearing one of your active filters or searching another
+                    technology.
+                  </p>
                   <button
                     type="button"
                     onClick={() => {
-                      openProjectCaseStudy(propsProject.slug);
-                      setPropsProject(null);
+                      setSearchQuery("");
+                      setCategoryFilter("all");
+                      setStatusFilter("ALL");
+                      setTierFilter("all");
                     }}
-                    className="xp-btn-primary px-3.5 py-1.5 text-[12.5px] font-bold cursor-pointer"
+                    className="xp-btn px-3.5 py-1.5 font-mono text-[12px] font-bold cursor-pointer"
                   >
-                    Open Details
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPropsProject(null)}
-                    className="xp-btn px-3.5 py-1.5 text-[12.5px] font-semibold cursor-pointer"
-                  >
-                    OK
+                    Reset Filters
                   </button>
                 </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* HELP DIALOG */}
-      <AnimatePresence>
-        {helpOpen && (
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={prefersReducedMotion ? undefined : { opacity: 0 }}
-            className="fixed inset-0 z-[9870] bg-[#0a1833]/50 flex items-center justify-center p-4"
-            onClick={() => setHelpOpen(false)}
-          >
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-label="About Projects Explorer"
-              onClick={(e) => e.stopPropagation()}
-              className="xp-window w-full max-w-[390px] overflow-hidden"
-            >
-              <div className="xp-titlebar flex items-center justify-between px-3 py-2">
-                <span className="text-[13px] font-bold">
-                  Help — Projects Explorer
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setHelpOpen(false)}
-                  aria-label="Close help"
-                  className="w-5 h-5 rounded-[3px] bg-gradient-to-b from-[#f38068] to-[#c7331a] border border-white/60 text-white flex items-center justify-center cursor-pointer"
-                >
-                  <X className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
-              </div>
-              <div className="p-4 bg-[#ece9d8] space-y-3 text-[13px]">
-                <p>
-                  Double-click any project to open its full engineering case study,
-                  right-click for quick actions &amp; Properties, or use{" "}
-                  <strong>Views</strong> to switch between Details, Icons, List, and
-                  Thumbnails.
-                </p>
-                <div className="flex justify-end">
-                  <button
-                    type="button"
-                    onClick={() => setHelpOpen(false)}
-                    className="xp-btn-primary px-4 py-1.5 text-[12.5px] font-bold cursor-pointer"
-                  >
-                    OK
-                  </button>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {filteredProjects.map((project) => (
+                    <article
+                      key={project.slug}
+                      className="bg-white border border-[#aca899] rounded-[4px] p-4 flex flex-col justify-between gap-3"
+                    >
+                      <div className="space-y-2">
+                        <div className="flex flex-wrap gap-1">
+                          {project.statuses.map((s) => (
+                            <StatusBadge key={s} status={s} />
+                          ))}
+                        </div>
+                        <h3 className="font-display font-bold text-lg">
+                          {project.title}
+                        </h3>
+                        <p className="font-serif italic text-[15.5px] text-[#0054e3]">
+                          {project.tagline}
+                        </p>
+                        <p className="text-[13px] text-[#2b2a27]">
+                          {project.summary}
+                        </p>
+                        <div className="flex flex-wrap gap-1">
+                          {project.technologies.map((t) => (
+                            <span
+                              key={t}
+                              className="px-1.5 py-0.5 bg-[#f5f3ea] border border-[#d5d0be] font-mono text-[11px]"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                      {renderExhibitActions(project)}
+                    </article>
+                  ))}
                 </div>
-              </div>
+              )}
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }
